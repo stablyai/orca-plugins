@@ -2980,12 +2980,100 @@
         "ref": "main",
         "path": "plugins/catppuccin-theme"
       },
-      "description": "Soothing pastel app themes for Orca: Mocha for dark mode and Latte for light mode, covering the interface and code colors.",
+      "description": "Soothing pastel themes for Orca: Mocha, Macchiato and Frappé for dark mode and Latte for light mode, covering the interface, code and terminal colors.",
       "categories": [
         "themes",
         "official"
       ],
       "releases": [
+        {
+          "version": "1.1.0",
+          "commit": "25ba1a7fa61d6d11398cc343a3cd3ff7c99eea36",
+          "contentHash": "e9eb295bcb3e13443086308d3ea87efa1291d390c1db9ec1703911b1d830b302",
+          "execution": "data",
+          "minimumOrca": "1.4.245",
+          "name": "Catppuccin for Orca",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Catppuccin Mocha"
+            },
+            {
+              "kind": "themes",
+              "name": "Catppuccin Macchiato"
+            },
+            {
+              "kind": "themes",
+              "name": "Catppuccin Frappé"
+            },
+            {
+              "kind": "themes",
+              "name": "Catppuccin Latte"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Catppuccin Macchiato"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Catppuccin Frappé"
+            }
+          ],
+          "license": "MIT",
+          "changelog": "Adds Catppuccin Macchiato and Catppuccin Frappé app and terminal themes to complete all four official Catppuccin flavors.",
+          "images": {
+            "cover": {
+              "path": "assets/orca-catppuccin-theme/mocha.png",
+              "alt": "Catppuccin Mocha in Orca: a TypeScript file above a terminal showing a git log and the 16 terminal colors",
+              "sha256": "da1b05bfe6873a455069ed08f55f36189fde2270221c6063ce556e2425fd35ef",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "assets/orca-catppuccin-theme/latte.png",
+                "alt": "Catppuccin Latte in Orca: the same TypeScript file and terminal in light mode",
+                "sha256": "b507f15dd3ae86ca619dbaddb3af2e594da53249d99bd7ce240159dd79cccbc7",
+                "width": 1600,
+                "height": 1000
+              }
+            ]
+          },
+          "themePreview": [
+            {
+              "label": "Catppuccin Mocha",
+              "base": "dark",
+              "background": "#1e1e2e",
+              "foreground": "#cdd6f4",
+              "accent": "#cba6f7",
+              "surface": "#181825"
+            },
+            {
+              "label": "Catppuccin Macchiato",
+              "base": "dark",
+              "background": "#24273a",
+              "foreground": "#cad3f5",
+              "accent": "#c6a0f6",
+              "surface": "#1e2030"
+            },
+            {
+              "label": "Catppuccin Frappé",
+              "base": "dark",
+              "background": "#303446",
+              "foreground": "#c6d0f5",
+              "accent": "#ca9ee6",
+              "surface": "#292c3c"
+            },
+            {
+              "label": "Catppuccin Latte",
+              "base": "light",
+              "background": "#eff1f5",
+              "foreground": "#4c4f69",
+              "accent": "#8839ef",
+              "surface": "#e6e9ef"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "commit": "7e14bf48e4474151532eca535352225cbc08345d",
