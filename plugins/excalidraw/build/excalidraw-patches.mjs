@@ -64,6 +64,10 @@ const FONT_CDN_FALLBACK = /(\w+)\.push\(new URL\(\w+,\w+\.ASSETS_FALLBACK_URL\)\
 // worker-src refuses, logging a CSP violation each time an image is resized.
 const DATA_URL_WORKER = 'new Worker("data:text/javascript;base64,".concat(code))'
 const BLOB_URL_WORKER = 'new Worker(URL.createObjectURL(new Blob([atob(code)],{type:"text/javascript"})))'
+// Why: Obsidian uses eight alphanumeric characters for element IDs in Text Elements and links.
+const RANDOM_ID = /(\(\)=>\w+\(\)\?`id\$\{\w+\+\+\}`:)(\w+)\(\)/
+const OBSIDIAN_ID = 'import{customAlphabet as orcaAlphabet}from"nanoid";' +
+  'const orcaObsidianId=orcaAlphabet("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",8);'
 /**
  * esbuild plugin adapting the dist for the isolated frame: fonts from assets/fonts and eval-free
  * font subsetting. `check()` throws unless every patch was applied.
@@ -87,6 +91,10 @@ export function adaptExcalidraw() {
           code = code.replace(FONT_CDN_FALLBACK, '$1')
           applied.add('font CDN fallback')
         }
+        if (RANDOM_ID.test(code)) {
+          code = OBSIDIAN_ID + code.replace(RANDOM_ID, '$1document.documentElement.dataset.document==="markdown"?orcaObsidianId():$2()')
+          applied.add('Obsidian element IDs')
+        }
         const rewritten = rewriteEvalFree(code)
         code = rewritten.code
         rewritten.applied.forEach((index) => evalFree.add(index))
@@ -102,7 +110,7 @@ export function adaptExcalidraw() {
       })
     }
   }
-  const required = ['worker test in pica', 'worker test in image-blob-reduce', 'font CDN fallback']
+  const required = ['worker test in pica', 'worker test in image-blob-reduce', 'font CDN fallback', 'Obsidian element IDs']
   const check = () => {
     const missing = required.filter((name) => !applied.has(name))
     if (evalFree.size !== EVAL_FREE_REWRITES.length) {
