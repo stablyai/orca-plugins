@@ -1,6 +1,7 @@
 // Builds ../editor (see README.md):
 //   assets/ (with assets/fonts/)  the editor as ES modules, for Orca's isolated editor frame;
 //   index.html                    the page that loads it, for .excalidraw files;
+//   markdown.html                 the same for .excalidraw.md notes;
 //   image.html                    the same for .excalidraw.svg and .excalidraw.png images.
 // Also writes ../THIRD_PARTY_NOTICES.txt, then runs the tests in test/.
 // Usage: npm ci --ignore-scripts && node build.mjs
@@ -87,6 +88,7 @@ ${assets.preload.map((href) => `<link rel="modulepreload" href="${href}">`).join
 
 const written = [
   { file: path.join(EDITOR, 'index.html'), bytes: Buffer.from(page('')) },
+  { file: path.join(EDITOR, 'markdown.html'), bytes: Buffer.from(page(' data-document="markdown"')) },
   { file: path.join(EDITOR, 'image.html'), bytes: Buffer.from(page(' data-document="image"')) }
 ]
 for (const file of guest.outputFiles) {
