@@ -4133,6 +4133,39 @@
           ]
         }
       ]
+    },
+    {
+      "id": "zcq19991029.yeye-agent-router",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/zcq19991029/orca-yeye-agent-router.git",
+        "ref": "main"
+      },
+      "description": "Orca 多Agent协作面板：自动探测本机 Agent（Antigravity / Codex / DeepSeek Harness）与真实可用模型，支持快捷指令单条复制与多 Agent 组合注入，以及全机 7 端 Skill 管家。",
+      "categories": [
+        "panels",
+        "commands"
+      ],
+      "releases": [
+        {
+          "version": "1.2.2",
+          "commit": "0c110f1bbb1e5990cf75867058344116591c4188",
+          "contentHash": "54c8a51df5a376602b49a035ad5a5e64d1ec1db9dba025d1b3fefdf28fa6e0af",
+          "execution": "trusted-worker",
+          "minimumOrca": "1.4.248",
+          "name": "多Agent协作面板",
+          "contributes": [
+            {
+              "kind": "panels",
+              "name": "多Agent协作面板"
+            }
+          ],
+          "capabilities": [
+            "storage:own"
+          ],
+          "license": "MIT"
+        }
+      ]
     }
   ]
 }
