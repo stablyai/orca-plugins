@@ -1,0 +1,16 @@
+{
+  "name": "orca-cad-viewer-editor-build",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test 'test/*.test.mjs'"
+  },
+  "dependencies": {
+    "fflate": "0.8.2",
+    "three": "0.174.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
