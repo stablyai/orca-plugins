@@ -25,6 +25,15 @@ its file-changed banner and you pick which version to keep.
 
 The view (scroll and zoom) is not saved. A drawing opens scrolled to its content.
 
+## Obsidian notes: `.excalidraw.md`
+
+Open and save an Obsidian Excalidraw note in Orca using its existing `.excalidraw.md` filename.
+An empty file with this suffix starts a new drawing. Saving keeps the note's frontmatter, links,
+and embedded-file references, and updates both the drawing and its **Text Elements** section.
+
+Obsidian stores image attachments separately. Orca preserves the references but does not resolve
+them, and images you add in Orca may not appear in Obsidian.
+
 ## Theme
 
 The canvas follows Orca's light or dark theme until you pick one: open the main menu (☰) and
@@ -70,8 +79,9 @@ same file that you edit.
 
 - `orca-plugin.json`: what Orca loads. The editor runs only in Orca's isolated editor frame
   (`"frame": "isolated"`).
-- `editor/`: the built editor that Orca loads, `index.html` (and `image.html`, the same editor for
-  images) plus ES module chunks, a stylesheet and fonts in `assets/`. Generated and committed: never
+- `editor/`: the built editor Orca loads: `index.html` for JSON drawings, `markdown.html` for
+  Obsidian notes, and `image.html` for images, plus ES module chunks, a stylesheet and fonts in
+  `assets/`. Generated and committed: never
   edit it by hand.
 - `build/`: the source of `editor/`, the build recipe and the tests. `build/src/scene-sync.js` is
   the document sync: Orca's `orca.document.session()` with a three-way merge by element id, so an
@@ -80,6 +90,10 @@ same file that you edit.
 - `templates/`: the blank drawing behind "New Excalidraw drawing". New images start empty.
 
 ## Changelog
+
+### 2.6.0
+
+- Open and save Obsidian Excalidraw notes (`.excalidraw.md`) without converting them to JSON files.
 
 ### 2.5.0
 

@@ -24,6 +24,8 @@ affected.
 ## Layout
 
 - `editor/index.html`: the page. It loads the stylesheet and the entry module from `assets/`.
+- `editor/markdown.html`: the same page marked `<html data-document="markdown">`, so Orca opens
+  an empty `.excalidraw.md` as an Obsidian note even though the frame cannot see the filename.
 - `editor/image.html`: the same page marked `<html data-document="image">`, for the
   `.excalidraw.svg` and `.excalidraw.png` editors.
 - `editor/assets/`: the editor as ES module chunks (code-split), one per locale and lazily loaded
@@ -54,6 +56,8 @@ build when its pattern is gone:
 - Excalidraw's CDN fallback for fonts is removed: the CSP refuses it, logging a violation per font.
 - pica and image-blob-reduce feature-test workers with a `data:` URL, which the CSP refuses; the
   build uses a `blob:` URL.
+- New elements in Obsidian notes use eight-character alphanumeric IDs, so Obsidian can refer
+  to them in **Text Elements** and element links. Existing IDs are left alone.
 - The CJK font Xiaolai (12 MB) and Liberation Sans (GPL) are left out; those fall back to system
   fonts.
 

@@ -2,6 +2,7 @@
 // state, saving and flushes; this file only says how a scene is read, written and merged.
 import { parseExcalidrawScene, withExcalidrawSceneSource } from './excalidraw-scene.js'
 import { BLANK_SVG, blankPng, embedPngScene, embedSvgScene, isPng, readPngScene, readSvgLook, readSvgScene } from './excalidraw-image.js'
+import { findObsidianDrawing, hasObsidianFrontmatter, readObsidianDrawing, writeObsidianDrawing } from './obsidian-markdown.js'
 
 /** The canvas settings a `.excalidraw` file keeps; selection, scroll and zoom never reach it. */
 export const SAVED_APP_STATE = ['viewBackgroundColor', 'gridModeEnabled', 'gridSize', 'gridStep']
@@ -10,20 +11,30 @@ export function pickSavedAppState(appState = {}) {
   return Object.fromEntries(SAVED_APP_STATE.filter((key) => key in appState).map((key) => [key, appState[key]]))
 }
 
-function sceneOf(json, subject) {
+function sceneOf(json, subject, keepAppState = false) {
   const { data, source } = parseExcalidrawScene(json, subject)
-  return { elements: data.elements ?? [], appState: pickSavedAppState(data.appState), files: data.files ?? {}, source }
+  const appState = keepAppState ? data.appState ?? {} : pickSavedAppState(data.appState)
+  return { elements: data.elements ?? [], appState, files: data.files ?? {}, source }
 }
 
 /**
- * A `.excalidraw` file's text as `{ format: 'json', elements, appState, files, source }`, or
- * `{ format, error }` when it is no scene.
+ * Reads scene JSON or an Obsidian drawing. The Markdown editor identifies an empty note by its
+ * entry point, since Orca sends neither the name nor the file type of text documents.
  */
-export function decodeScene(text) {
+export function decodeScene(text, { markdown = false } = {}) {
+  const drawing = findObsidianDrawing(text)
+  const format = markdown || drawing || hasObsidianFrontmatter(text) ? 'markdown' : 'json'
   try {
-    return { format: 'json', ...sceneOf(text) }
+    if (format === 'markdown') {
+      if (!drawing && text.trim() !== '') {
+        throw new Error('the Markdown note has no Drawing block')
+      }
+      const { json, compressed } = drawing ? readObsidianDrawing(drawing) : { json: '', compressed: true }
+      return { format, ...sceneOf(json, 'the Markdown drawing', true), markdown: text, compressed }
+    }
+    return { format, ...sceneOf(text) }
   } catch (error) {
-    return { format: 'json', error: error.message }
+    return { format, error: error.message }
   }
 }
 
@@ -71,9 +82,16 @@ export function decodeImageScene(content) {
   }
 }
 
-/** The file for a scene: its JSON, or its picture with the scene embedded in Excalidraw's format. */
+/** The file for a scene: JSON, Obsidian Markdown, or a picture with an embedded scene. */
 export function encodeScene(scene, serialize) {
-  const json = withExcalidrawSceneSource(serialize(scene), scene.source)
+  const serialized = serialize(scene)
+  if (scene.format === 'markdown') {
+    // Excalidraw's serializer drops settings used by Obsidian, such as its saved zoom.
+    const { appState, source } = scene
+    const drawing = JSON.stringify({ ...JSON.parse(serialized), appState, ...(source !== undefined && { source }) }, null, 2)
+    return { kind: 'text', text: writeObsidianDrawing(scene, drawing) }
+  }
+  const json = withExcalidrawSceneSource(serialized, scene.source)
   if (scene.format === 'svg') {
     return { kind: 'text', text: embedSvgScene(scene.image ?? BLANK_SVG, json) }
   }
@@ -84,7 +102,12 @@ export function encodeScene(scene, serialize) {
 }
 
 /** The scene after a canvas edit: its picture, if it has one, no longer shows it. */
-export const editedScene = (scene, parts) => ({ ...scene, ...parts, ...(scene.format === 'json' ? {} : { stale: true }) })
+export function editedScene(scene, parts) {
+  if (scene.format === 'markdown') {
+    return { ...scene, ...parts, appState: { ...scene.appState, ...parts.appState } }
+  }
+  return { ...scene, ...parts, ...((scene.format === 'svg' || scene.format === 'png') && { stale: true }) }
+}
 
 const live = (element) => (element && !element.isDeleted ? element : undefined)
 // Why the nonce too: different edits can reach the same version; Excalidraw tells them apart by it.
@@ -122,10 +145,10 @@ export function mergeScenes(base, outside, mine) {
 
 /**
  * Orca's document session for a drawing; `serialize` writes a scene as Excalidraw does. `image`
- * opens `.excalidraw.svg` and `.excalidraw.png` files instead of `.excalidraw` ones. `timing`, if
- * given, gets how long the last encode and decode took, as `encodeMs` and `decodeMs`.
+ * opens `.excalidraw.svg` and `.excalidraw.png` files; `markdown` opens `.excalidraw.md` notes.
+ * `timing`, if given, gets how long the last encode and decode took, as `encodeMs` and `decodeMs`.
  */
-export function openSceneSession(serialize, { image = false, timing } = {}) {
+export function openSceneSession(serialize, { image = false, markdown = false, timing } = {}) {
   const timed = (key, fn) => (value) => {
     const started = performance.now()
     try {
@@ -137,7 +160,7 @@ export function openSceneSession(serialize, { image = false, timing } = {}) {
     }
   }
   return globalThis.orca.document.session({
-    decode: timed('decodeMs', (content) => (image ? decodeImageScene(content) : decodeScene(content.text))),
+    decode: timed('decodeMs', (content) => (image ? decodeImageScene(content) : decodeScene(content.text, { markdown }))),
     encode: timed('encodeMs', (scene) => encodeScene(scene, serialize)),
     merge: mergeScenes
   })
