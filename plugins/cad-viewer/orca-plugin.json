@@ -1,0 +1,44 @@
+{
+  "manifestVersion": 2,
+  "id": "orca-cad-viewer",
+  "publisher": "stablyai",
+  "name": "CAD Viewer",
+  "version": "1.0.0",
+  "execution": "sandboxed-ui",
+  "description": "View 3D CAD models (.3mf and .stl) in Orca's editor: orbit, zoom, inspect named parts and bounding-box dimensions, and live-reload edits while preserving the camera.",
+  "license": "MIT",
+  "repository": "https://github.com/stablyai/orca-plugins/tree/main/plugins/cad-viewer",
+  "engines": {
+    "orca": ">=1.4.303"
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "cad",
+        "title": "CAD Viewer",
+        "extensions": [
+          ".3mf",
+          ".stl"
+        ],
+        "entry": "editor/index.html",
+        "priority": "default",
+        "contentKind": "bytes",
+        "frame": "isolated",
+        "agentPrompt": true
+      },
+      {
+        "id": "cad-ascii-stl",
+        "title": "CAD Viewer",
+        "extensions": [
+          ".stl"
+        ],
+        "entry": "editor/index.html",
+        "priority": "default",
+        "contentKind": "text",
+        "frame": "isolated",
+        "agentPrompt": true
+      }
+    ]
+  },
+  "capabilities": []
+}
