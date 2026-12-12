@@ -3,9 +3,9 @@
   "id": "orca-excalidraw",
   "publisher": "stablyai",
   "name": "Excalidraw",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "execution": "sandboxed-ui",
-  "description": "Draw and edit .excalidraw diagrams, and .excalidraw.svg and .excalidraw.png images, right in Orca's editor.",
+  "description": "Draw and edit Excalidraw diagrams, Obsidian .excalidraw.md notes, and .excalidraw.svg and .excalidraw.png images in Orca.",
   "license": "MIT",
   "repository": "https://github.com/stablyai/orca-plugins/tree/main/plugins/excalidraw",
   "engines": {
@@ -19,6 +19,15 @@
         "icon": "images/tab-icon.png",
         "extensions": [".excalidraw", ".excalidraw.json"],
         "entry": "editor/index.html",
+        "priority": "default",
+        "frame": "isolated"
+      },
+      {
+        "id": "excalidraw-markdown",
+        "title": "Excalidraw",
+        "icon": "images/tab-icon.png",
+        "extensions": [".excalidraw.md"],
+        "entry": "editor/markdown.html",
         "priority": "default",
         "frame": "isolated"
       },

@@ -1,5 +1,5 @@
-// Orca custom editor for .excalidraw files, and for .excalidraw.svg and .excalidraw.png images that
-// embed their scene (editor/image.html). Orca owns the buffer, dirty state and saving; the
+// Orca custom editor for Excalidraw drawings, Obsidian notes, and images that embed their
+// scene. Orca owns the buffer, dirty state and saving; the
 // document session (scene-sync.js) sends the canvas's changes and merges outside ones, and an
 // image's picture is drawn again after each change (picture-sync.js; see build/README.md).
 // `source` preservation and the load baseline follow stablyai/orca#27413 by
@@ -31,6 +31,7 @@ import { effectiveTheme, onThemePreferenceStored, readThemePreference, storeThem
 const EXTERNAL_LINK = /^(https?|mailto):/i
 /** Set by image.html: the document is an .excalidraw.svg or .excalidraw.png picture. */
 const IMAGE = document.documentElement.dataset.document === 'image'
+const MARKDOWN = document.documentElement.dataset.document === 'markdown'
 
 /** Host APIs beyond the document. Read once Orca's hello has arrived, which can change them. */
 function readFeatures() {
@@ -79,7 +80,7 @@ function sceneVersion(elements, appState, files) {
   return [hashElementsVersion(elements), ...SAVED_APP_STATE.map((key) => appState[key]), Object.keys(files).length].join(':')
 }
 
-const restoreScene = (scene) => restore(scene, null, null, { repairBindings: true })
+const restoreScene = (scene) => restore({ ...scene, appState: pickSavedAppState(scene.appState) }, null, null, { repairBindings: true })
 const serialize = (scene) => serializeAsJSON(getNonDeletedElements(scene.elements), scene.appState, scene.files, 'local')
 const readOrcaTheme = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light')
 
@@ -232,7 +233,7 @@ function App({ doc, picture, onApi }) {
     return (
       <div className="orca-excalidraw-message" role="alert">
         Cannot display this file as an Excalidraw drawing: {view.scene.error}.
-        {view.scene.format === 'json' && ' Switch to Source to fix it.'}
+        {!IMAGE && ' Switch to Source to fix it.'}
       </div>
     )
   }
@@ -298,7 +299,7 @@ const picture = IMAGE
   : null
 // Why after the session: it starts once Orca's hello brought the theme, so a dark Orca never shows
 // a light canvas.
-openSceneSession(serialize, { image: IMAGE, timing: picture?.timing }).then((doc) => {
+openSceneSession(serialize, { image: IMAGE, markdown: MARKDOWN, timing: picture?.timing }).then((doc) => {
   picture?.attach(doc)
   createRoot(document.getElementById('root')).render(<App doc={doc} picture={picture} onApi={(next) => (api = next)} />)
 })
