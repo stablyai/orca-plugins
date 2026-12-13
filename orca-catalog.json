@@ -4412,8 +4412,8 @@
       "releases": [
         {
           "version": "1.0.0",
-          "commit": "55cafcc737f74519f47b1209b83f7f7fd6677cbd",
-          "contentHash": "4feff41b6c60a42bbbed945f500218273ccaab2a2203847a40878087e3902b20",
+          "commit": "4f64e03f5a6cef37822b63f0a7651ca7b38fbb0c",
+          "contentHash": "d6d6ed2ad96b16824612167a78f2f75860bc4262bea28f37991bc5bdac3ec2ac",
           "execution": "data",
           "minimumOrca": "1.4.245",
           "name": "Jinja Syntax",
@@ -4467,8 +4467,8 @@
       "releases": [
         {
           "version": "1.0.0",
-          "commit": "55cafcc737f74519f47b1209b83f7f7fd6677cbd",
-          "contentHash": "49ab2818d04e143002387cd1ae1fd3ab775336d8b3976c1785d868c7979db47c",
+          "commit": "4f64e03f5a6cef37822b63f0a7651ca7b38fbb0c",
+          "contentHash": "5f7acc66ac009f3041741e961ef143a9dbcd55f8f092c80d21be4773a47d6289",
           "execution": "data",
           "minimumOrca": "1.4.245",
           "name": "ArkTS Syntax",
