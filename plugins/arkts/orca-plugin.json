@@ -1,0 +1,34 @@
+{
+  "manifestVersion": 2,
+  "id": "orca-arkts",
+  "publisher": "stablyai",
+  "name": "ArkTS Syntax",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "Syntax highlighting, comment toggling and bracket matching for ArkTS (.ets, .d.ets) files.",
+  "license": "MIT",
+  "repository": "https://github.com/stablyai/orca-plugins/tree/main/plugins/arkts",
+  "engines": {
+    "orca": ">=1.4.245"
+  },
+  "contributes": {
+    "syntaxes": [
+      {
+        "id": "arkts",
+        "title": "ArkTS",
+        "scopeName": "source.arkts",
+        "path": "syntaxes/arkts.tmLanguage.json",
+        "configuration": "syntaxes/language-configuration.json",
+        "extensions": [
+          ".ets",
+          ".d.ets"
+        ]
+      }
+    ]
+  },
+  "capabilities": [],
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "An ArkTS component with Entry, Component, State, Watch and Builder decorators and a struct declaration highlighted"
+  }
+}

@@ -4351,6 +4351,51 @@
           ]
         }
       ]
+    },
+    {
+      "id": "stablyai.orca-odin",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/stablyai/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/odin"
+      },
+      "description": "Syntax highlighting, comment toggling and bracket matching for Odin (.odin) files.",
+      "categories": [
+        "syntax",
+        "official"
+      ],
+      "releases": []
+    },
+    {
+      "id": "stablyai.orca-jinja",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/stablyai/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/jinja"
+      },
+      "description": "Syntax highlighting for Jinja templates (.j2, .jinja, .jinja2) and HTML Jinja templates (.html.j2, .html.jinja, .html.jinja2).",
+      "categories": [
+        "syntax",
+        "official"
+      ],
+      "releases": []
+    },
+    {
+      "id": "stablyai.orca-arkts",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/stablyai/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/arkts"
+      },
+      "description": "Syntax highlighting, comment toggling and bracket matching for ArkTS (.ets, .d.ets) files.",
+      "categories": [
+        "syntax",
+        "official"
+      ],
+      "releases": []
     }
   ]
 }
