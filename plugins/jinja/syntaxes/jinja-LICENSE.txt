@@ -2,7 +2,7 @@ Jinja and Jinja HTML TextMate grammars (jinja.tmLanguage.json, jinja-html.tmLang
 
 Source: https://github.com/samuelcolvin/jinjahtml-vscode/blob/ac0eede7492eabb7c66d0e1be48491c761be704a/syntaxes/jinja.tmLanguage.json
 Source: https://github.com/samuelcolvin/jinjahtml-vscode/blob/ac0eede7492eabb7c66d0e1be48491c761be704a/syntaxes/jinja-html.tmLanguage.json
-Modifications by Orca: normalized array-shaped captures to object maps, added numeric literals, True/False/None constants, >= comparison, whitespace-trimming raw block delimiters, and standard TextMate punctuation/filter scopes.
+Modifications by Orca: normalized array-shaped captures to object maps, removed recursive comment nesting (Jinja comments close at the first #}), added numeric literals, True/False/None constants, >= comparison, whitespace-trimming raw block delimiters, and standard TextMate punctuation/filter scopes.
 
 The MIT License (MIT)
 

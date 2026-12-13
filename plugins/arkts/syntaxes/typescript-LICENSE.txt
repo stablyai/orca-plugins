@@ -3,7 +3,7 @@ ArkTS TextMate grammar (arkts.tmLanguage.json)
 Derived from Microsoft's TypeScript TextMate grammar:
 Source: https://github.com/microsoft/vscode/blob/main/extensions/typescript-basics/syntaxes/TypeScript.tmLanguage.json (derived from https://github.com/microsoft/TypeScript-TmLanguage, MIT)
 Source: Base JSON from @shikijs/langs 4.6.1 (https://github.com/shikijs/textmate-grammars-themes, MIT).
-Modifications by Orca: set scopeName to source.arkts and added native ArkTS struct declarations (including export/declare struct for .ets and .d.ets) and ArkUI decorator rules (@Entry, @Component, @ComponentV2, @State, @Prop, @Link, @Provide, @Consume, @Observed, @ObservedV2, @Trace, @ObjectLink, @Watch, @Builder, @BuilderParam, @Styles, @Extend, @AnimatableExtend, @CustomDialog, @Preview, @Reusable, @StorageLink/@StorageProp, @LocalStorageLink/@LocalStorageProp, @Local, @Param, @Once, @Event, @Provider, @Consumer, @Monitor, @Computed, @Require, @Track, @Sendable, @Concurrent).
+Modifications by Orca: set scopeName to source.arkts, wrapped the optional const-modifier generic prefix in an atomic group to prevent exponential backtracking, and added native ArkTS struct declarations (including export/declare struct for .ets and .d.ets) and ArkUI decorator rules (@Entry, @Component, @ComponentV2, @State, @Prop, @Link, @Provide, @Consume, @Observed, @ObservedV2, @Trace, @ObjectLink, @Watch, @Builder, @BuilderParam, @Styles, @Extend, @AnimatableExtend, @CustomDialog, @Preview, @Reusable, @StorageLink/@StorageProp, @LocalStorageLink/@LocalStorageProp, @Local, @Param, @Once, @Event, @Provider, @Consumer, @Monitor, @Computed, @Require, @Track, @Sendable, @Concurrent).
 
 MIT License
 

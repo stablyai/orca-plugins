@@ -64,12 +64,7 @@
         }
       },
       "end": "-?#}",
-      "name": "comment.block.jinja",
-      "patterns": [
-        {
-          "include": "#comments"
-        }
-      ]
+      "name": "comment.block.jinja"
     },
     "escaped_char": {
       "match": "\\\\x[0-9A-F]{2}",
