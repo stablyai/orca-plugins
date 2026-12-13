@@ -1,0 +1,33 @@
+{
+  "manifestVersion": 2,
+  "id": "orca-odin",
+  "publisher": "stablyai",
+  "name": "Odin Syntax",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "Syntax highlighting, comment toggling and bracket matching for Odin (.odin) files.",
+  "license": "MIT",
+  "repository": "https://github.com/stablyai/orca-plugins/tree/main/plugins/odin",
+  "engines": {
+    "orca": ">=1.4.245"
+  },
+  "contributes": {
+    "syntaxes": [
+      {
+        "id": "odin",
+        "title": "Odin",
+        "scopeName": "source.odin",
+        "path": "syntaxes/odin.tmLanguage.json",
+        "configuration": "syntaxes/language-configuration.json",
+        "extensions": [
+          ".odin"
+        ]
+      }
+    ]
+  },
+  "capabilities": [],
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "An Odin module with a Vec2 struct, require_results attribute, procedure and nested block comment highlighted"
+  }
+}

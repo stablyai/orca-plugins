@@ -4351,6 +4351,149 @@
           ]
         }
       ]
+    },
+    {
+      "id": "stablyai.orca-odin",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/stablyai/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/odin"
+      },
+      "description": "Syntax highlighting, comment toggling and bracket matching for Odin (.odin) files.",
+      "categories": [
+        "syntax",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "55cafcc737f74519f47b1209b83f7f7fd6677cbd",
+          "contentHash": "30b6cf4d1970ca714ea62be08697b4cdb23bdb4f75f14c0c0b39169c38c0ae78",
+          "execution": "data",
+          "minimumOrca": "1.4.245",
+          "name": "Odin Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "Odin",
+              "detail": ".odin"
+            }
+          ],
+          "fileTypes": [
+            "odin"
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/odin/images/cover.png",
+              "alt": "An Odin module with a Vec2 struct, require_results attribute, procedure and nested block comment highlighted",
+              "sha256": "3c3919cfe362caa35381e1a5cb9fb3204475dc64e2a074c753a2ee7730f4777d",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "stablyai.orca-jinja",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/stablyai/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/jinja"
+      },
+      "description": "Syntax highlighting for Jinja templates (.j2, .jinja, .jinja2) and HTML Jinja templates (.html.j2, .html.jinja, .html.jinja2).",
+      "categories": [
+        "syntax",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "4f64e03f5a6cef37822b63f0a7651ca7b38fbb0c",
+          "contentHash": "d6d6ed2ad96b16824612167a78f2f75860bc4262bea28f37991bc5bdac3ec2ac",
+          "execution": "data",
+          "minimumOrca": "1.4.245",
+          "name": "Jinja Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "Jinja",
+              "detail": ".j2, .jinja, .jinja2"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "Jinja HTML",
+              "detail": ".html.j2, .htm.j2, .xhtml.j2, .html.jinja, .htm.jinja, .xhtml.jinja, .html.jinja2, .htm.jinja2, .xhtml.jinja2"
+            },
+            {
+              "kind": "syntaxes",
+              "name": "HTML grammar dependency"
+            }
+          ],
+          "fileTypes": [
+            "j2",
+            "jinja",
+            "jinja2"
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/jinja/images/cover.png",
+              "alt": "An HTML Jinja template with extends, block, for loop, filter expressions and HTML attributes highlighted",
+              "sha256": "52081e305fc5a29b3100078be62d121edcd8973930ac148ab89e69bcc6c248ff",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "license": "MIT"
+        }
+      ]
+    },
+    {
+      "id": "stablyai.orca-arkts",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/stablyai/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/arkts"
+      },
+      "description": "Syntax highlighting, comment toggling and bracket matching for ArkTS (.ets, .d.ets) files.",
+      "categories": [
+        "syntax",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "commit": "4f64e03f5a6cef37822b63f0a7651ca7b38fbb0c",
+          "contentHash": "5f7acc66ac009f3041741e961ef143a9dbcd55f8f092c80d21be4773a47d6289",
+          "execution": "data",
+          "minimumOrca": "1.4.245",
+          "name": "ArkTS Syntax",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "ArkTS",
+              "detail": ".ets, .d.ets"
+            }
+          ],
+          "fileTypes": [
+            "ets"
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/arkts/images/cover.png",
+              "alt": "An ArkTS component with Entry, Component, State, Watch and Builder decorators and a struct declaration highlighted",
+              "sha256": "cd798d4536ea9b434ef0af77f2b606bde7d920f3bf22fc87981d16cb57f6f0ca",
+              "width": 1600,
+              "height": 1000
+            }
+          },
+          "license": "MIT"
+        }
+      ]
     }
   ]
 }
