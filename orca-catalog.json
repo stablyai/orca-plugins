@@ -484,8 +484,8 @@
       "releases": [
         {
           "version": "2.6.0",
-          "commit": "c6ed9c8a2da3ed74e1222abdc57e4ef549407dd3",
-          "contentHash": "fdbe21b4572f021be8e976bf5b73bb790c007341ae106d556fd492c9bc18cdcf",
+          "commit": "10dec87a2f0add5244484b6a76db5d24f88570ce",
+          "contentHash": "3d55ad5a2417867235f0983fdf392506241a79589dea9fa08be443fdd62aed7d",
           "execution": "sandboxed-ui",
           "minimumOrca": "1.4.248",
           "name": "Excalidraw",
