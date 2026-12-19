@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { command, join, runBatch } from './translate-language-pack.mjs'
+import { command, join, runBatch, applyReview } from './translate-language-pack.mjs'
 
 test('join retains authoritative source and refuses incomplete or extra ids', () => {
   const rows = [{ id: 2, key: 'original', english: 'Source', locked: true }]
@@ -21,7 +21,7 @@ test('fake command exercises failing-row-only retry, independent review, resume 
       fake,
       `let input=''; for await (const chunk of process.stdin) input+=chunk;
 const {stage,rows}=JSON.parse(input);
-console.log(JSON.stringify(stage==='review'?{changes:[{id:2,rating:'minor',reason:'clearer',text:'reviewed'}]}:
+console.log(JSON.stringify(stage==='review'?{ratings:[{id:1,rating:'ok'},{id:2,rating:'minor'}],changes:[{id:2,rating:'minor',reason:'clearer',text:'reviewed'}]}:
 Object.fromEntries(rows.map(row=>[row.id,stage==='repair'?'fixed':row.id===1?'bad':'good']))));`,
     )
     const batch = {
@@ -84,4 +84,34 @@ test('failed retry is bounded and never marks a batch reviewed', async () => {
   } finally {
     rmSync(directory, { recursive: true, force: true })
   }
+})
+
+test('every review id and every non-ok correction are required', () => {
+  const rows = [
+    { id: 1, translation: 'a' },
+    { id: 2, translation: 'b' },
+  ]
+  assert.throws(() => applyReview(rows, { ratings: [{ id: 1, rating: 'ok' }], changes: [] }), /ids/)
+  assert.throws(
+    () =>
+      applyReview(rows, {
+        ratings: [
+          { id: 1, rating: 'ok' },
+          { id: 2, rating: 'minor' },
+        ],
+        changes: [],
+      }),
+    /rating/,
+  )
+  assert.throws(
+    () =>
+      applyReview(rows, {
+        ratings: [
+          { id: 1, rating: 'ok' },
+          { id: 1, rating: 'ok' },
+        ],
+        changes: [],
+      }),
+    /ids/,
+  )
 })

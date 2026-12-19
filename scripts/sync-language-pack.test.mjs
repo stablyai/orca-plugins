@@ -83,3 +83,16 @@ test('forbidden product word exception is restricted to its exact key', () => {
     /Glossary/,
   )
 })
+
+test('workspace and tab stay English, search keywords stay lowercase', () => {
+  const rules = { forbiddenWords: ['không gian làm việc', 'máy chủ'], requiredEnglish: ['workspace', 'tab'] }
+  for (const english of ['workspace', 'tabs']) {
+    const row = { id: 1, key: 'label', english, locked: false }
+    assert.throws(() => checkRows([row], [{ ...row, translation: 'khung' }], rules, api), /Retained/)
+    assert.doesNotThrow(() =>
+      checkRows([row], [{ ...row, translation: english === 'tabs' ? 'các tab' : 'workspace' }], rules, api),
+    )
+  }
+  const row = { id: 1, key: 'settings.search.google', english: 'google', locked: false }
+  assert.throws(() => checkRows([row], [{ ...row, translation: 'Google' }], rules, api), /Lowercase/)
+})

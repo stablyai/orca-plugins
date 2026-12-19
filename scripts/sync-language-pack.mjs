@@ -81,6 +81,19 @@ export function checkRows(expected, rows, rules, api) {
     const problem = api.pluginTranslationStringProblem(row.key, row.translation, () => row.english)
     if (problem) fail(problem)
     const copy = row.translation.replace(/\{\{[^}]*\}\}|`[^`]*`|<[^>]*>|https?:\/\/\S+/g, ' ')
+    for (const term of rules.requiredEnglish ?? []) {
+      if (
+        new RegExp(`\\b${term}s?\\b`, 'i').test(row.english) &&
+        !new RegExp(`\\b${term}\\b`, 'i').test(row.translation)
+      )
+        fail(`Retained English: ${row.key}: ${term}`)
+    }
+    if (
+      row.key.includes('.search.') &&
+      /^[a-z]+$/.test(row.english) &&
+      row.translation !== row.translation.toLowerCase()
+    )
+      fail(`Lowercase search keyword: ${row.key}`)
     for (const word of rules.forbiddenWords) {
       if (rules.exceptions?.[row.key]?.includes(word)) continue
       const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
