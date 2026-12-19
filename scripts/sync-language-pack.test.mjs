@@ -1,0 +1,75 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { changedRows, checkRows, checkPlurals, mergeCatalog } from './sync-language-pack.mjs'
+const orca = process.env.ORCA_DIR
+if (!orca) throw new Error('Set ORCA_DIR')
+const { loadRepoTypeScriptModules } = await import(
+  pathToFileURL(path.join(orca, 'config/scripts/plugin-authoring/generated-contracts/plugin-schema-module-loader.mjs'))
+)
+const { policy } = loadRepoTypeScriptModules({
+  policy: 'src/shared/plugins/languages/plugin-translation-string-policy.ts',
+})
+const forms = await import(pathToFileURL(path.join(orca, 'config/scripts/locale-catalog/locale-plural-forms.mjs')))
+const api = { ...policy, ...forms }
+const glossary = { forbiddenWords: ['browser', 'Hãy'] }
+const locked = (key) => key === 'permission'
+test('added, changed, unchanged and retired keys; merge prunes retired keys', () => {
+  const old = { changed: 'Before', same: 'Same', retired: 'Gone' }
+  const english = { changed: 'After', same: 'Same', added: 'New', permission: 'Allow' }
+  const translations = { changed: 'old translation', same: 'retained', retired: 'discard' }
+  const rows = changedRows(old, english, translations, locked)
+  assert.deepEqual(
+    rows.map((row) => row.key),
+    ['added', 'changed', 'permission'],
+  )
+  assert.equal(rows[1].oldTranslation, 'old translation')
+  assert.equal(rows[2].locked, true)
+  assert.deepEqual(
+    mergeCatalog(
+      translations,
+      english,
+      rows.map((row) => ({ ...row, translation: row.key })),
+    ),
+    { changed: 'changed', same: 'retained', added: 'added', permission: 'permission' },
+  )
+})
+test('one changed plural exports its whole family; locale-specific completeness', () => {
+  const old = { n_one: 'One', n_other: 'Many' }
+  const rows = changedRows(old, { ...old, n_other: 'More' }, { n_one: 'a', n_other: 'b' }, locked)
+  assert.equal(rows.length, 2)
+  assert.doesNotThrow(() => checkPlurals(rows, 'vi'))
+  assert.throws(() => checkPlurals([{ key: 'n_one' }], 'vi'), /plural/)
+  assert.throws(() => checkPlurals(rows, 'ru'), /plural/)
+})
+const expected = [{ id: 1, key: 'greeting', english: '<b>Hello {{name}}</b>', locked: false }]
+const translated = (translation) => [{ ...expected[0], translation }]
+test('ids and immutable source fields must be complete', () => {
+  assert.throws(() => checkRows(expected, [], glossary, api, 'vi'), /ids/)
+  assert.throws(() => checkRows(expected, [{ ...translated('a')[0], id: 2 }], glossary, api, 'vi'), /id/)
+  assert.throws(
+    () => checkRows(expected, [{ ...translated('a')[0], english: 'altered' }], glossary, api, 'vi'),
+    /source/,
+  )
+})
+test('damaged placeholders and tags fail; intact text passes', () => {
+  assert.throws(() => checkRows(expected, translated('<b>Xin chào {{wrong}}</b>'), glossary, api, 'vi'), /Placeholders/)
+  assert.throws(() => checkRows(expected, translated('Xin chào {{name}}'), glossary, api, 'vi'), /Tags/)
+  assert.doesNotThrow(() => checkRows(expected, translated('<b>Xin chào {{name}}</b>'), glossary, api, 'vi'))
+})
+test('host length policy and clear glossary words fail', () => {
+  assert.throws(
+    () => checkRows(expected, translated(`<b>${'a'.repeat(300)} {{name}}</b>`), glossary, api, 'vi'),
+    /exceeds/,
+  )
+  assert.throws(() => checkRows(expected, translated('<b>browser {{name}}</b>'), glossary, api, 'vi'), /Glossary/)
+})
+
+test('removal-only updates prune retired keys without new translations', () => {
+  assert.deepEqual(
+    changedRows({ retired: 'Gone', same: 'Same' }, { same: 'Same' }, { retired: 'x', same: 'y' }, locked),
+    [],
+  )
+  assert.deepEqual(mergeCatalog({ retired: 'x', same: 'y' }, { same: 'Same' }, []), { same: 'y' })
+})

@@ -1,0 +1,15 @@
+{
+  "manifestVersion": 2,
+  "id": "vietnamese",
+  "publisher": "stablyai",
+  "name": "Tiếng Việt",
+  "version": "0.1.0",
+  "description": "Official Vietnamese interface translations for Orca.",
+  "execution": "data",
+  "license": "MIT",
+  "repository": "https://github.com/stablyai/orca-plugins/tree/main/plugins/vietnamese",
+  "engines": { "orca": ">=1.4.245" },
+  "contributes": {
+    "languagePacks": [{ "locale": "vi", "path": "locales/vi.json", "displayName": "Tiếng Việt" }]
+  }
+}

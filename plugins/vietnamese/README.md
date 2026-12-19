@@ -1,0 +1,23 @@
+# Tiếng Việt
+
+Official Vietnamese language pack for desktop Orca. This is an untranslated scaffold, not a released translation. Missing translations use English. Plugins do not load in the phone app. Locked security text is included in the maintenance queue; current Orca ignores its translations until Official-pack support is available.
+
+Requires Orca 1.4.245 or later: that released tag includes manifest v2 and the languagePacks contribution; v1.4.244 still requires pluginApi: 1 even on manifest v2, while this manifest uses the v1.4.245 shape without pluginApi. Publisher is explicit for compatibility before 1.4.246. This is source evidence, not a minimum-version runtime test.
+
+Maintenance lives in `maintenance/vi/`. `source.json` pins the stable source tag and commit; both old and new English catalogs are read from git, never copied here. The first pin describes the source for this empty scaffold. Translation and independent review have not started. Trial translation speed was about 40 seconds per 100 texts; allow roughly 3–4 hours for translation passes over 290 batches including overhead, with review and fixes additional.
+
+From the repository root, set `ORCA_DIR` to a trusted Orca checkout with dependencies installed and all required source commits fetched:
+
+```sh
+node scripts/sync-language-pack.mjs export vi v1.4.315 /tmp/vi-batches
+node scripts/sync-language-pack.mjs check vi /tmp/vi-batches/in-001.json
+node scripts/sync-language-pack.mjs merge vi /tmp/vi-batches/in-*.json
+```
+
+Export is read-only except its output directory, which must not contain old input batches. It exports added/missing keys and changed English values, expands changed plural families, and marks locked keys. Each row has a stable export id, key and English; changed English also carries the old translation. Translate only the `translation` field, keeping metadata intact. Each file contains at most 100 rows.
+
+A different session reviews every row, including destructive actions, permissions, ambiguous terms and contextual glossary rules. After all fixes are verified, that reviewer sets the file-level `reviewed` flag to `true`. This flag records the review assertion; the script cannot verify reviewer identity. `check` verifies a single complete batch. `merge` requires every exported batch for that source, checks source pins, ids, placeholders, tags, whole plural families, glossary and host limits, then removes retired keys and advances the source pin. It never translates text. Run again after an interrupted merge; a crash between the catalog and pin writes can cause harmless re-review of changed text.
+
+Use the latest stable desktop release tag, never main or a prerelease. Export does not query GitHub; the operator/automation must verify the latest stable tag before calling it. Current target: v1.4.315, commit 6aa3a2aeef65267dc1e9a6dd6f259c98294621da. Validators are loaded from ORCA_DIR; use a reviewed current checkout because checks evolve across host versions. Keep the glossary as the single term source; only clear forbidden words are machine-gated, while product names, contextual English terms, gỡ versus xóa and tone require review.
+
+Before release, run Orca’s plugin validator and independent review. Jinjing must approve releasing separately. Then add a catalog entry and generate release metadata using the repository release tools; this scaffold intentionally has neither a catalog listing nor a release entry yet.
