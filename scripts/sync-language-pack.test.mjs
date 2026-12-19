@@ -73,3 +73,13 @@ test('removal-only updates prune retired keys without new translations', () => {
   )
   assert.deepEqual(mergeCatalog({ retired: 'x', same: 'y' }, { same: 'Same' }, []), { same: 'y' })
 })
+
+test('forbidden product word exception is restricted to its exact key', () => {
+  const row = { id: 1, key: 'product', english: 'Browser', locked: false }
+  const rules = { forbiddenWords: ['browser'], exceptions: { product: ['browser'] } }
+  assert.doesNotThrow(() => checkRows([row], [{ ...row, translation: 'Browser' }], rules, api))
+  assert.throws(
+    () => checkRows([{ ...row, key: 'other' }], [{ ...row, key: 'other', translation: 'Browser' }], rules, api),
+    /Glossary/,
+  )
+})

@@ -82,6 +82,7 @@ export function checkRows(expected, rows, rules, api) {
     if (problem) fail(problem)
     const copy = row.translation.replace(/\{\{[^}]*\}\}|`[^`]*`|<[^>]*>|https?:\/\/\S+/g, ' ')
     for (const word of rules.forbiddenWords) {
+      if (rules.exceptions?.[row.key]?.includes(word)) continue
       const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
       if (new RegExp(`(?<![\\p{L}\\p{N}_])${escaped}(?![\\p{L}\\p{N}_])`, 'iu').test(copy)) {
         fail(`Glossary: ${row.key}: ${word}`)
@@ -139,7 +140,7 @@ async function main() {
   const forms = await import(pathToFileURL(path.join(orca, 'config/scripts/locale-catalog/locale-plural-forms.mjs')))
   const api = { ...modules.policy, ...forms }
   const oldEnglish = flatten(JSON.parse(git('show', `${baseline.commit}:${englishPath}`)))
-  const inputFiles = command === 'export' ? [] : args.map(read)
+  const inputFiles = command === 'export' ? [] : args.filter((arg) => arg !== '--json').map(read)
   if (command !== 'export' && !inputFiles.length) fail('Supply batch files')
   const tag = command === 'export' ? args[0] : inputFiles[0].source.tag
   if (!/^v\d+\.\d+\.\d+$/.test(tag ?? '')) fail('Use a stable release tag')
@@ -172,6 +173,28 @@ async function main() {
       fail('Stale or inconsistent source pins')
     const start = expected.length === 0 && input.rows?.length === 0 ? 0 : input.rows?.[0]?.id - 1
     if (!Number.isInteger(start) || start < 0 || start % 100 !== 0) fail('Invalid batch start')
+    if (command === 'check' && args.includes('--json')) {
+      const batch = expected.slice(start, start + 100)
+      const errors = []
+      for (const row of batch) {
+        try {
+          checkRows(
+            [row],
+            input.rows.filter((item) => item.id === row.id),
+            glossary,
+            api,
+          )
+        } catch (error) {
+          errors.push({ id: row.id, reason: error.message })
+        }
+      }
+      for (const row of input.rows) {
+        if (!batch.some((item) => item.id === row.id)) errors.push({ id: row.id, reason: 'Unknown id' })
+      }
+      console.log(JSON.stringify(errors))
+      process.exitCode = errors.length ? 1 : 0
+      return
+    }
     checkRows(expected.slice(start, start + 100), input.rows, glossary, api, locale)
     if (command === 'merge' && input.reviewed !== true)
       fail('Independent review required: set reviewed only after review')

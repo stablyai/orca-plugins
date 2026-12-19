@@ -32,5 +32,6 @@
     "Keep check in English when it means a CI check; other senses need context.",
     "Address the reader as bạn. Use a bare verb in commands, without Hãy.",
     "Review retained English terms, product names and contextual renderings against the source."
-  ]
+  ],
+  "exceptions": {}
 }

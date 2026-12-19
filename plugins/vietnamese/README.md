@@ -21,3 +21,15 @@ A different session reviews every row, including destructive actions, permission
 Use the latest stable desktop release tag, never main or a prerelease. Export does not query GitHub; the operator/automation must verify the latest stable tag before calling it. Current target: v1.4.315, commit 6aa3a2aeef65267dc1e9a6dd6f259c98294621da. Validators are loaded from ORCA_DIR; use a reviewed current checkout because checks evolve across host versions. Keep the glossary as the single term source; only clear forbidden words are machine-gated, while product names, contextual English terms, gỡ versus xóa and tone require review.
 
 Before release, run Orca’s plugin validator and independent review. Jinjing must approve releasing separately. Then add a catalog entry and generate release metadata using the repository release tools; this scaffold intentionally has neither a catalog listing nor a release entry yet.
+
+## Batch runner
+
+Create a clean detached checkout of the pinned stable tag (for example `/tmp/orca-vi-stable-v1.4.315`) and set `ORCA_STABLE_DIR` to it. Keep `ORCA_DIR` pointed at a trusted validator checkout with installed dependencies. The runner starts fresh `codex exec` sessions with gpt-6.1-terra, medium effort, approval never, read-only access and no subagents. It reads structured JSON from the last-message file; source keys and English are joined locally and never rewritten by a model.
+
+```sh
+node scripts/translate-language-pack.mjs vi /tmp/vi-batches --from 1 --to 290 --jobs 4
+# Sparse pilot selection; does not run batches between those listed:
+node scripts/translate-language-pack.mjs vi /tmp/vi-batches --from 1 --to 200 --jobs 3 --only 1,100,200
+```
+
+The runner checks translations, repairs only failing rows once, then has a separate session review the batch blind to its author. It saves `out-NNN.json`, `review-NNN.json` and per-stage timing/token metrics as `NNN-metrics.json`. `problems.json` records unresolved rows/errors; a rerun validates and skips completed outputs. Run only one runner per batch directory at a time. Review changes that fail checks remain problems and do not produce a reviewed output. The runner does not merge catalogs or release plugins. A key-specific forbidden-word exception for a product name uses `exceptions: { "exact.catalog.key": ["browser"] }` in the glossary; other keys still fail that word.
