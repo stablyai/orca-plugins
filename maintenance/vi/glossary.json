@@ -81,7 +81,7 @@
     "Workspace Cleanup deletes workspace data in v1.4.315: use xóa, including removed. Removing secrets deletes data: xóa. Artifact is artifact, never sản phẩm.",
     "Recheck Workspace Cleanup deletion versus archiving in source for each target release; do not carry the v1.4.315 behavior forward without checking.",
     "Check each caller before unifying short labels. Agent Idle = Không hoạt động (not waiting); browser Grab = Lấy; setup script = script thiết lập; workspace Sleep = Ngủ; Unassigned ports/shortcuts = Chưa được gán.",
-    "Keep merge request in English. Use provider-first GitHub issue / Linear issue consistently. Follow source capitalization. Names quoted in settings paths and button references must match their actual localized controls; retain external vendor labels such as Google Desktop app."
+    "Keep merge request in English. Use provider-first GitHub issue / Linear issue consistently. Leading code names, commands and file names keep exact case; mid-sentence inserted fragments stay lowercase. Names quoted in settings paths and button references must match their actual localized controls; retain external vendor labels such as Google Desktop app."
   ],
   "exceptions": {
     "auto.components.feature.wall.BrowserUseSkillSetupCard.d5bb1cd4ba": ["browser"],

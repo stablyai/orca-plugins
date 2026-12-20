@@ -13387,7 +13387,7 @@
             "009548060d": "đầu vào",
             "0534c76311": "Công tắc chính cho thông báo Orca trên máy tính.",
             "079c29aeb5": "flac",
-            "10d83ef8dc": "Thông báo khi agent lập trình chuyển từ trạng thái đang làm việc sang nhàn rỗi.",
+            "10d83ef8dc": "Thông báo khi agent lập trình chuyển từ trạng thái đang làm việc sang không hoạt động.",
             "193e1f107c": "tác vụ",
             "209323590a": "Chuông terminal",
             "25f58f061f": "Bật thông báo",
@@ -16188,8 +16188,8 @@
           "deleteCount_other": "Xóa {{count}} workspace",
           "deleteSelected": "Xóa mục đã chọn",
           "sleep": "Ngủ",
-          "sleepCount_one": "Ngủ {{count}} workspace",
-          "sleepCount_other": "Ngủ {{count}} workspace"
+          "sleepCount_one": "Cho {{count}} workspace ngủ",
+          "sleepCount_other": "Cho {{count}} workspace ngủ"
         },
         "workspaceBoardStatus": {
           "done": "Xong",
@@ -17307,8 +17307,8 @@
             "claudeResetEffectSession": "khôi phục ngay giới hạn 5 giờ",
             "claudeResetEffectWeekly": "khôi phục ngay giới hạn hằng tuần",
             "claudeResetKindFableTitle": "Lượt đặt lại Fable",
-            "claudeResetKindFable_one": "Lượt đặt lại Fable",
-            "claudeResetKindFable_other": "Lượt đặt lại Fable",
+            "claudeResetKindFable_one": "lượt đặt lại Fable",
+            "claudeResetKindFable_other": "lượt đặt lại Fable",
             "claudeResetKindFullTitle": "Lượt đặt lại toàn bộ",
             "claudeResetKindFull_one": "lượt đặt lại toàn bộ",
             "claudeResetKindFull_other": "lượt đặt lại toàn bộ",
@@ -22386,18 +22386,18 @@
           "deploy": "deploy",
           "email": "email",
           "event": "sự kiện",
-          "githubActionsBuild": "Bản dựng GitHub Actions",
-          "githubEvent": "Sự kiện GitHub",
+          "githubActionsBuild": "bản dựng GitHub Actions",
+          "githubEvent": "sự kiện GitHub",
           "githubIssue": "GitHub issue",
-          "githubReply": "Phản hồi trên GitHub",
+          "githubReply": "phản hồi trên GitHub",
           "linearIssue": "Linear issue",
-          "prClose": "Đóng PR",
-          "prMerge": "Merge PR",
-          "prReview": "Review PR",
-          "prUpdate": "Cập nhật PR",
+          "prClose": "đóng PR",
+          "prMerge": "merge PR",
+          "prReview": "review PR",
+          "prUpdate": "cập nhật PR",
           "securityAlert": "cảnh báo bảo mật",
-          "slackReaction": "Biểu cảm trên Slack",
-          "slackReply": "Phản hồi trên Slack",
+          "slackReaction": "biểu cảm trên Slack",
+          "slackReply": "phản hồi trên Slack",
           "webhook": "webhook"
         },
         "waitingOnEvent": "Đang chờ {{what}}",
@@ -25657,7 +25657,7 @@
         "useGcloudLogin": "Dùng thông tin đăng nhập gcloud của bạn",
         "useGoogle": "Dùng thông tin đăng nhập Google của bạn",
         "verifyGoogleAccount": "Xác minh tài khoản Google",
-        "yourAgyVersion": "Agy của bạn · v{{version}}"
+        "yourAgyVersion": "agy của bạn · v{{version}}"
       },
       "approval": {
         "allow": "Cho phép",
@@ -29542,7 +29542,7 @@
     },
     "kind": {
       "addedByThem": "Họ đã thêm",
-      "addedByUs": "Bên ta đã thêm",
+      "addedByUs": "Chúng ta đã thêm",
       "bothAdded": "Cả hai bên đã thêm",
       "bothDeleted": "Cả hai bên đã xóa",
       "bothModified": "Cả hai bên đã sửa",
@@ -29654,8 +29654,8 @@
       "recipeNotFound": "Không tìm thấy recipe: {{recipeId}}",
       "recipeResultMissing": "Recipe không tạo ra kết quả JSON.",
       "recipeResultNotJsonObject": "Stdout của recipe phải là một đối tượng JSON.",
-      "recipeResultPairingCodeInvalid": "PairingCode trong kết quả recipe không phải là mã ghép nối Orca hợp lệ.",
-      "recipeResultProjectRootNotAbsolute": "ProjectRoot trong kết quả recipe phải là đường dẫn tuyệt đối trong môi trường chạy.",
+      "recipeResultPairingCodeInvalid": "pairingCode trong kết quả recipe không phải là mã ghép nối Orca hợp lệ.",
+      "recipeResultProjectRootNotAbsolute": "projectRoot trong kết quả recipe phải là đường dẫn tuyệt đối trong môi trường chạy.",
       "recipeTimedOut": "Bước {{mode}} của recipe không hoàn tất trong vòng {{timeout}}, nên Orca đã dừng bước này. Kiểm tra đầu ra của recipe hoặc tăng timeoutSeconds trong orca.yaml nếu cần thêm thời gian.",
       "remoteRepoUnsupported": "Trong v1, các recipe VM tạm thời chạy trên host máy tính cục bộ.",
       "repoNotFound": "Không tìm thấy repo: {{repoId}}",
@@ -30652,7 +30652,7 @@
         "control": "ký tự điều khiển",
         "direction": "ký tự điều khiển hướng văn bản",
         "other": "các ký tự vô hình khác",
-        "tag": "Thẻ Unicode",
+        "tag": "thẻ Unicode",
         "variationSelector": "ký tự chọn biến thể nằm lẻ",
         "zeroWidth": "ký tự có độ rộng bằng không"
       },
@@ -30861,7 +30861,7 @@
       "fileUnreadable": "Không thể đọc tệp đã chọn.",
       "manifestInvalid": "pet.json không hợp lệ.",
       "manifestMissing": "Gói thiếu pet.json.",
-      "manifestParseFailed": "Pet.json không hợp lệ: {{detail}}",
+      "manifestParseFailed": "pet.json không hợp lệ: {{detail}}",
       "manifestSymlink": "pet.json không được là liên kết tượng trưng.",
       "notAFile": "Đường dẫn đã chọn không trỏ đến một tệp",
       "pathUnreadable": "Không thể đọc đường dẫn đã chọn.",
@@ -31092,7 +31092,7 @@
       "inputTooLarge": "Tham chiếu dự án quá lớn để xử lý.",
       "inputUnparseable": "Không thể phân tích dữ liệu đầu vào. Cần có URL dự án GitHub hoặc `owner/number`.",
       "invalidItemType": "Loại mục không hợp lệ.",
-      "invalidOwnerType": "OwnerType không hợp lệ.",
+      "invalidOwnerType": "ownerType không hợp lệ.",
       "invalidPositiveInteger": "{{field}} không hợp lệ: phải là số nguyên dương.",
       "invalidSlug": "{{field}} không hợp lệ: \"{{value}}\" không phải là slug GitHub hợp lệ.",
       "issueNotFound": "Không tìm thấy issue.",
@@ -34956,7 +34956,7 @@
     },
     "sleep": {
       "resumeThis": "Tiếp tục terminal này",
-      "title": "Terminal đang tạm nghỉ"
+      "title": "Terminal đang ngủ"
     },
     "stalledDaemonBanner": {
       "body": "Công việc chạy nền trên máy tính này đang bị đình trệ. Việc nhập liệu và mở terminal mới có thể không hoạt động. Khởi động lại dịch vụ terminal sẽ kết thúc các terminal và lệnh đang chạy của dịch vụ.",

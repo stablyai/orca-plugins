@@ -1,6 +1,6 @@
 # Language pack maintenance
 
-Maintenance lives in `maintenance/vi/`. `source.json` pins the stable source tag and commit; both old and new English catalogs are read from git, never copied here. The first pin describes the source for this empty scaffold. The first full translation and cleanup are complete; separate independent reading of saved rewrites is pending. Trial translation speed was about 40 seconds per 100 texts; allow roughly 3–4 hours for translation passes over 290 batches including overhead, with review and fixes additional.
+Maintenance lives in `maintenance/vi/`. `source.json` pins the stable source tag and commit; both old and new English catalogs are read from git, never copied here. The pin records the English source for the populated catalog. Full translation, cleanup and the separate independent reading of saved rewrites are complete. Trial translation speed was about 40 seconds per 100 texts; allow roughly 3–4 hours for translation passes over 290 batches including overhead, with review and fixes additional.
 
 From the repository root, set `ORCA_DIR` to a trusted Orca checkout with dependencies installed and all required source commits fetched:
 

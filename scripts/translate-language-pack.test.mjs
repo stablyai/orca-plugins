@@ -185,3 +185,15 @@ test('legacy confirmation is required and skipped rows survive resume', async ()
     rmSync(directory, { recursive: true, force: true })
   }
 })
+
+test('a stamp cannot override a non-ok new-style confirmation', () => {
+  assert.throws(
+    () =>
+      requireConfirmation({
+        confirmedBy: 'separate check',
+        rewrittenIds: [1],
+        confirmation: { ratings: [{ id: 1, rating: 'minor' }] },
+      }),
+    /Unconfirmed saved rewrite/,
+  )
+})

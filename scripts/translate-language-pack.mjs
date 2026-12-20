@@ -40,7 +40,7 @@ export function requireIntentionalEnglish(rows, review) {
   return rows.filter((row) => row.translation === row.english && row.english.trim().split(/\s+/).length >= 2 && !review.intentionalEnglish?.includes(row.id)).map((row) => ({ id: row.id, reason: 'Unconfirmed English' }))
 }
 export function requireConfirmation(saved) {
-  if (typeof saved.confirmedBy === 'string' && saved.confirmedBy.trim()) return
+  if (saved.rewrittenIds === undefined && typeof saved.confirmedBy === 'string' && saved.confirmedBy.trim()) return
   if (!Array.isArray(saved.rewrittenIds) || !Array.isArray(saved.confirmation?.ratings)) throw Error('Separate confirmation or confirmedBy required')
   const ratings = new Map(saved.confirmation.ratings.map((item) => [item.id, item.rating]))
   if (ratings.size !== saved.confirmation.ratings.length || saved.rewrittenIds.some((id) => !saved.skipped?.some((item) => item.id === id) && ratings.get(id) !== 'ok')) throw Error('Unconfirmed saved rewrite')

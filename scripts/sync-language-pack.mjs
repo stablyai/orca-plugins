@@ -68,6 +68,13 @@ export function checkRows(expected, rows, rules, api) {
     }
     if (typeof row.translation !== 'string' || !row.translation.trim()) fail(`Missing translation: ${row.key}`)
     const issues = []
+    const names = new Set(
+      row.english.match(
+        /\b[a-z]+(?:[A-Z][A-Za-z0-9]*)+\b|\b[A-Za-z_][\w-]*\.(?:json|ya?ml|toml|[cm]?js|tsx?|jsx|md|txt|sh|html|css|exe)\b/g,
+      ) ?? [],
+    )
+    for (const name of names)
+      if (!row.translation.includes(name)) issues.push(`Code/file spelling: ${row.key}: ${name}`)
     if (
       JSON.stringify(tokens(row.english, /(?<!\{)\$?\{[^{}]+\}(?!\})/g)) !==
       JSON.stringify(tokens(row.translation, /(?<!\{)\$?\{[^{}]+\}(?!\})/g))

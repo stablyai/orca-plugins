@@ -182,3 +182,19 @@ test('skipping a plural form clears all old family translations', () => {
   )
   assert.throws(() => validateMerge([{ ...pins, reviewed: true, rows: expected }], expected, pins), /confirmedBy/)
 })
+
+test('code and file names preserve exact spelling', () => {
+  const row = { id: 1, key: 'x', english: 'pairingCode projectRoot pet.json', locked: false }
+  assert.throws(
+    () => checkRows([row], [{ ...row, translation: 'PairingCode ProjectRoot Pet.json' }], { forbiddenWords: [] }, api),
+    /Code\/file spelling/,
+  )
+  assert.doesNotThrow(() =>
+    checkRows(
+      [row],
+      [{ ...row, translation: 'pairingCode projectRoot pet.json không hợp lệ' }],
+      { forbiddenWords: [] },
+      api,
+    ),
+  )
+})
