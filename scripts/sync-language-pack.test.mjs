@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { changedRows, checkRows, checkPlurals, mergeCatalog } from './sync-language-pack.mjs'
+import { changedRows, checkRows, checkPlurals, mergeCatalog, validateMerge } from './sync-language-pack.mjs'
 const orca = process.env.ORCA_DIR
 if (!orca) throw new Error('Set ORCA_DIR')
 const { loadRepoTypeScriptModules } = await import(
@@ -101,10 +101,10 @@ test('workspace and tab stay English, search keywords stay lowercase', () => {
       checkRows([row], [{ ...row, translation: english === 'tabs' ? 'các tab' : 'workspace' }], rules, api),
     )
   }
-  const row = { id: 1, key: 'settings.search.google', english: 'google', locked: false }
-  assert.throws(() => checkRows([row], [{ ...row, translation: 'Google' }], rules, api), /Lowercase/)
-  const keyword = { ...row, key: 'accounts.keyword.google' }
-  assert.throws(() => checkRows([keyword], [{ ...keyword, translation: 'Google' }], rules, api), /Lowercase/)
+  const row = { id: 1, key: 'settings.search.sample', english: 'sample', locked: false }
+  assert.throws(() => checkRows([row], [{ ...row, translation: 'Sample' }], rules, api), /Lowercase/)
+  const keyword = { ...row, key: 'accounts.keyword.sample' }
+  assert.throws(() => checkRows([keyword], [{ ...keyword, translation: 'Sample' }], rules, api), /Lowercase/)
 })
 
 test('literal Orca CLI command names remain English outside backticks', () => {
@@ -130,4 +130,38 @@ test('retained English rules inspect prose rather than placeholders or commands'
     const row = { id: 1, key: 'hint', english, locked: false }
     assert.doesNotThrow(() => checkRows([row], [{ ...row, translation: english }], rules, api))
   }
+})
+
+test('merge refuses unreviewed, stale and incomplete files; skipped rows are omitted', () => {
+  const expected = [
+      { id: 1, key: 'a' },
+      { id: 2, key: 'b' },
+    ],
+    pins = { locale: 'vi', source: { commit: 'new' }, baseline: { commit: 'old' } }
+  const input = { ...pins, reviewed: true, rows: expected }
+  assert.throws(() => validateMerge([{ ...input, reviewed: false }], expected, pins), /review/)
+  assert.throws(() => validateMerge([{ ...input, source: { commit: 'wrong' } }], expected, pins), /pins/)
+  assert.throws(() => validateMerge([{ ...input, rows: [expected[0]] }], expected, pins), /Incomplete/)
+  assert.deepEqual(
+    validateMerge([{ ...input, skipped: [{ id: 2, reason: 'not confirmed' }] }], expected, pins).skippedKeys,
+    ['b'],
+  )
+})
+test('single brace placeholders, lost edge spaces and multiple glossary faults fail', () => {
+  const row = { id: 1, key: 'a', english: ' Open {host} using ${file} ', locked: false }
+  assert.throws(
+    () => checkRows([row], [{ ...row, translation: 'Mở {máy} dùng ${tệp}' }], { forbiddenWords: [] }, api),
+    /Single-brace.*Lost edge space/,
+  )
+  const plain = { id: 1, key: 'a', english: 'one', locked: false }
+  assert.throws(
+    () =>
+      checkRows(
+        [plain],
+        [{ ...plain, translation: 'browser profile' }],
+        { forbiddenWords: ['browser', 'profile'] },
+        api,
+      ),
+    /browser.*profile/,
+  )
 })

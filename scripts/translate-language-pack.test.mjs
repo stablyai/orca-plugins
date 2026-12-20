@@ -13,7 +13,7 @@ test('join retains authoritative source and refuses incomplete or extra ids', ()
 })
 
 test('fake command exercises failing-row-only retry, independent review, resume and stale rejection', async () => {
-  const directory = mkdtempSync(path.join(tmpdir(), 'vi-runner-test-'))
+  const directory = mkdtempSync(path.join(tmpdir(), 'vi-plugin-batches-'))
   try {
     const fake = path.join(directory, 'fake.mjs'),
       file = path.join(directory, 'in-001.json')
@@ -21,7 +21,7 @@ test('fake command exercises failing-row-only retry, independent review, resume 
       fake,
       `let input=''; for await (const chunk of process.stdin) input+=chunk;
 const {stage,rows}=JSON.parse(input);
-console.log(JSON.stringify(stage==='review'?{ratings:[{id:1,rating:'ok'},{id:2,rating:'minor'}],changes:[{id:2,rating:'minor',reason:'clearer',text:'reviewed'}]}:
+console.log(JSON.stringify(stage==='confirm'?{ratings:rows.map(row=>({id:row.id,rating:'ok'})),changes:[]}:stage==='review'?{ratings:[{id:1,rating:'ok'},{id:2,rating:'minor'}],changes:[{id:2,rating:'minor',reason:'clearer',text:'reviewed'}]}:
 Object.fromEntries(rows.map(row=>[row.id,stage==='repair'?'fixed':row.id===1?'bad':'good']))));`,
     )
     const batch = {
@@ -45,7 +45,7 @@ Object.fromEntries(rows.map(row=>[row.id,stage==='repair'?'fixed':row.id===1?'ba
     assert.equal(await runBatch(file, {}, call, check), 'finished')
     assert.deepEqual(
       calls.map((item) => item.stage),
-      ['translate', 'repair', 'review'],
+      ['translate', 'repair', 'review', 'confirm'],
     )
     assert.deepEqual(calls[1].ids, [1])
     const output = JSON.parse(readFileSync(path.join(directory, 'out-001.json')))
@@ -63,8 +63,8 @@ Object.fromEntries(rows.map(row=>[row.id,stage==='repair'?'fixed':row.id===1?'ba
   }
 })
 
-test('failed retry is bounded and never marks a batch reviewed', async () => {
-  const directory = mkdtempSync(path.join(tmpdir(), 'vi-runner-test-'))
+test('failed repair is bounded and writes explicit skipped ids', async () => {
+  const directory = mkdtempSync(path.join(tmpdir(), 'vi-plugin-batches-'))
   try {
     const file = path.join(directory, 'in-001.json')
     writeFileSync(file, JSON.stringify({ rows: [{ id: 1, key: 'a', english: 'A', locked: false }] }))
@@ -80,7 +80,7 @@ test('failed retry is bounded and never marks a batch reviewed', async () => {
     )
     assert.equal(calls, 2)
     assert.equal(result.errors.length, 1)
-    assert.throws(() => readFileSync(path.join(directory, 'out-001.json')))
+    assert.deepEqual(JSON.parse(readFileSync(path.join(directory, 'out-001.json'))).skipped, [{ id: 1, reason: 'bad' }])
   } finally {
     rmSync(directory, { recursive: true, force: true })
   }
@@ -120,4 +120,37 @@ test('multiword English requires explicit reviewer confirmation', () => {
   const rows = [{ id: 1, english: 'Could not load accounts', translation: 'Could not load accounts' }]
   assert.throws(() => requireIntentionalEnglish(rows, {}), /Unconfirmed English/)
   assert.doesNotThrow(() => requireIntentionalEnglish(rows, { intentionalEnglish: [1] }))
+})
+
+test('a failed rewrite is repaired once and independently confirmed before output', async () => {
+  const directory = mkdtempSync(path.join(tmpdir(), 'vi-plugin-batches-'))
+  try {
+    const file = path.join(directory, 'in-001.json')
+    writeFileSync(file, JSON.stringify({ rows: [{ id: 1, key: 'a', english: 'A', locked: false }] }))
+    const stages = []
+    const call = async (stage) => {
+      stages.push(stage)
+      if (stage === 'translate') return { 1: 'good' }
+      if (stage === 'repair') return { 1: 'fixed' }
+      return stage === 'review'
+        ? {
+            ratings: [{ id: 1, rating: 'minor' }],
+            changes: [{ id: 1, rating: 'minor', reason: 'better', text: 'bad' }],
+          }
+        : {
+            ratings: [{ id: 1, rating: 'major' }],
+            changes: [{ id: 1, rating: 'major', reason: 'still wrong', text: 'other' }],
+          }
+    }
+    const result = await runBatch(file, {}, call, async (v) =>
+      v.rows
+        .filter((r) => r.translation === 'bad' && !v.skipped?.some((s) => s.id === r.id))
+        .map((r) => ({ id: r.id, reason: 'bad' })),
+    )
+    assert.deepEqual(stages, ['translate', 'review', 'repair', 'confirm'])
+    assert.equal(result.errors[0].id, 1)
+    assert.equal(JSON.parse(readFileSync(path.join(directory, 'out-001.json'))).skipped[0].id, 1)
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
 })

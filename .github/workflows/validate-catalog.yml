@@ -54,7 +54,7 @@ jobs:
         working-directory: catalog
         env:
           ORCA_DIR: ${{ github.workspace }}/orca
-        run: node --test "tools/**/*.test.mjs"
+        run: node --test "tools/**/*.test.mjs" "scripts/**/*.test.mjs"
 
       - name: Check plugins/ release entries are current
         working-directory: catalog

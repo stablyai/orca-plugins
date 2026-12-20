@@ -8,8 +8,16 @@
   "execution": "data",
   "license": "MIT",
   "repository": "https://github.com/stablyai/orca-plugins/tree/main/plugins/vietnamese",
-  "engines": { "orca": ">=1.4.245" },
+  "engines": {
+    "orca": ">=1.4.246"
+  },
   "contributes": {
-    "languagePacks": [{ "locale": "vi", "path": "locales/vi.json", "displayName": "Tiếng Việt" }]
+    "languagePacks": [
+      {
+        "locale": "vi",
+        "path": "locales/vi.json",
+        "displayName": "Tiếng Việt"
+      }
+    ]
   }
 }

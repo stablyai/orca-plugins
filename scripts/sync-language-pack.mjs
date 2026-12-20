@@ -66,6 +66,18 @@ export function checkRows(expected, rows, rules, api) {
       if (row[field] !== original[field]) fail(`Changed source: ${row.id} ${field}`)
     }
     if (typeof row.translation !== 'string' || !row.translation.trim()) fail(`Missing translation: ${row.key}`)
+    const issues = []
+    if (
+      JSON.stringify(tokens(row.english, /(?<!\{)\$?\{[^{}]+\}(?!\})/g)) !==
+      JSON.stringify(tokens(row.translation, /(?<!\{)\$?\{[^{}]+\}(?!\})/g))
+    )
+      issues.push(`Single-brace placeholders: ${row.key}`)
+    for (const edge of ['^ +', ' +$'])
+      if (
+        (row.english.match(new RegExp(edge))?.[0].length ?? 0) >
+        (row.translation.match(new RegExp(edge))?.[0].length ?? 0)
+      )
+        issues.push(`Lost edge space: ${row.key}`)
     if (
       !api.interpolationVariablesMatch(
         row.key,
@@ -73,35 +85,36 @@ export function checkRows(expected, rows, rules, api) {
         tokens(row.translation, /\{\{[^}]+\}\}/g),
       )
     )
-      fail(`Placeholders: ${row.key}`)
+      issues.push(`Placeholders: ${row.key}`)
     if (
       JSON.stringify(row.english.match(/<\/?[A-Za-z][^>]*>/g) ?? []) !==
       JSON.stringify(row.translation.match(/<\/?[A-Za-z][^>]*>/g) ?? [])
     )
-      fail(`Tags: ${row.key}`)
+      issues.push(`Tags: ${row.key}`)
     const problem = api.pluginTranslationStringProblem(row.key, row.translation, () => row.english)
-    if (problem) fail(problem)
+    if (problem) issues.push(problem)
     const copy = readable(row.translation)
     for (const term of rules.requiredEnglish ?? []) {
       if (
         new RegExp(`\\b${term}s?\\b`, 'i').test(readable(row.english)) &&
         !new RegExp(`\\b${term}\\b`, 'i').test(copy)
       )
-        fail(`Retained English: ${row.key}: ${term}`)
+        issues.push(`Retained English: ${row.key}: ${term}`)
     }
     if (
       /\.(?:search|keywords?)\./.test(row.key) &&
       /^[a-z]+$/.test(row.english) &&
       row.translation !== row.translation.toLowerCase()
     )
-      fail(`Lowercase search keyword: ${row.key}`)
+      issues.push(`Lowercase search keyword: ${row.key}`)
     for (const word of rules.forbiddenWords) {
       if (rules.exceptions?.[row.key]?.includes(word)) continue
       const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
       if (new RegExp(`(?<![\\p{L}\\p{N}_])${escaped}(?![\\p{L}\\p{N}_])`, 'iu').test(copy)) {
-        fail(`Glossary: ${row.key}: ${word}`)
+        issues.push(`Glossary: ${row.key}: ${word}`)
       }
     }
+    if (issues.length) fail(issues.join('; '))
   }
 }
 export function checkPlurals(rows, locale) {
@@ -117,6 +130,41 @@ export function mergeCatalog(translations, english, reviewed) {
   const merged = Object.fromEntries(Object.entries(translations).filter(([key]) => key in english))
   for (const row of reviewed) merged[row.key] = row.translation
   return nest(merged)
+}
+export function validateMerge(inputs, expected, pins) {
+  const all = [],
+    skipped = new Set()
+  for (const input of inputs) {
+    if (input.reviewed !== true) fail('Independent review required')
+    for (const field of ['locale', 'source', 'baseline'])
+      if (JSON.stringify(input[field]) !== JSON.stringify(pins[field])) fail('Stale or inconsistent source pins')
+    for (const item of input.skipped ?? []) {
+      if (!input.rows.some((row) => row.id === item.id) || typeof item.reason !== 'string' || !item.reason.trim())
+        fail('Invalid skipped id or reason')
+      skipped.add(item.id)
+    }
+    all.push(...input.rows)
+  }
+  const families = new Set(
+    expected.filter((row) => skipped.has(row.id) && plural.test(row.key)).map((row) => row.key.replace(plural, '')),
+  )
+  for (const row of expected) if (plural.test(row.key) && families.has(row.key.replace(plural, ''))) skipped.add(row.id)
+  const originals = new Map(expected.map((row) => [row.id, row]))
+  for (const row of all)
+    for (const field of ['key', 'english', 'locked', 'oldTranslation'])
+      if (row[field] !== originals.get(row.id)?.[field]) fail('Changed merge source')
+  const ids = new Set(expected.map((row) => row.id))
+  if (
+    all.length !== expected.length ||
+    new Set(all.map((row) => row.id)).size !== expected.length ||
+    all.some((row) => !ids.has(row.id))
+  )
+    fail('Incomplete merge ids')
+  return {
+    rows: all.filter((row) => !skipped.has(row.id)),
+    expected: expected.filter((row) => !skipped.has(row.id)),
+    skippedKeys: expected.filter((row) => skipped.has(row.id)).map((row) => row.key),
+  }
 }
 async function main() {
   const [command, locale, ...args] = process.argv.slice(2)
@@ -177,7 +225,7 @@ async function main() {
     console.log(`${expected.length} texts, ${Math.max(1, Math.ceil(expected.length / 100))} batches; ${tag} ${commit}`)
     return
   }
-  const reviewed = []
+  const mergedInput = command === 'merge' ? validateMerge(inputFiles, expected, { locale, source, baseline }) : null
   for (const input of inputFiles) {
     if (
       input.locale !== locale ||
@@ -188,7 +236,13 @@ async function main() {
     const start = expected.length === 0 && input.rows?.length === 0 ? 0 : input.rows?.[0]?.id - 1
     if (!Number.isInteger(start) || start < 0 || start % 100 !== 0) fail('Invalid batch start')
     if (command === 'check' && args.includes('--json')) {
-      const batch = expected.slice(start, start + 100)
+      const omitted = new Set(
+        (input.skipped ?? []).map((item) => {
+          if (!input.rows.some((row) => row.id === item.id) || !item.reason?.trim()) fail('Invalid skipped row')
+          return item.id
+        }),
+      )
+      const batch = expected.slice(start, start + 100).filter((row) => !omitted.has(row.id))
       const errors = []
       for (const row of batch) {
         try {
@@ -203,24 +257,34 @@ async function main() {
         }
       }
       for (const row of input.rows) {
-        if (!batch.some((item) => item.id === row.id)) errors.push({ id: row.id, reason: 'Unknown id' })
+        if (!omitted.has(row.id) && !batch.some((item) => item.id === row.id))
+          errors.push({ id: row.id, reason: 'Unknown id' })
       }
       console.log(JSON.stringify(errors))
       process.exitCode = errors.length ? 1 : 0
       return
     }
-    checkRows(expected.slice(start, start + 100), input.rows, glossary, api, locale)
+    checkRows(
+      expected.slice(start, start + 100).filter((row) => !(input.skipped ?? []).some((item) => item.id === row.id)),
+      input.rows.filter((row) => !(input.skipped ?? []).some((item) => item.id === row.id)),
+      glossary,
+      api,
+    )
     if (command === 'merge' && input.reviewed !== true)
       fail('Independent review required: set reviewed only after review')
-    reviewed.push(...input.rows)
   }
   if (command === 'check') {
     console.log('Batch checks passed')
     return
   }
-  checkRows(expected, reviewed, glossary, api, locale)
-  checkPlurals(reviewed, locale)
-  const catalog = mergeCatalog(translations, english, reviewed)
+  checkRows(mergedInput.expected, mergedInput.rows, glossary, api)
+  checkPlurals(mergedInput.rows, locale)
+  const skippedKeys = new Set(mergedInput.skippedKeys)
+  const catalog = mergeCatalog(
+    Object.fromEntries(Object.entries(translations).filter(([key]) => !skippedKeys.has(key))),
+    english,
+    mergedInput.rows,
+  )
   const checked = modules.artifact.checkPluginLanguagePackForAuthoring(
     JSON.stringify(catalog),
     modules.policy.englishSourceLookup(nest(english)),
@@ -229,7 +293,7 @@ async function main() {
   if (Buffer.byteLength(JSON.stringify(catalog, null, 2) + '\n') > 5 * 1024 * 1024) fail('Catalog exceeds 5 MiB')
   write(catalogPath, catalog)
   write(path.join(maintenance, 'source.json'), source)
-  console.log(`Merged ${reviewed.length} reviewed texts and removed retired keys`)
+  console.log(`Merged ${mergedInput.rows.length} reviewed texts and removed retired keys`)
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
   main().catch((error) => {
