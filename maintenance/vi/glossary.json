@@ -75,11 +75,13 @@
     "Keep check in English when it means a CI check; other senses need context.",
     "Address the reader as bạn. Use a bare verb in commands, without Hãy.",
     "Review retained English terms, product names and contextual renderings against the source.",
-    "Code or PR review = review; otherwise xem lại. Archive a workspace = archive. Forget a saved key, cookie or memory = xóa; Forget a server = gỡ (unlink only). Dismiss a message = đóng. Hosted = đang chạy. Desktop app = máy tính. Comment thread = cuộc thảo luận.",
+    "Code or PR review = review; otherwise xem lại. Archive a workspace = archive. Forget a saved key, cookie or memory = xóa; Forget a server = gỡ (unlink only). Dismiss a message = đóng. Hosted review = PR/MR; Orca hosted = Chạy trên Orca; use đang chạy only for actually running services. Desktop app = máy tính. Comment thread = cuộc thảo luận.",
     "Keep workspace and tab in English in every session, including plural English forms. Never use thẻ for a browser tab.",
     "Search keyword rows with a single lowercase English word must be lowercase search terms, as a person would type; translate meaning rather than capitalizing product labels.",
     "Workspace Cleanup deletes workspace data in v1.4.315: use xóa, including removed. Removing secrets deletes data: xóa. Artifact is artifact, never sản phẩm.",
-    "Recheck Workspace Cleanup deletion versus archiving in source for each target release; do not carry the v1.4.315 behavior forward without checking."
+    "Recheck Workspace Cleanup deletion versus archiving in source for each target release; do not carry the v1.4.315 behavior forward without checking.",
+    "Check each caller before unifying short labels. Agent Idle = Không hoạt động (not waiting); browser Grab = Lấy; setup script = script thiết lập; workspace Sleep = Ngủ; Unassigned ports/shortcuts = Chưa được gán.",
+    "Keep merge request in English. Use provider-first GitHub issue / Linear issue consistently. Follow source capitalization. Names quoted in settings paths and button references must match their actual localized controls; retain external vendor labels such as Google Desktop app."
   ],
   "exceptions": {
     "auto.components.feature.wall.BrowserUseSkillSetupCard.d5bb1cd4ba": ["browser"],
