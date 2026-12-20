@@ -58,6 +58,14 @@ test('damaged placeholders and tags fail; intact text passes', () => {
   assert.throws(() => checkRows(expected, translated('Xin chào {{name}}'), glossary, api, 'vi'), /Tags/)
   assert.doesNotThrow(() => checkRows(expected, translated('<b>Xin chào {{name}}</b>'), glossary, api, 'vi'))
 })
+test('review cannot introduce a repeated placeholder', () => {
+  const row = { id: 1, key: 'bot', english: 'Message {{name}}', locked: false }
+  assert.throws(
+    () => checkRows([row], [{ ...row, translation: '{{name}} gửi {{name}}' }], { forbiddenWords: [] }, api),
+    /Placeholders/,
+  )
+})
+
 test('host length policy and clear glossary words fail', () => {
   assert.throws(
     () => checkRows(expected, translated(`<b>${'a'.repeat(300)} {{name}}</b>`), glossary, api, 'vi'),
@@ -95,4 +103,31 @@ test('workspace and tab stay English, search keywords stay lowercase', () => {
   }
   const row = { id: 1, key: 'settings.search.google', english: 'google', locked: false }
   assert.throws(() => checkRows([row], [{ ...row, translation: 'Google' }], rules, api), /Lowercase/)
+  const keyword = { ...row, key: 'accounts.keyword.google' }
+  assert.throws(() => checkRows([keyword], [{ ...keyword, translation: 'Google' }], rules, api), /Lowercase/)
+})
+
+test('literal Orca CLI command names remain English outside backticks', () => {
+  const row = { id: 1, key: 'help', english: 'Run orca browser identity set', locked: false }
+  assert.doesNotThrow(() =>
+    checkRows([row], [{ ...row, translation: 'Chạy orca browser identity set' }], { forbiddenWords: ['browser'] }, api),
+  )
+  assert.throws(
+    () =>
+      checkRows(
+        [row],
+        [{ ...row, translation: 'browser: chạy orca browser identity set' }],
+        { forbiddenWords: ['browser'] },
+        api,
+      ),
+    /Glossary/,
+  )
+})
+
+test('retained English rules inspect prose rather than placeholders or commands', () => {
+  const rules = { forbiddenWords: [], requiredEnglish: ['workspace', 'tab'] }
+  for (const english of ['{{name}}: {{workspaces}}', '`tabs`', 'orca workspaces list']) {
+    const row = { id: 1, key: 'hint', english, locked: false }
+    assert.doesNotThrow(() => checkRows([row], [{ ...row, translation: english }], rules, api))
+  }
 })

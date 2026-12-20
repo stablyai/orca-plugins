@@ -76,6 +76,13 @@
     "Keep workspace and tab in English in every session, including plural English forms. Never use thẻ for a browser tab.",
     "Search keyword rows with a single lowercase English word must be lowercase search terms, as a person would type; translate meaning rather than capitalizing product labels."
   ],
-  "exceptions": {},
+  "exceptions": {
+    "auto.components.feature.wall.BrowserUseSkillSetupCard.d5bb1cd4ba": ["browser"],
+    "components.native-chat.builtinSkillDescriptions.orcaCli": ["browser"],
+    "settings.browserUse.teamDisabled": ["browser"],
+    "auto.components.settings.browser.use.search.a57c2172dc": ["browser"],
+    "auto.components.settings.browser.use.search.a7e82445fa": ["browser"],
+    "auto.components.settings.browser.use.search.e72d500ca5": ["browser"]
+  },
   "requiredEnglish": ["workspace", "tab"]
 }

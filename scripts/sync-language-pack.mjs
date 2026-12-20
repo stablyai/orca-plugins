@@ -53,6 +53,7 @@ export function changedRows(oldEnglish, english, translations, locked) {
     }))
 }
 const tokens = (text, regex) => (text.match(regex) ?? []).sort()
+const readable = (text) => text.replace(/\{\{[^}]*\}\}|`[^`]*`|<[^>]*>|https?:\/\/\S+|\borca [a-z][a-z-]*/g, ' ')
 export function checkRows(expected, rows, rules, api) {
   if (!Array.isArray(rows) || rows.length !== expected.length) fail('Incomplete ids')
   const byId = new Map(expected.map((row) => [row.id, row]))
@@ -80,16 +81,16 @@ export function checkRows(expected, rows, rules, api) {
       fail(`Tags: ${row.key}`)
     const problem = api.pluginTranslationStringProblem(row.key, row.translation, () => row.english)
     if (problem) fail(problem)
-    const copy = row.translation.replace(/\{\{[^}]*\}\}|`[^`]*`|<[^>]*>|https?:\/\/\S+/g, ' ')
+    const copy = readable(row.translation)
     for (const term of rules.requiredEnglish ?? []) {
       if (
-        new RegExp(`\\b${term}s?\\b`, 'i').test(row.english) &&
-        !new RegExp(`\\b${term}\\b`, 'i').test(row.translation)
+        new RegExp(`\\b${term}s?\\b`, 'i').test(readable(row.english)) &&
+        !new RegExp(`\\b${term}\\b`, 'i').test(copy)
       )
         fail(`Retained English: ${row.key}: ${term}`)
     }
     if (
-      row.key.includes('.search.') &&
+      /\.(?:search|keywords?)\./.test(row.key) &&
       /^[a-z]+$/.test(row.english) &&
       row.translation !== row.translation.toLowerCase()
     )
