@@ -4496,7 +4496,7 @@
       ]
     },
     {
-      "id": "stablyai.vietnamese",
+      "id": "stablyai.orca-vietnamese",
       "source": {
         "kind": "git",
         "url": "https://github.com/stablyai/orca-plugins.git",
@@ -4511,8 +4511,8 @@
       "releases": [
         {
           "version": "0.1.0",
-          "commit": "1af8ec1d181cddc2c5c49335c2e9be23d3ba4020",
-          "contentHash": "c9d12976f6d15c426a1d0006c352e032d43b3a1bac68c2c7e704cd1a84003c5b",
+          "commit": "4286f8470c77dba72ec94f220708c0d7712e8419",
+          "contentHash": "3c2ad8bfb3b9585ac40cc5b0f99238b0daeff100215ffa83d69eacee248b27ce",
           "execution": "data",
           "minimumOrca": "1.4.246",
           "name": "Tiếng Việt",
