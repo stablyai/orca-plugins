@@ -37,9 +37,13 @@ export function applyReview(rows, review) {
   return rows.map((row) => ({ ...row, translation: changes.get(row.id)?.text ?? row.translation }))
 }
 export function requireIntentionalEnglish(rows, review) {
-  for (const row of rows) {
-    if (row.translation === row.english && row.english.trim().split(/\s+/).length >= 2 && !review.intentionalEnglish?.includes(row.id)) throw Error(`Unconfirmed English: ${row.id}`)
-  }
+  return rows.filter((row) => row.translation === row.english && row.english.trim().split(/\s+/).length >= 2 && !review.intentionalEnglish?.includes(row.id)).map((row) => ({ id: row.id, reason: 'Unconfirmed English' }))
+}
+export function requireConfirmation(saved) {
+  if (typeof saved.confirmedBy === 'string' && saved.confirmedBy.trim()) return
+  if (!Array.isArray(saved.rewrittenIds) || !Array.isArray(saved.confirmation?.ratings)) throw Error('Separate confirmation or confirmedBy required')
+  const ratings = new Map(saved.confirmation.ratings.map((item) => [item.id, item.rating]))
+  if (ratings.size !== saved.confirmation.ratings.length || saved.rewrittenIds.some((id) => !saved.skipped?.some((item) => item.id === id) && ratings.get(id) !== 'ok')) throw Error('Unconfirmed saved rewrite')
 }
 export async function runBatch(file, glossary, call, check) {
   const output = file.replace(/in-(\d+)\.json$/, 'out-$1.json'),
@@ -53,8 +57,9 @@ export async function runBatch(file, glossary, call, check) {
       report,
     )
     if (saved.rows.some((row) => !saved.skipped?.some((item) => item.id === row.id) && !report.ratings.some((item) => item.id === row.id))) throw Error('Unrated saved row')
+    requireConfirmation(saved)
     if ((await check(saved)).length) throw Error('Saved output fails validation')
-    return 'skipped'
+    return saved.skipped?.length ? { errors: saved.skipped } : 'skipped'
   }
   let rows = join(input.rows, await call('translate', input.rows, glossary)),
     skipped = []
@@ -75,7 +80,7 @@ export async function runBatch(file, glossary, call, check) {
   const review = active.length ? await call('review', active, glossary) : { ratings: [], changes: [] }
   const revised = new Map(applyReview(active, review).map((row) => [row.id, row]))
   rows = rows.map((row) => revised.get(row.id) ?? row)
-  requireIntentionalEnglish([...revised.values()], review)
+  omit(requireIntentionalEnglish([...revised.values()], review))
   errors = await checked()
   await repair(errors)
   omit(await checked())
@@ -83,12 +88,12 @@ export async function runBatch(file, glossary, call, check) {
   if (rewritten.length) {
     const confirmation = await call('confirm', rewritten, glossary)
     applyReview(rewritten, confirmation)
-    requireIntentionalEnglish(rewritten, confirmation)
+    omit(requireIntentionalEnglish(rewritten, confirmation))
     omit(confirmation.ratings.filter((item) => item.rating !== 'ok').map((item) => ({ id: item.id, reason: confirmation.changes.find((change) => change.id === item.id)?.reason ?? 'Rewrite not confirmed' })))
     review.confirmation = confirmation
   }
   write(file.replace(/in-(\d+)\.json$/, 'review-$1.json'), review)
-  write(output + '.tmp', { ...input, rows, skipped, reviewed: true })
+  write(output + '.tmp', { ...input, rows, skipped, reviewed: true, rewrittenIds: rewritten.map((row) => row.id), confirmation: review.confirmation ?? { ratings: [], changes: [] } })
   renameSync(output + '.tmp', output)
   return skipped.length ? { errors: skipped } : 'finished'
 }
@@ -173,7 +178,7 @@ async function main() {
         try {
           const result = await runBatch(file, glossary, call, check)
           if (result.errors) problems[number] = result.errors
-          else sessionErrors = 0
+          sessionErrors = 0
         } catch (error) {
           problems[number] = [{ reason: error.message, rows: batch.rows }]
           if (/usage limit|rate limit|quota|limit reached|too many requests/i.test(error.message) || ++sessionErrors >= 2) halted = true

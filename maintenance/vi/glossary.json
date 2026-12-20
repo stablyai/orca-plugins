@@ -78,7 +78,8 @@
     "Code or PR review = review; otherwise xem lại. Archive a workspace = archive. Forget a saved key, cookie or memory = xóa; Forget a server = gỡ (unlink only). Dismiss a message = đóng. Hosted = đang chạy. Desktop app = máy tính. Comment thread = cuộc thảo luận.",
     "Keep workspace and tab in English in every session, including plural English forms. Never use thẻ for a browser tab.",
     "Search keyword rows with a single lowercase English word must be lowercase search terms, as a person would type; translate meaning rather than capitalizing product labels.",
-    "Workspace Cleanup deletes workspace data in v1.4.315: use xóa, including removed. Removing secrets deletes data: xóa. Artifact is artifact, never sản phẩm."
+    "Workspace Cleanup deletes workspace data in v1.4.315: use xóa, including removed. Removing secrets deletes data: xóa. Artifact is artifact, never sản phẩm.",
+    "Recheck Workspace Cleanup deletion versus archiving in source for each target release; do not carry the v1.4.315 behavior forward without checking."
   ],
   "exceptions": {
     "auto.components.feature.wall.BrowserUseSkillSetupCard.d5bb1cd4ba": ["browser"],

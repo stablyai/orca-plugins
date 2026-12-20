@@ -132,7 +132,7 @@ test('merge refuses unreviewed, stale and incomplete files; skipped rows are omi
       { id: 2, key: 'b' },
     ],
     pins = { locale: 'vi', source: { commit: 'new' }, baseline: { commit: 'old' } }
-  const input = { ...pins, reviewed: true, rows: expected }
+  const input = { ...pins, reviewed: true, confirmedBy: 'fixture independent check', rows: expected }
   assert.throws(() => validateMerge([{ ...input, reviewed: false }], expected, pins), /review/)
   assert.throws(() => validateMerge([{ ...input, source: { commit: 'wrong' } }], expected, pins), /pins/)
   assert.throws(() => validateMerge([{ ...input, rows: [expected[0]] }], expected, pins), /Incomplete/)
@@ -158,4 +158,27 @@ test('single brace placeholders, lost edge spaces and multiple glossary faults f
       ),
     /browser.*profile/,
   )
+})
+
+test('skipping a plural form clears all old family translations', () => {
+  const expected = [
+      { id: 1, key: 'n_one' },
+      { id: 2, key: 'n_other' },
+    ],
+    pins = { locale: 'vi', source: { commit: 'new' }, baseline: { commit: 'old' } }
+  const merged = validateMerge(
+    [{ ...pins, reviewed: true, confirmedBy: 'fixture check', rows: expected, skipped: [{ id: 2, reason: 'bad' }] }],
+    expected,
+    pins,
+  )
+  assert.deepEqual(
+    mergeCatalog(
+      { n_one: 'old one', n_other: 'old other', keep: 'retained' },
+      { n_one: 'One', n_other: 'Other', keep: 'Keep' },
+      merged.rows,
+      merged.skippedKeys,
+    ),
+    { keep: 'retained' },
+  )
+  assert.throws(() => validateMerge([{ ...pins, reviewed: true, rows: expected }], expected, pins), /confirmedBy/)
 })

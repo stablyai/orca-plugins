@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { requireConfirmation } from './translate-language-pack.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
 const englishPath = 'src/renderer/src/i18n/locales/en.json'
@@ -126,8 +127,9 @@ export function checkPlurals(rows, locale) {
     }
   }
 }
-export function mergeCatalog(translations, english, reviewed) {
-  const merged = Object.fromEntries(Object.entries(translations).filter(([key]) => key in english))
+export function mergeCatalog(translations, english, reviewed, skippedKeys = []) {
+  const omitted = new Set(skippedKeys)
+  const merged = Object.fromEntries(Object.entries(translations).filter(([key]) => key in english && !omitted.has(key)))
   for (const row of reviewed) merged[row.key] = row.translation
   return nest(merged)
 }
@@ -136,6 +138,7 @@ export function validateMerge(inputs, expected, pins) {
     skipped = new Set()
   for (const input of inputs) {
     if (input.reviewed !== true) fail('Independent review required')
+    requireConfirmation(input)
     for (const field of ['locale', 'source', 'baseline'])
       if (JSON.stringify(input[field]) !== JSON.stringify(pins[field])) fail('Stale or inconsistent source pins')
     for (const item of input.skipped ?? []) {
@@ -228,9 +231,10 @@ async function main() {
   const mergedInput = command === 'merge' ? validateMerge(inputFiles, expected, { locale, source, baseline }) : null
   for (const input of inputFiles) {
     if (
-      input.locale !== locale ||
-      JSON.stringify(input.baseline) !== JSON.stringify(baseline) ||
-      JSON.stringify(input.source) !== JSON.stringify(source)
+      command === 'check' &&
+      (input.locale !== locale ||
+        JSON.stringify(input.baseline) !== JSON.stringify(baseline) ||
+        JSON.stringify(input.source) !== JSON.stringify(source))
     )
       fail('Stale or inconsistent source pins')
     const start = expected.length === 0 && input.rows?.length === 0 ? 0 : input.rows?.[0]?.id - 1
@@ -270,8 +274,6 @@ async function main() {
       glossary,
       api,
     )
-    if (command === 'merge' && input.reviewed !== true)
-      fail('Independent review required: set reviewed only after review')
   }
   if (command === 'check') {
     console.log('Batch checks passed')
@@ -279,12 +281,7 @@ async function main() {
   }
   checkRows(mergedInput.expected, mergedInput.rows, glossary, api)
   checkPlurals(mergedInput.rows, locale)
-  const skippedKeys = new Set(mergedInput.skippedKeys)
-  const catalog = mergeCatalog(
-    Object.fromEntries(Object.entries(translations).filter(([key]) => !skippedKeys.has(key))),
-    english,
-    mergedInput.rows,
-  )
+  const catalog = mergeCatalog(translations, english, mergedInput.rows, mergedInput.skippedKeys)
   const checked = modules.artifact.checkPluginLanguagePackForAuthoring(
     JSON.stringify(catalog),
     modules.policy.englishSourceLookup(nest(english)),
@@ -293,7 +290,9 @@ async function main() {
   if (Buffer.byteLength(JSON.stringify(catalog, null, 2) + '\n') > 5 * 1024 * 1024) fail('Catalog exceeds 5 MiB')
   write(catalogPath, catalog)
   write(path.join(maintenance, 'source.json'), source)
-  console.log(`Merged ${mergedInput.rows.length} reviewed texts and removed retired keys`)
+  console.log(
+    `Merged ${mergedInput.rows.length} reviewed texts; skipped ${mergedInput.skippedKeys.length}; removed retired keys`,
+  )
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
   main().catch((error) => {

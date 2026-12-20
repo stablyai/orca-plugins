@@ -1,6 +1,6 @@
 # Language pack maintenance
 
-Maintenance lives in `maintenance/vi/`. `source.json` pins the stable source tag and commit; both old and new English catalogs are read from git, never copied here. The first pin describes the source for this empty scaffold. Translation and independent review have not started. Trial translation speed was about 40 seconds per 100 texts; allow roughly 3–4 hours for translation passes over 290 batches including overhead, with review and fixes additional.
+Maintenance lives in `maintenance/vi/`. `source.json` pins the stable source tag and commit; both old and new English catalogs are read from git, never copied here. The first pin describes the source for this empty scaffold. The first full translation and cleanup are complete; separate independent reading of saved rewrites is pending. Trial translation speed was about 40 seconds per 100 texts; allow roughly 3–4 hours for translation passes over 290 batches including overhead, with review and fixes additional.
 
 From the repository root, set `ORCA_DIR` to a trusted Orca checkout with dependencies installed and all required source commits fetched:
 
@@ -16,7 +16,7 @@ A different session reviews every row, including destructive actions, permission
 
 Use the latest stable desktop release tag, never main or a prerelease. Export does not query GitHub; the operator/automation must verify the latest stable tag before calling it. Current target: v1.4.315, commit 6aa3a2aeef65267dc1e9a6dd6f259c98294621da. Validators are loaded from ORCA_DIR; use a reviewed current checkout because checks evolve across host versions. Keep the glossary as the single term source; only clear forbidden words are machine-gated, while product names, contextual English terms, gỡ versus xóa and tone require review.
 
-Before release, run Orca’s plugin validator and independent review. Jinjing must approve releasing separately. Then add a catalog entry and generate release metadata using the repository release tools; this scaffold intentionally has neither a catalog listing nor a release entry yet.
+Before release, run Orca’s plugin validator and independent review. A maintainer must approve releasing separately. Then add a catalog entry and generate release metadata using the repository release tools; this scaffold intentionally has neither a catalog listing nor a release entry yet.
 
 ## Batch runner
 
@@ -28,6 +28,10 @@ node scripts/translate-language-pack.mjs vi /tmp/vi-batches --from 1 --to 290 --
 node scripts/translate-language-pack.mjs vi /tmp/vi-batches --from 1 --to 200 --jobs 3 --only 1,100,200
 ```
 
-The runner checks translations, repairs only failing rows once, then has a separate session review the batch blind to its author, rating every id ok/minor/major and correcting every non-OK row. Missing or duplicate ratings reject the review. It saves `out-NNN.json`, `review-NNN.json` and per-stage timing/token metrics as `NNN-metrics.json`. `problems.json` records unresolved rows/errors; a rerun validates and skips completed outputs. Run only one runner per batch directory at a time. Review changes that fail checks remain problems and do not produce a reviewed output. The runner stops scheduling batches on a usage limit or two session errors, preserving completed outputs. It does not merge catalogs or release plugins. A key-specific forbidden-word exception for a product name uses `exceptions: { "exact.catalog.key": ["browser"] }` in the glossary; other keys still fail that word.
+A fresh session confirms reviewer rewrites and post-review repairs; only ok-rated rewrites are retained. Intentional unchanged English of two or more words needs explicit reviewer confirmation. Legacy files require a nonempty confirmedBy identifying a separate completed check; never set it before that check finishes.
+
+The runner checks translations, repairs only failing rows once, then has a separate session review the batch blind to its author, rating every id ok/minor/major and correcting every non-OK row. Missing or duplicate ratings reject the review. It saves `out-NNN.json`, `review-NNN.json` and per-stage timing/token metrics as `NNN-metrics.json`. `problems.json` records unresolved rows/errors; a rerun validates and skips completed outputs. Run only one runner per batch directory at a time. Failed checks and unconfirmed English are listed as skipped ids with reasons; other rows remain usable. A rerun keeps reporting those skips and exits 1. The runner stops scheduling batches on a usage limit or two session errors, preserving completed outputs. It does not merge catalogs or release plugins. A key-specific forbidden-word exception for a product name uses `exceptions: { "exact.catalog.key": ["browser"] }` in the glossary; other keys still fail that word.
 
 The current exporter supplies English plural categories. Languages requiring additional CLDR forms are not supported by this maintenance workflow yet. Reviewed/skipped flags are assertions, not cryptographic reviewer authentication. Skipped ids and reasons omit those translations at merge and clear prior values, restoring English fallback.
+
+Recheck Workspace Cleanup delete-versus-archive behavior in source at every targeted release; the current glossary observation is specific to v1.4.315.

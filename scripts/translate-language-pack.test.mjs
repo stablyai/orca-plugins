@@ -3,7 +3,14 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { command, join, runBatch, applyReview, requireIntentionalEnglish } from './translate-language-pack.mjs'
+import {
+  command,
+  join,
+  runBatch,
+  applyReview,
+  requireIntentionalEnglish,
+  requireConfirmation,
+} from './translate-language-pack.mjs'
 
 test('join retains authoritative source and refuses incomplete or extra ids', () => {
   const rows = [{ id: 2, key: 'original', english: 'Source', locked: true }]
@@ -118,8 +125,8 @@ test('every review id and every non-ok correction are required', () => {
 
 test('multiword English requires explicit reviewer confirmation', () => {
   const rows = [{ id: 1, english: 'Could not load accounts', translation: 'Could not load accounts' }]
-  assert.throws(() => requireIntentionalEnglish(rows, {}), /Unconfirmed English/)
-  assert.doesNotThrow(() => requireIntentionalEnglish(rows, { intentionalEnglish: [1] }))
+  assert.deepEqual(requireIntentionalEnglish(rows, {}), [{ id: 1, reason: 'Unconfirmed English' }])
+  assert.deepEqual(requireIntentionalEnglish(rows, { intentionalEnglish: [1] }), [])
 })
 
 test('a failed rewrite is repaired once and independently confirmed before output', async () => {
@@ -150,6 +157,30 @@ test('a failed rewrite is repaired once and independently confirmed before outpu
     assert.deepEqual(stages, ['translate', 'review', 'repair', 'confirm'])
     assert.equal(result.errors[0].id, 1)
     assert.equal(JSON.parse(readFileSync(path.join(directory, 'out-001.json'))).skipped[0].id, 1)
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+test('legacy confirmation is required and skipped rows survive resume', async () => {
+  assert.throws(() => requireConfirmation({}), /confirmedBy/)
+  assert.doesNotThrow(() => requireConfirmation({ confirmedBy: 'separate fixture review' }))
+  const directory = mkdtempSync(path.join(tmpdir(), 'vi-c2-'))
+  try {
+    const file = path.join(directory, 'in-001.json')
+    const input = { rows: [{ id: 1, key: 'a', english: 'Two words', locked: false }] }
+    writeFileSync(file, JSON.stringify(input))
+    const call = async (stage) =>
+      stage === 'translate' ? { 1: 'Two words' } : { ratings: [{ id: 1, rating: 'ok' }], changes: [] }
+    const result = await runBatch(file, {}, call, async () => [])
+    assert.equal(result.errors[0].reason, 'Unconfirmed English')
+    const resumed = await runBatch(
+      file,
+      {},
+      () => assert.fail('must not call model'),
+      async () => [],
+    )
+    assert.deepEqual(resumed, result)
   } finally {
     rmSync(directory, { recursive: true, force: true })
   }
