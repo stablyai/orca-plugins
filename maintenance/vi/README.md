@@ -16,7 +16,7 @@ A different session reviews every row, including destructive actions, permission
 
 Use the latest stable desktop release tag, never main or a prerelease. Export does not query GitHub; the operator/automation must verify the latest stable tag before calling it. Current target: v1.4.315, commit 6aa3a2aeef65267dc1e9a6dd6f259c98294621da. Validators are loaded from ORCA_DIR; use a reviewed current checkout because checks evolve across host versions. Keep the glossary as the single term source; only clear forbidden words are machine-gated, while product names, contextual English terms, gỡ versus xóa and tone require review.
 
-Before release, run Orca’s plugin validator and independent review. A maintainer must approve releasing separately. Then add a catalog entry and generate release metadata using the repository release tools; this scaffold intentionally has neither a catalog listing nor a release entry yet.
+Before release, run Orca’s plugin validator and independent review. A maintainer must approve releasing separately. The populated pack has a catalog listing and generated release entry; refresh its release metadata with the repository release tools after plugin changes. Skipped texts show in English and are tried again at the next update.
 
 ## Batch runner
 

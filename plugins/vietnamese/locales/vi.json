@@ -4001,7 +4001,7 @@
           "631dab0df3": "Thay đổi tiếp theo",
           "7c08a1f990": "Sao chép đường dẫn",
           "84cdc0794b": "Đổi tên",
-          "94756f08ba": "Chuyển sang diff nội tuyến",
+          "94756f08ba": "Chuyển sang diff cùng một cột",
           "9b80bbe1de": "Mở tab tệp",
           "a10d9b8337": "Mở tệp",
           "c98ce191da": "Diff này không có tệp ở phía đã sửa đổi để mở",
@@ -32750,7 +32750,7 @@
       "diffGuessFileEncodingDescription": "Thử nhận diện mã hóa của các tệp không dùng UTF-8 khi mở diff của Git.",
       "editor": {
         "description": "Tùy chọn lưu, trình chỉnh sửa, diff và Markdown",
-        "inline": "Diff nội tuyến",
+        "inline": "Diff cùng một cột",
         "sideBySide": "Diff đặt cạnh nhau"
       },
       "editorGroups": {
