@@ -46,17 +46,14 @@ test('one changed plural exports its whole family; locale-specific completeness'
 const expected = [{ id: 1, key: 'greeting', english: '<b>Hello {{name}}</b>', locked: false }]
 const translated = (translation) => [{ ...expected[0], translation }]
 test('ids and immutable source fields must be complete', () => {
-  assert.throws(() => checkRows(expected, [], glossary, api, 'vi'), /ids/)
-  assert.throws(() => checkRows(expected, [{ ...translated('a')[0], id: 2 }], glossary, api, 'vi'), /id/)
-  assert.throws(
-    () => checkRows(expected, [{ ...translated('a')[0], english: 'altered' }], glossary, api, 'vi'),
-    /source/,
-  )
+  assert.throws(() => checkRows(expected, [], glossary, api), /ids/)
+  assert.throws(() => checkRows(expected, [{ ...translated('a')[0], id: 2 }], glossary, api), /id/)
+  assert.throws(() => checkRows(expected, [{ ...translated('a')[0], english: 'altered' }], glossary, api), /source/)
 })
 test('damaged placeholders and tags fail; intact text passes', () => {
-  assert.throws(() => checkRows(expected, translated('<b>Xin chào {{wrong}}</b>'), glossary, api, 'vi'), /Placeholders/)
-  assert.throws(() => checkRows(expected, translated('Xin chào {{name}}'), glossary, api, 'vi'), /Tags/)
-  assert.doesNotThrow(() => checkRows(expected, translated('<b>Xin chào {{name}}</b>'), glossary, api, 'vi'))
+  assert.throws(() => checkRows(expected, translated('<b>Xin chào {{wrong}}</b>'), glossary, api), /Placeholders/)
+  assert.throws(() => checkRows(expected, translated('Xin chào {{name}}'), glossary, api), /Tags/)
+  assert.doesNotThrow(() => checkRows(expected, translated('<b>Xin chào {{name}}</b>'), glossary, api))
 })
 test('review cannot introduce a repeated placeholder', () => {
   const row = { id: 1, key: 'bot', english: 'Message {{name}}', locked: false }
@@ -67,11 +64,8 @@ test('review cannot introduce a repeated placeholder', () => {
 })
 
 test('host length policy and clear glossary words fail', () => {
-  assert.throws(
-    () => checkRows(expected, translated(`<b>${'a'.repeat(300)} {{name}}</b>`), glossary, api, 'vi'),
-    /exceeds/,
-  )
-  assert.throws(() => checkRows(expected, translated('<b>browser {{name}}</b>'), glossary, api, 'vi'), /Glossary/)
+  assert.throws(() => checkRows(expected, translated(`<b>${'a'.repeat(300)} {{name}}</b>`), glossary, api), /exceeds/)
+  assert.throws(() => checkRows(expected, translated('<b>browser {{name}}</b>'), glossary, api), /Glossary/)
 })
 
 test('removal-only updates prune retired keys without new translations', () => {

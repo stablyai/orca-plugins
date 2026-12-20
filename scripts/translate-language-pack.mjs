@@ -6,7 +6,7 @@ const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
 const write = (file, data) => writeFileSync(file, JSON.stringify(data, null, 2) + '\n')
 export function command(bin, args, input = '') {
   return new Promise((resolve, reject) => {
-    const child = spawn(bin, args, { stdio: ['pipe', 'pipe', 'pipe'], timeout: 900000, env: Object.fromEntries(['PATH', 'HOME', 'TMPDIR', 'CODEX_HOME'].filter((key) => process.env[key]).map((key) => [key, process.env[key]])) })
+    const child = spawn(bin, args, { stdio: ['pipe', 'pipe', 'pipe'], timeout: 900000, env: Object.fromEntries(['PATH', 'HOME', 'TMPDIR', 'CODEX_HOME', 'ORCA_DIR'].filter((key) => process.env[key]).map((key) => [key, process.env[key]])) })
     child.stdout.setEncoding('utf8')
     child.stderr.setEncoding('utf8')
     let [stdout, stderr] = ['', '']
