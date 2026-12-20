@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { command, join, runBatch, applyReview } from './translate-language-pack.mjs'
+import { command, join, runBatch, applyReview, requireIntentionalEnglish } from './translate-language-pack.mjs'
 
 test('join retains authoritative source and refuses incomplete or extra ids', () => {
   const rows = [{ id: 2, key: 'original', english: 'Source', locked: true }]
@@ -114,4 +114,10 @@ test('every review id and every non-ok correction are required', () => {
       }),
     /ids/,
   )
+})
+
+test('multiword English requires explicit reviewer confirmation', () => {
+  const rows = [{ id: 1, english: 'Could not load accounts', translation: 'Could not load accounts' }]
+  assert.throws(() => requireIntentionalEnglish(rows, {}), /Unconfirmed English/)
+  assert.doesNotThrow(() => requireIntentionalEnglish(rows, { intentionalEnglish: [1] }))
 })

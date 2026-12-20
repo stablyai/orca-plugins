@@ -32,7 +32,8 @@
     "server",
     "clipboard",
     "connector",
-    "model"
+    "model",
+    "artifact"
   ],
   "products": "Keep product names in English.",
   "renderings": {
@@ -64,7 +65,9 @@
     "pin": "ghim",
     "queue": "hàng đợi",
     "usage": "mức sử dụng",
-    "usage limit": "giới hạn sử dụng"
+    "usage limit": "giới hạn sử dụng",
+    "Approve for me": "Phê duyệt giúp tôi",
+    "Full access": "Toàn quyền truy cập"
   },
   "forbiddenWords": ["browser", "pane", "profile", "theme", "automation", "Hãy", "không gian làm việc", "máy chủ"],
   "reviewRules": [
@@ -72,9 +75,10 @@
     "Keep check in English when it means a CI check; other senses need context.",
     "Address the reader as bạn. Use a bare verb in commands, without Hãy.",
     "Review retained English terms, product names and contextual renderings against the source.",
-    "Code or PR review = review; otherwise xem lại. Archive a workspace = archive. Forget a saved item = xóa. Dismiss a message = đóng. Hosted = đang chạy. Desktop app = máy tính. Comment thread = cuộc thảo luận.",
+    "Code or PR review = review; otherwise xem lại. Archive a workspace = archive. Forget a saved key, cookie or memory = xóa; Forget a server = gỡ (unlink only). Dismiss a message = đóng. Hosted = đang chạy. Desktop app = máy tính. Comment thread = cuộc thảo luận.",
     "Keep workspace and tab in English in every session, including plural English forms. Never use thẻ for a browser tab.",
-    "Search keyword rows with a single lowercase English word must be lowercase search terms, as a person would type; translate meaning rather than capitalizing product labels."
+    "Search keyword rows with a single lowercase English word must be lowercase search terms, as a person would type; translate meaning rather than capitalizing product labels.",
+    "Workspace Cleanup deletes workspace data in v1.4.315: use xóa, including removed. Removing secrets deletes data: xóa. Artifact is artifact, never sản phẩm."
   ],
   "exceptions": {
     "auto.components.feature.wall.BrowserUseSkillSetupCard.d5bb1cd4ba": ["browser"],
@@ -82,7 +86,10 @@
     "settings.browserUse.teamDisabled": ["browser"],
     "auto.components.settings.browser.use.search.a57c2172dc": ["browser"],
     "auto.components.settings.browser.use.search.a7e82445fa": ["browser"],
-    "auto.components.settings.browser.use.search.e72d500ca5": ["browser"]
+    "auto.components.settings.browser.use.search.e72d500ca5": ["browser"],
+    "auto.components.settings.BrowserUsePane.4451b3c0a6": ["browser"],
+    "auto.components.settings.BrowserUsePane.68ea76eb71": ["browser"],
+    "auto.components.settings.BrowserUseSkillStep.459e24eebc": ["browser"]
   },
   "requiredEnglish": ["workspace", "tab"]
 }
