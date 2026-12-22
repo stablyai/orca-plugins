@@ -1108,8 +1108,8 @@
       "releases": [
         {
           "version": "2.0.2",
-          "commit": "52e19db107bce5fec1bd6b4b66db9e54fee4463c",
-          "contentHash": "52474de095fd77fc9c37484e66f190e54a70568842ad27ad41ac4279370f4f3a",
+          "commit": "e8d9d3e74dc97f60357c94e42039ccf8f5252618",
+          "contentHash": "935096b3fe5eedd494a219d69e8cf4c8b00c9f6bfc8d81ba823876a86797e6cf",
           "execution": "sandboxed-ui",
           "minimumOrca": "1.4.248",
           "name": "Spreadsheet",
@@ -2605,8 +2605,8 @@
       "releases": [
         {
           "version": "2.0.1",
-          "commit": "7052077d75e572688be3c7bc3d1e6826f88fc3ed",
-          "contentHash": "d47bf321918aa95c27643ef736d96ae6ccc98c62a59edb1d3ac8a67e89421492",
+          "commit": "e8d9d3e74dc97f60357c94e42039ccf8f5252618",
+          "contentHash": "c4590340c2e262fc0d41446b801ccfecbf5d03f4b8fadbb1bb103c0cd2eb9383",
           "execution": "sandboxed-ui",
           "minimumOrca": "1.4.248",
           "name": "Word Document Viewer",
