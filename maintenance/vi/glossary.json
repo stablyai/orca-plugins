@@ -66,8 +66,8 @@
     "queue": "hàng đợi",
     "usage": "mức sử dụng",
     "usage limit": "giới hạn sử dụng",
-    "Approve for me": "Phê duyệt giúp tôi",
-    "Full access": "Toàn quyền truy cập"
+    "Approve for me": "Approve for me",
+    "Full access": "Full access"
   },
   "forbiddenWords": ["browser", "pane", "profile", "theme", "automation", "Hãy", "không gian làm việc", "máy chủ"],
   "reviewRules": [
@@ -81,7 +81,10 @@
     "Workspace Cleanup deletes workspace data in v1.4.315: use xóa, including removed. Removing secrets deletes data: xóa. Artifact is artifact, never sản phẩm.",
     "Recheck Workspace Cleanup deletion versus archiving in source for each target release; do not carry the v1.4.315 behavior forward without checking.",
     "Check each caller before unifying short labels. Agent Idle = Không hoạt động (not waiting); browser Grab = Lấy; setup script = script thiết lập; workspace Sleep = Ngủ; Unassigned ports/shortcuts = Chưa được gán.",
-    "Keep merge request in English. Use provider-first GitHub issue / Linear issue consistently. Leading code names, commands and file names keep exact case; mid-sentence inserted fragments stay lowercase. Names quoted in settings paths and button references must match their actual localized controls; retain external vendor labels such as Google Desktop app."
+    "Keep merge request in English. Use provider-first GitHub issue / Linear issue consistently. Leading code names, commands and file names keep exact case; mid-sentence inserted fragments stay lowercase. Names quoted in settings paths and button references must match their actual localized controls; retain external vendor labels such as Google Desktop app.",
+    "Clear selection = Bỏ chọn; Clear filter = Xóa bộ lọc. VM Destroy = xóa (release resources), not Cancel/Hủy. Discard unsaved edits = Bỏ thay đổi. Rewind chat = Quay về điểm này; rewind files = khôi phục tệp.",
+    "Coordinator agent = agent điều phối; orchestration worker = worker được điều phối. Git clone/revert retain clone/revert. Phone pairing references name the actual English Pair a computer control. Approve for me, Full access, End all and Edit details references retain the protected English labels.",
+    "Home Chat = Chat chính; Soul file/control = Soul; memory = bộ nhớ. Computer Use is the feature name. Encoding/charset = bảng mã; effort = mức độ suy luận; handoff = bàn giao. Sidebar shortcut = lối tắt, keyboard shortcut = phím tắt. Host model architecture = mô hình host; AI model stays model. Broader Source Control, pairing and Home cleanup needs separate contextual review."
   ],
   "exceptions": {
     "auto.components.feature.wall.BrowserUseSkillSetupCard.d5bb1cd4ba": ["browser"],
