@@ -40,6 +40,7 @@ Plugins.
 | Excalidraw | `plugins/excalidraw` | An editor for `.excalidraw` diagrams and `.excalidraw.svg` and `.excalidraw.png` images |
 | Word Document Viewer | `plugins/docx` | Read-only `.docx` pages with headers, footers, images and zoom |
 | Image Markup | `plugins/image-markup` | Pen, arrow, box and text markup on images, saved editably into the file |
+| Tiếng Việt | `plugins/vietnamese` | Vietnamese interface translations |
 | Multipass VM Recipes | `plugins/multipass-recipes` | Disposable Multipass VM workspaces |
 
 Community plugins live in their authors' own repositories. The catalog can list them, but their
