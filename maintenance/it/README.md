@@ -11,7 +11,7 @@ node scripts/translate-language-pack.mjs it /tmp/it-batches --from 1 --to 292 --
 node scripts/sync-language-pack.mjs merge it /tmp/it-batches/out-*.json
 ```
 
-The commands above describe the first full build (292 batches); future exports must use their printed batch count. Pass the pilot before the full run. Translation uses gpt-6.1-terra medium, blind review in a different session and fresh confirmation of rewrites. The runner saves resumable outputs, ratings, skips, metrics and problems. Separately read risky rows against callers using gpt-6.3-astra medium. Glossary decisions live in glossary.json. Protected entries remain English in the host; do not alter protection. Commit plugin files before generating the catalog release; publication needs separate approval.
+The commands above describe the first full build (292 batches); future exports must use their printed batch count. Pass the pilot before the full run. Translation uses gpt-6.1-terra medium, blind review in a different session and fresh confirmation of rewrites. The runner saves resumable outputs, ratings, skips, metrics and problems. Separately read risky rows against callers using gpt-6.3-astra medium. Glossary decisions live in glossary.json. Omit the protected keys listed in omitted-protected.json, including whole plural families, after every merge until the locked-text decision; host protection varies by version. Do not alter protection. Commit plugin files before generating the catalog release; publication needs separate approval.
 
 ## Plural forms: path A
 
@@ -28,8 +28,10 @@ A direct runtime check with the pinned host loader and i18next 26.7.2 returned `
 
 ## Current coverage and review scope
 
-The first pack targets v1.4.320: 29,061 of 29,166 source keys are present (2.01 MiB). The 105 omitted keys, including whole plural families, fall back to English and are retried by future exports. Technical terms, product names, Approve for me and Full access remain English.
+The first pack targets v1.4.320: 26,196 of 29,166 source keys are present (1,913,002 bytes / 1.824 MiB). The 2,970 omitted keys fall back to English: 2,919 protected source keys plus 51 other skipped/family keys. Technical terms, product names, Approve for me and Full access remain English.
 
-The separate risky-language reading covers all 1,673 unprotected risky source rows, with a different session confirming accepted fixes. The 2,919 protected source rows are **not yet read by the risky reader**. Keep their existing catalog values: Orca filters these entries at load time and shows English. Currently 2,865 are stored and 54 follow the normal skipped/family fallback path. Before a host protection change could make these strings visible, complete their separate risky reading and confirmation. This pack does not change protection.
+All 2,919 protected source keys are [listed in omitted-protected.json](omitted-protected.json) and **left out until the locked-text decision; translated and risk-read before they are added**. Their whole plural families are omitted. This avoids shipping unread copy to older supported hosts whose protection lists differ. The engine floor remains >=1.4.246. Do not restore these entries during an update before the separate decision and required translation/risky reading.
+
+The separate risky-language reading covers all 1,673 unprotected risky source rows, with fresh confirmation of accepted fixes. Protected rows are not included in that reading and none are shipped. The other 51 skipped keys are retried by future exports.
 
 Publication requires separate approval. Commit plugin files first, generate release metadata with `ORCA_DIR=... node scripts/release-entry.mjs --write`, then commit the catalog and run all checks. Keep the PR a draft until approved separately; merge with a merge commit when publishing so the generated release pin remains reachable.
