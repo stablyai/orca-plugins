@@ -1,0 +1,23 @@
+{
+  "manifestVersion": 2,
+  "id": "italian",
+  "publisher": "stablyai",
+  "name": "Italiano",
+  "version": "0.1.0",
+  "description": "Official Italian interface translations for Orca.",
+  "execution": "data",
+  "license": "MIT",
+  "repository": "https://github.com/stablyai/orca-plugins/tree/main/plugins/italian",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "contributes": {
+    "languagePacks": [
+      {
+        "locale": "it",
+        "path": "locales/it.json",
+        "displayName": "Italiano"
+      }
+    ]
+  }
+}
