@@ -1,0 +1,17 @@
+{
+  "tag": "v1.4.320",
+  "commit": "c8fecc7869c364120d9b0c0b45bdf128e4a5a538",
+  "counts": {
+    "total": 29166,
+    "catalog": 26196,
+    "skipped": 2970,
+    "protectedSource": 2919,
+    "protectedInCatalog": 0,
+    "protectedOmitted": 2919,
+    "unprotectedSkipped": 51,
+    "italianValues": 24745,
+    "unchangedEnglishValues": 1451,
+    "bytes": 1913002,
+    "mib": 1.824
+  }
+}

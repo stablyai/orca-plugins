@@ -44,6 +44,15 @@ test('one changed plural exports its whole family; locale-specific completeness'
   assert.throws(() => checkPlurals(rows, 'ru'), /plural/)
 })
 const expected = [{ id: 1, key: 'greeting', english: '<b>Hello {{name}}</b>', locked: false }]
+test('Italian requires English family forms; host fills optional many from other', () => {
+  const source = [{ key: 'count_one' }, { key: 'count_other' }]
+  assert.doesNotThrow(() => checkPlurals(source, 'it', source))
+  assert.throws(() => checkPlurals(source.slice(0, 1), 'it', source), /plural/)
+  const withMany = [...source, { key: 'count_many' }]
+  assert.throws(() => checkPlurals(source, 'it', withMany), /plural/)
+  assert.doesNotThrow(() => checkPlurals(withMany, 'it', withMany))
+  assert.doesNotThrow(() => checkPlurals(source, 'vi', source))
+})
 const translated = (translation) => [{ ...expected[0], translation }]
 test('ids and immutable source fields must be complete', () => {
   assert.throws(() => checkRows(expected, [], glossary, api), /ids/)

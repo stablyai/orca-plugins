@@ -125,11 +125,14 @@ export function checkRows(expected, rows, rules, api) {
     if (issues.length) fail(issues.join('; '))
   }
 }
-export function checkPlurals(rows, locale) {
+export function checkPlurals(rows, locale, sourceRows) {
   const keys = new Set(rows.map((row) => row.key))
+  const sourceKeys = sourceRows && new Set(sourceRows.map((row) => row.key))
   for (const key of keys) {
     if (!plural.test(key)) continue
     for (const category of new Intl.PluralRules(locale).resolvedOptions().pluralCategories) {
+      // The host fills CLDR forms absent from English from the translated _other.
+      if (sourceKeys && !sourceKeys.has(key.replace(plural, `_${category}`))) continue
       if (!keys.has(key.replace(plural, `_${category}`))) fail(`Missing plural family: ${key}`)
     }
   }
@@ -287,7 +290,7 @@ async function main() {
     return
   }
   checkRows(mergedInput.expected, mergedInput.rows, glossary, api)
-  checkPlurals(mergedInput.rows, locale)
+  checkPlurals(mergedInput.rows, locale, expected)
   const catalog = mergeCatalog(translations, english, mergedInput.rows, mergedInput.skippedKeys)
   const checked = modules.artifact.checkPluginLanguagePackForAuthoring(
     JSON.stringify(catalog),
