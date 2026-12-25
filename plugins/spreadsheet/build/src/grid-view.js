@@ -15,6 +15,8 @@ const OVERSCAN_COLUMNS = 3
 const MAX_OVERFLOW_COLUMNS = 12
 const MAX_RENDERED_TEXT = 1000
 const EDGE_SCROLL_MARGIN = 24
+// Chromium lays out nothing past about 2^25 device pixels; rows beyond that can't be scrolled to.
+const MAX_SCROLL_DEVICE_PIXELS = 33_500_000
 
 /**
  * @param {HTMLElement} host
@@ -87,6 +89,7 @@ export function createGridView(host, options) {
     const rowCount = extent.rows ?? sheet.rowCount
     const columnCount = extent.columns ?? sheet.columnCount
     rows = createAxis(computeRowHeights(sheet, rowCount))
+    if (rows.total > MAX_SCROLL_DEVICE_PIXELS / devicePixelRatio) rows = createAxis(computeRowHeights(sheet, rowCount, false))
     widths = computeColumnWidths(sheet, options.measureText, columnCount)
     if (previousWidths) widths.set(previousWidths.subarray(0, Math.min(previousWidths.length, widths.length)))
     columns = createAxis(widths)

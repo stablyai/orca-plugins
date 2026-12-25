@@ -91,12 +91,12 @@ body { background: var(--bg); color: var(--fg); font: 13px/1.4 var(--ui-font); -
 .rows .strip { position: absolute; top: 0; bottom: 0; left: var(--gutter); transform: translate3d(var(--sx), 0, 0); }
 .cell { position: absolute; top: 0; box-sizing: border-box; padding: 0 6px; overflow: hidden; white-space: nowrap;
   text-overflow: ellipsis; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
-  display: flex; align-items: flex-end; padding-bottom: 3px; }
+  display: flex; align-items: safe flex-end; padding-bottom: 3px; }
 .cell.number { justify-content: flex-end; font-variant-numeric: tabular-nums; }
 .cell.boolean { justify-content: center; }
 .cell.error { justify-content: center; color: var(--destructive); }
 .cell.spill { z-index: 1; background: var(--bg); text-overflow: clip; }
-.cell.merged { z-index: 1; background: var(--bg); align-items: center; }
+.cell.merged { z-index: 1; background: var(--bg); align-items: safe center; }
 .cell.merged.text { justify-content: flex-start; }
 .selection { position: absolute; top: 0; left: var(--gutter); z-index: 1; transform: translate3d(var(--sx), 0, 0); pointer-events: none; }
 .selection .range { position: absolute; box-sizing: border-box; border: 1px solid var(--primary);

@@ -106,6 +106,11 @@ tab-separated text fills cells from the active one; a single value fills the who
 
 ## Changelog
 
+### 2.0.3
+
+- Rows with a set height are drawn at that height instead of a quarter too short, and a row too short
+  for its text shows the top of the text. Rows without a set height look the same.
+
 ### 2.0.2
 
 - New grid tab icon that matches Orca's other icons.
