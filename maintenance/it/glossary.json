@@ -5,12 +5,6 @@
     "commit",
     "PR",
     "worktree",
-    "workspace",
-    "tab",
-    "repo",
-    "agent",
-    "terminal",
-    "check",
     "secret",
     "chat",
     "bot",
@@ -31,7 +25,6 @@
     "token",
     "server",
     "connector",
-    "model",
     "coordinator",
     "clone"
   ],
@@ -62,13 +55,58 @@
     "sign out": "Esci",
     "usage limit": "limite di utilizzo",
     "Approve for me": "Approve for me",
-    "Full access": "Full access"
+    "Full access": "Full access",
+    "model (AI)": "modello / modelli",
+    "terminal": "terminale / terminali",
+    "tab": "scheda / schede (feminine)",
+    "check": "controllo / controlli",
+    "agent": "agente / agenti",
+    "workspace": "spazio di lavoro / spazi di lavoro (masculine)",
+    "repo (prose)": "repository (masculine)",
+    "generic bots": "bot (invariant)",
+    "Bots feature/section": "Bots",
+    "Merged (PR status)": "Unita",
+    "Merged (branch/workspace status)": "Unito",
+    "Merge completed (action acknowledgment)": "Merge completato",
+    "Merged (shared status with mixed subjects)": "Unione completata",
+    "weekdays (Monday–Friday schedule)": "dal lunedì al venerdì",
+    "floating (workspace/terminal/button)": "fluttuante (agree with the noun)",
+    "issue": "issue (feminine: la issue / le issue)",
+    "repository / retained repo": "masculine: il repository / il repo",
+    "Source Control": "Controllo del codice sorgente",
+    "Agents (Settings page)": "Agenti (match the actual translated page title in every reference)",
+    "pair": "associare",
+    "Artifacts": "Artefatti",
+    "effort (reasoning level)": "livello di ragionamento",
+    "AI (running text)": "IA",
+    "AI model (ambiguous context)": "modello IA",
+    "template": "modello only where unambiguous; otherwise template",
+    "Behind (branch/PR state)": "Non aggiornata",
+    "Steer": "Invia ora",
+    "Side chat": "Chat secondaria",
+    "Soul": "Anima"
   },
   "forbiddenWords": [
     "Lei",
     "Suo",
     "Sua",
-    "La preghiamo"
+    "La preghiamo",
+    "terminal",
+    "tab",
+    "check",
+    "agent",
+    "workspace",
+    "terminals",
+    "tabs",
+    "checks",
+    "agents",
+    "workspaces",
+    "flottante",
+    "flottanti",
+    "abbinare",
+    "abbinamento",
+    "Artifacts",
+    "effort"
   ],
   "reviewRules": [
     "Address the reader as tu, never formal Lei. Buttons and menu commands use tu imperatives: Salva, Apri, Elimina, Annulla.",
@@ -80,13 +118,101 @@
     "Protected source entries are left out until the locked-text decision; translated and risk-read before they are added. Never change host protection.",
     "Key accounts.antigravity.apiKeyRemove clears the encrypted saved API key on the host (AntigravityChatApiKeyField.tsx:145 calls clear); this deletes stored credential data: Elimina. It does not revoke the upstream key. Do not classify it as merely unlinking an Orca item.",
     "Cookie is an invariant Italian technical noun. Preserve placeholders.",
-    "For search keyword auto.components.settings.auto.rename.branch.search.f0acf64301 (creature name), use creatura; for auto.components.settings.browser.search.483a0eb5e0 (new tab), use tab. These are single lowercase search keywords; independent review and fresh confirmation remain required.",
-    "Use masculine invariant il tab / i tab and il repo / i repo in Italian UI prose; keep the English nouns. Preserve feminine agreement only when it belongs to another explicit noun, not to tab or repo. Pull request controls may use PR; do not invent a translated product term.",
-    "Keep the noun prompt in English for operating-system permission dialogs too; keep merge for Git actions and technical data/configuration combining operations."
+    "Keep the noun prompt in English for operating-system permission dialogs too; keep merge for Git actions and technical data/configuration combining operations.",
+    "When English starts with a capital letter, start Italian with a capital too. Check actual sentence/label starts; do not alter code tokens, placeholders or lowercase product names.",
+    "Translate AI model as modello/modelli; keep exact product and model names, including Gemini 4 Neon.",
+    "Generic bot is invariant in singular/plural; no English plural -s. Keep Bots only for the on-screen feature/section name, including Comprimi Bots. Inspect each caller.",
+    "Use masculine il branch and il repository. Write repository instead of repo in sentences; retain exact code/command names.",
+    "Translate terminal/tab/check/agent/workspace into the renderings above with correct Italian gender and plural agreement. Preserve exact command names, flags, code, filenames, placeholders and product names; document any key-specific exceptions rather than silently translating them.",
+    "For Merged statuses inspect the subject: PR Unita, branch/workspace Unito; use neutral Unione completata only for a label genuinely shared across those subjects, recording caller evidence. Merge action stays Merge; completed-action wording is Merge completato.",
+    "Use dal lunedì al venerdì only for an actual Monday–Friday schedule; verify the caller and schedule code, not just the English weekday label.",
+    "Floating workspaces, terminals and buttons are fluttuante/fluttuanti, never mobile or flottante. Mobile devices remain mobile; this is a contextual rule, not a global word replacement.",
+    "Issue is feminine (la issue, le issue); repository and retained repo are masculine. Scheda remains feminine under the first native-review decisions.",
+    "Match every page/panel reference to its actual translated title. Source Control is always Controllo del codice sorgente; the Agents Settings page and references use the same translated Agenti title. Check callers before unifying labels.",
+    "Pair and re-pair use associare and its inflections, never abbinare. Artifacts is Artefatti in the sidebar, page title and instructions.",
+    "Reasoning effort is livello di ragionamento, not impegno or effort. Other senses of effort require context.",
+    "Use IA for AI in running Italian text; preserve exact product names containing AI and all exact code, filenames, flags and placeholders.",
+    "Distinguish AI models from templates by caller: modello/modelli for AI, modello IA where ambiguous; modello for a template only when clear, otherwise template. Host model support must be judged from the capability code, not assumed to mean an AI model.",
+    "Count labels must read correctly for both 1 and several; do not introduce plural-only agreement into an interpolated nonpluralized count label.",
+    "Behind branch/PR status is Non aggiornata, while Back navigation is a separate action. Steer is Invia ora, Side chat is Chat secondaria and Soul is Anima. Unpin Tab must match the file-tab menu wording using feminine scheda. Inspect each caller.",
+    "Scheda is feminine: update articles, adjectives and participles together (questa scheda è fissata), including pin/unpin states and browser/file/terminal schede. A CSV Tab delimiter means the tabulation character, not a UI scheda; translate its label as Tabulazione while preserving the delimiter value."
   ],
-  "exceptions": {},
-  "requiredEnglish": [
-    "workspace",
-    "tab"
-  ]
+  "exceptions": {
+    "accounts.antigravity.agentPlatform": [
+      "agent"
+    ],
+    "agentCliUpdate.hermesProduct": [
+      "agent"
+    ],
+    "auto.components.contextual.tours.contextual.tour.step.copy.agent.sessions.split.body": [
+      "terminal"
+    ],
+    "auto.components.settings.AccountsPane.ae3b21eb6c": [
+      "workspace"
+    ],
+    "auto.components.settings.CursorAccountsSection.expired": [
+      "agent"
+    ],
+    "auto.components.settings.CursorAccountsSection.signedOutHelp": [
+      "agent"
+    ],
+    "auto.components.settings.CursorAccountsSection.source.keychain": [
+      "agent"
+    ],
+    "auto.components.settings.CursorAccountsSection.source.keyring": [
+      "agent"
+    ],
+    "auto.components.settings.RemoteCliUsageAccountsSection.cursorSignedOutHelp": [
+      "agent"
+    ],
+    "auto.components.settings.accounts.search.cursor.description": [
+      "agent"
+    ],
+    "auto.components.settings.browser.use.search.a57c2172dc": [
+      "agent"
+    ],
+    "auto.components.skills.filter.sharedAgent": [
+      "agents"
+    ],
+    "auto.components.status.bar.tooltip.cursor.expired.message": [
+      "agent"
+    ],
+    "auto.components.terminal.pane.stale.agent.row.090d607412": [
+      "agent"
+    ],
+    "auto.lib.agent.catalog.bf53f09bf8": [
+      "agent"
+    ],
+    "auto.lib.agent.catalog.d443a47995": [
+      "agent"
+    ],
+    "auto.lib.claudeAgentRowView.subagentNavigationSetup": [
+      "agent"
+    ],
+    "components.contextualTours.agentSessions.splitChat.body": [
+      "terminal"
+    ],
+    "components.native-chat.failureWords.antigravityCloudProjectMissing": [
+      "agent"
+    ],
+    "components.native-chat.slashCommandDescriptions.initAgents": [
+      "agents"
+    ],
+    "components.native-chat.slashCommandDescriptions.ompInit": [
+      "agents"
+    ],
+    "components.native-chat.slashCommandDescriptions.opencodeInit": [
+      "agents"
+    ],
+    "components.native-chat.slashCommandDescriptions.opencodeInitGuided": [
+      "agents"
+    ],
+    "sourceControl.textGeneration.errors.kimiAgentOptionsConflict": [
+      "agent"
+    ],
+    "settings.appearance.statusBar.cursorToggleDescription": [
+      "agent"
+    ]
+  },
+  "requiredEnglish": []
 }
