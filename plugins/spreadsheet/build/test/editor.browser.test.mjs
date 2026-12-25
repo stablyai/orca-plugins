@@ -503,3 +503,67 @@ describe('reapplying held edits', () => {
     await page.close()
   })
 })
+
+describe('row heights set in points', () => {
+  const sized = (r, points, cells) => `<row r="${r}" ht="${points}" customHeight="1">${cells}</row>`
+  const cell = (frame, r, c = 2) => frame.locator(`[role="row"][aria-rowindex="${r + 1}"] [role="gridcell"][aria-colindex="${c}"]`)
+  const heightOf = async (frame, r) => (await cell(frame, r).boundingBox()).height
+  /** How far a cell's text starts below the cell's top edge; negative means its top is cut off. */
+  const textTop = (locator) =>
+    locator.evaluate((element) => {
+      const range = document.createRange()
+      range.selectNodeContents(element)
+      return range.getBoundingClientRect().top - element.getBoundingClientRect().top
+    })
+
+  test('rows take their height in points and never cut off the top of the text', async () => {
+    const { page, frame, errors } = await openEditor(browser)
+    const points = [13, 15, 18, 24, 6]
+    const file = workbook([{
+      name: 'Rows',
+      data:
+        points.map((height, i) => sized(i + 1, height, str(`A${i + 1}`, 'Ägpq 示例文字') + num(`B${i + 1}`, 12345))).join('') +
+        row(6, str('A6', 'Default')) +
+        `<row r="7" ht="30" hidden="1">${str('A7', 'Hidden')}</row>` +
+        sized(8, 6, str('A8', 'Merged 示例')),
+      after: '<mergeCells count="1"><mergeCell ref="A8:B8"/></mergeCells>'
+    }])
+    await postFile(page, frame, file, 'xlsx')
+    for (const [i, height] of [17, 20, 24, 32, 8].entries()) {
+      assert.equal(await heightOf(frame, i + 1), height, `${points[i]} pt`)
+      for (const c of [2, 3]) assert.ok((await textTop(cell(frame, i + 1, c))) >= 0, `${points[i]} pt, column ${c}`)
+    }
+    assert.equal(await heightOf(frame, 6), 22)
+    assert.equal(await cell(frame, 7).count(), 0)
+    assert.ok((await textTop(cell(frame, 8))) >= 0, 'merged')
+
+    await cell(frame, 8).click()
+    await page.keyboard.press('F2')
+    const editor = frame.locator('#cell-editor')
+    const [box, merged] = [await editor.boundingBox(), await cell(frame, 8).boundingBox()]
+    assert.deepEqual([box.x, box.y], [merged.x, merged.y])
+    assert.ok(box.height >= 22, 'a short row still gets a full line to type in')
+    await editor.fill('Edited')
+    await page.keyboard.press('Enter')
+    assert.equal(await cell(frame, 8).innerText(), 'Edited')
+    assert.equal(await heightOf(frame, 8), 8)
+    assert.deepEqual(errors, [])
+    await page.close()
+  })
+
+  test('a sheet that points would make too tall to scroll keeps its old heights and reachable last row', async () => {
+    const { page, frame } = await openEditor(browser)
+    const count = 65_000
+    let data = ''
+    for (let r = 1; r <= count; r++) data += sized(r, 409, num(`A${r}`, r))
+    data += row(count + 1, str(`A${count + 1}`, 'Default'))
+    await postFile(page, frame, workbook([{ name: 'Tall', data }]), 'xlsx', { readOnly: true })
+    await frame.locator('[role="grid"]').focus()
+    await page.keyboard.press('ControlOrMeta+End')
+    const last = await cell(frame, count + 1).boundingBox()
+    const body = await frame.locator('.body').boundingBox()
+    assert.ok(last.y >= body.y && last.y + last.height <= body.y + body.height + 1, JSON.stringify({ last, body }))
+    assert.deepEqual([await heightOf(frame, count), last.height], [409, 22])
+    await page.close()
+  })
+})

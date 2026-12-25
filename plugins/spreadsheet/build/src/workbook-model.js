@@ -124,11 +124,14 @@ export function declaredColumnWidth(info) {
   return null
 }
 
-/** Row height in pixels from `!rows`, or null for the default. */
-export function declaredRowHeight(info) {
+/**
+ * Row height in pixels from `!rows`, or null for the default. SheetJS repeats the points in `hpx`, so
+ * `usePoints` false gives rows about a quarter too short: a fallback for sheets too tall to scroll.
+ */
+export function declaredRowHeight(info, usePoints = true) {
   if (!info) return null
   if (info.hidden) return 0
-  if (Number.isFinite(info.hpx)) return Math.round(info.hpx)
+  if (Number.isFinite(info.hpx) && !(usePoints && Number.isFinite(info.hpt))) return Math.round(info.hpx)
   if (Number.isFinite(info.hpt)) return Math.round((info.hpt * 4) / 3)
   return null
 }
@@ -186,11 +189,11 @@ export function computeColumnWidths(sheet, measure, count = sheet.columnCount) {
   return widths
 }
 
-export function computeRowHeights(sheet, count = sheet.rowCount) {
+export function computeRowHeights(sheet, count = sheet.rowCount, usePoints = true) {
   const heights = new Float64Array(count).fill(DEFAULT_ROW_HEIGHT)
   sheet.rowInfo.forEach((info, r) => {
     if (r >= count) return
-    const declared = declaredRowHeight(info)
+    const declared = declaredRowHeight(info, usePoints)
     if (declared !== null) heights[r] = declared
   })
   return heights

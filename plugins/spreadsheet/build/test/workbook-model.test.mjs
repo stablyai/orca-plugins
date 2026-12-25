@@ -61,6 +61,8 @@ test('declared widths and heights win', () => {
   assert.equal(declaredColumnWidth({}), null)
   assert.equal(declaredRowHeight({ hpx: 30 }), 30)
   assert.equal(declaredRowHeight({ hpt: 15 }), 20)
+  assert.equal(declaredRowHeight({ hpt: 13, hpx: 13 }), 17, 'SheetJS repeats the points in hpx')
+  assert.equal(declaredRowHeight({ hpt: 13, hpx: 13 }, false), 13)
   assert.equal(declaredRowHeight({ hidden: true }), 0)
   assert.equal(declaredRowHeight(undefined), null)
 })
