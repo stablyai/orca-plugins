@@ -1,6 +1,6 @@
 # Italian language pack maintenance
 
-Source: stable Orca v1.4.320, commit c8fecc7869c364120d9b0c0b45bdf128e4a5a538. Translate fresh from English; do not reuse retired Italian proposals.
+Source: stable Orca v1.4.323, commit d0ea8932dcc60124d16507afa9c7b3b31a541d27. Translate fresh from English; do not reuse retired Italian proposals.
 
 Use `ORCA_DIR` for an isolated trusted validator checkout with installed dependencies and `ORCA_STABLE_DIR` for a clean detached checkout of that source. Export once in batches of 100:
 
@@ -13,9 +13,9 @@ node scripts/sync-language-pack.mjs merge it /tmp/it-batches/out-*.json
 
 The commands above describe the first full build (292 batches); future exports must use their printed batch count. Pass the pilot before the full run. Translation uses gpt-6.1-terra medium, blind review in a different session and fresh confirmation of rewrites. The runner saves resumable outputs, ratings, skips, metrics and problems. Separately read risky rows against callers using gpt-6.3-astra medium. Glossary decisions live in glossary.json. Omit the protected keys listed in omitted-protected.json, including whole plural families, after every merge until the locked-text decision; host protection varies by version. Do not alter protection. Commit plugin files before generating the catalog release; publication needs separate approval.
 
-## Plural forms: path A
+## Plural forms: path A (first-build evidence at v1.4.320)
 
-At the pinned source, English has 660 one/other families; Italian CLDR also has many. No many keys are generated: the maintenance check requires the locale categories present in the English family. The host derives additional categories from the reviewed Italian other form at load time. Evidence (repository-relative paths, pinned commit above):
+At the first-build source v1.4.320, English had 660 one/other families; Italian CLDR also has many. No many keys are generated: the maintenance check requires the locale categories present in the English family. The host derives additional categories from the reviewed Italian other form at load time. Evidence (repository-relative paths, first-build commit c8fecc7869c364120d9b0c0b45bdf128e4a5a538):
 
 - `src/shared/plugins/artifacts/plugin-language-pack-artifact.ts:57-71` gives each pack an i18next resource language with its real base locale.
 - `src/main/plugins/contributions/plugin-language-pack-registry.ts:108-134` loads the data catalog and registers its resource language.
@@ -28,10 +28,12 @@ A direct runtime check with the pinned host loader and i18next 26.7.2 returned `
 
 ## Current coverage and review scope
 
-The first pack targets v1.4.320: 26,196 of 29,166 source keys are present (1,913,002 bytes / 1.824 MiB). The 2,970 omitted keys fall back to English: 2,919 protected source keys plus 51 other skipped/family keys. Technical terms, product names, Approve for me and Full access remain English.
+Version 0.1.1 targets v1.4.323: 26,540 of 29,493 source keys are present (1,960,453 bytes / 1.870 MiB). The 2,953 omitted keys fall back to English: 2,948 protected keys and five unconfirmed or source-ambiguous keys. Exact code, commands, filenames, protocol/product names, Approve for me, Full access and the Bots feature name stay unchanged. Generic bot is invariant; AI model, terminal, tab, check, agent and workspace follow the updated Italian glossary.
 
-All 2,919 protected source keys are [listed in omitted-protected.json](omitted-protected.json) and **left out until the locked-text decision; translated and risk-read before they are added**. Their whole plural families are omitted. This avoids shipping unread copy to older supported hosts whose protection lists differ. The engine floor remains >=1.4.246. Do not restore these entries during an update before the separate decision and required translation/risky reading.
+All protected keys are [listed in omitted-protected.json](omitted-protected.json), including whole plural families, and **left out until the locked-text decision; translated and risk-read before they are added**. Compute this list against the entire target English keyspace, not only the incremental export: six newly protected existing entries had unchanged English and were not exported in this update. The engine floor remains >=1.4.246.
 
-The separate risky-language reading covers all 1,673 unprotected risky source rows, with fresh confirmation of accepted fixes. Protected rows are not included in that reading and none are shipped. The other 51 skipped keys are retried by future exports.
+The native-review update used fresh translation, blind per-row ratings, independent confirmations and separate caller-based risky-language reading. Reviews addressed 107 repeated-English groups touched by this update, with 545 comparison rows, and a focused 56-row audit of the native-review decisions. Model/provider and per-session receipts are retained in the build report. Correct composed folder-name fragments stay lowercase; their consuming frames supply the article. Workspace collection filters use plural Uniti while individual workspace status uses Unito and PR status uses Unita.
 
-Publication requires separate approval. Commit plugin files first, generate release metadata with `ORCA_DIR=... node scripts/release-entry.mjs --write`, then commit the catalog and run all checks. Keep the PR a draft until approved separately; merge with a merge commit when publishing so the generated release pin remains reachable.
+Five keys remain omitted: the shared Open state/action key; an unconfirmed remote-server pairing description; two pairing errors naming a missing SSH settings section; and a mobile-pairing instruction naming a missing option. They are retried by later exports. No shared script, application code or Vietnamese data changes are part of this update.
+
+Publication remains the owner's decision. Commit plugin files first, generate release metadata with `ORCA_DIR=... node scripts/release-entry.mjs --write`, then commit the catalog. Publication checks and script tests run in GitHub Linux CI; local operations are export, translation-data checks and release generation. Open the requested ready-for-review PR, keep the generated pin reachable, and leave merging to the owner using a merge commit.
