@@ -3,7 +3,7 @@
   "id": "orca-excalidraw",
   "publisher": "stablyai",
   "name": "Excalidraw",
-  "version": "2.6.1",
+  "version": "2.7.0",
   "execution": "sandboxed-ui",
   "description": "Draw and edit Excalidraw diagrams, Obsidian .excalidraw.md notes, and .excalidraw.svg and .excalidraw.png images in Orca.",
   "license": "MIT",

@@ -23,7 +23,9 @@ the two are merged by element: an element you changed keeps your change, and the
 agent's. When Orca can't merge them, for example when the file is open in a second tab, it shows
 its file-changed banner and you pick which version to keep.
 
-The view (scroll and zoom) is not saved. A drawing opens scrolled to its content.
+Switching tabs keeps the canvas's scroll and zoom while Orca runs. The view is never saved in
+the file. On first open, or on older Orca releases without view state, the canvas scrolls to
+the drawing's content.
 
 ## Obsidian notes: `.excalidraw.md`
 
@@ -90,6 +92,11 @@ same file that you edit.
 - `templates/`: the blank drawing behind "New Excalidraw drawing". New images start empty.
 
 ## Changelog
+
+### 2.7.0
+
+- Switching tabs no longer resets scroll and zoom for drawings, Obsidian notes, or images on
+  Orca releases with `orca.document.setViewState`.
 
 ### 2.6.0
 
