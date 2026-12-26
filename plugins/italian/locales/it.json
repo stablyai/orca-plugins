@@ -20157,7 +20157,7 @@
     },
     "followUpsChangeDialog": {
       "description": "Cosa succede quando invii un messaggio mentre un bot sta lavorando.",
-      "footnote": "I messaggi di Slack non sono interessati. Puoi modificare questa scelta in qualsiasi momento in Impostazioni › Bots.",
+      "footnote": "I messaggi di Slack non sono interessati. Puoi modificare questa scelta in qualsiasi momento in Impostazioni › Bot.",
       "keepNew": "Mantieni la nuova impostazione predefinita",
       "queueDescription": "Il lavoro in corso non viene interrotto, ma il tuo messaggio resta in coda.",
       "queueTag": "Precedente",
@@ -21244,11 +21244,11 @@
       "serverReconnect": "Riconnetti"
     },
     "palette": {
-      "chip": "Bots",
-      "chipLabel": "Bots, mostra tutto",
+      "chip": "Bot",
+      "chipLabel": "Bot, mostra tutto",
       "description": "Cerca bot, chat, terminali, spazi di lavoro, attività, impostazioni e azioni",
       "filtersPaused": "I filtri si applicano agli spazi di lavoro, non ai bot",
-      "footerBots": "Bots",
+      "footerBots": "Bot",
       "matchesPurpose": "Corrisponde allo scopo.",
       "noBotsYet": "Nessun bot per ora",
       "noMatch": "Nessun bot corrisponde a \"{{text}}\"",
@@ -21258,7 +21258,7 @@
       "scopedStatus_one": "Visualizzazione dei soli bot. {{count}} risultato trovato.",
       "scopedStatus_other": "Visualizzazione dei soli bot. {{count}} risultati trovati.",
       "searchEverything": "Cerca \"{{text}}\" ovunque",
-      "section": "Bots",
+      "section": "Bot",
       "showEverything": "Mostra tutto",
       "sidebarSearchLabel": "Cerca bot, spazi di lavoro e schede del browser",
       "upNext_one": "{{count}} nuovo suggerimento",
@@ -21368,12 +21368,12 @@
       "showPaused": "Mostra bot in pausa"
     },
     "section": {
-      "collapse": "Comprimi Bots",
+      "collapse": "Comprimi Bot",
       "collapseAll": "Comprimi tutti i bot",
       "emptyCardDetail": "Assegna attività o pianifica il lavoro.",
       "emptyCardTitle": "Il tuo compagno di squadra IA",
       "emptySkip": "Salta",
-      "expand": "Espandi Bots",
+      "expand": "Espandi Bot",
       "expandAll": "Espandi tutti i bot",
       "new": "Nuovo bot o gruppo",
       "newBot": "Nuovo bot",
@@ -21381,7 +21381,7 @@
       "scrollRight": "Scorri a destra · {{amount}} nascosti",
       "skipHint": "Disattiva i bot su questo computer",
       "summary": "{{action}}, {{total}} bot, {{attention}} hanno bisogno di te, {{unread}} non letti, {{working}} al lavoro",
-      "title": "Bots"
+      "title": "Bot"
     },
     "settingsPage": {
       "active": "Attivo",
@@ -21401,12 +21401,12 @@
       "access": "Accesso",
       "accountChecking": "Verifica in corso…",
       "agent": "Agente e modello",
-      "backToBots": "Torna a Bots",
+      "backToBots": "Torna a Bot",
       "backToItems": "Torna alla home",
       "backToSettings": "Torna alle Impostazioni",
       "computer": "Computer",
       "computerFoot": "I suoi connector, strumenti e file si trovano su questo computer.",
-      "computerOnHostFoot": "I connector, gli strumenti e i file di questo bot si trovano su {{host}}. Le impostazioni per tutti i bot di {{host}} sono in Impostazioni › Bots.",
+      "computerOnHostFoot": "I connector, gli strumenti e i file di questo bot si trovano su {{host}}. Le impostazioni per tutti i bot di {{host}} sono in Impostazioni › Bot.",
       "copyPath": "Copia percorso",
       "crumb": "Impostazioni del bot",
       "deleteBot": "Elimina bot…",
@@ -22309,7 +22309,7 @@
       },
       "everyCall": "Ogni chiamata",
       "fallback": "Questo webhook è attivo. Copia l'URL da Orca su un computer, nelle impostazioni del bot alla voce Webhooks. Per metterlo in pausa o eliminarlo, chiedilo qui al bot.",
-      "fallbackNamed": "Il webhook “{{automation}}” è attivo. Copia l’URL da Orca su un computer: Impostazioni › Bots › {{bot}} › Webhook. Per metterlo in pausa o eliminarlo, chiedi a {{bot}} qui.",
+      "fallbackNamed": "Il webhook “{{automation}}” è attivo. Copia l’URL da Orca su un computer: Impostazioni › Bot › {{bot}} › Webhook. Per metterlo in pausa o eliminarlo, chiedi a {{bot}} qui.",
       "headerKey": "Chiave nell'header",
       "hide": "Nascondi",
       "hookCount": "{{count}} hook",
@@ -23901,7 +23901,7 @@
         "botChatsCount": "Chat di {{name}}, {{chatCount}}",
         "botCount_one": "{{count}} bot",
         "botCount_other": "{{count}} bot",
-        "bots": "Bots",
+        "bots": "Bot",
         "changeChat": "Cambia chat",
         "chatsHint": "Freccia destra per le chat",
         "checkingSkills": "Ricerca di nuove skill...",
@@ -27973,7 +27973,7 @@
       "45347db2a3": "Navigazione tra schede",
       "aab2837fa5": "Comandi rapidi",
       "agents": "Agenti",
-      "bots": "Bots",
+      "bots": "Bot",
       "browser": "Browser",
       "chat": "Chat",
       "editors": "Editor",
@@ -29480,7 +29480,7 @@
       "notifyNeedsPermissionDescription": "Quando il bot o un worker ha bisogno della tua approvazione.",
       "notifyTaskComplete": "Attività completata",
       "notifyTaskCompleteDescription": "Quando un thread, un'automazione o un worker termina.",
-      "pageTitle": "Bots > {{name}}",
+      "pageTitle": "Bot > {{name}}",
       "permissionHostUnreadable": "Predefinito: impossibile leggere {{host}} al momento · Da {{link}}",
       "permissionHostUnreadableOnHost": "Predefinito: impossibile leggere {{host}} al momento · Da {{link}} su {{host}}",
       "permissionOwnDescription": "Usa le impostazioni dei permessi proprie di {{agent}}",
@@ -29596,7 +29596,7 @@
         "undoneMeta": "Annullato · MEMORY.md è tornato allo stato precedente",
         "usesComputerClock": "Usa l'orologio del computer."
       },
-      "title": "Bots",
+      "title": "Bot",
       "tools": {
         "details": {
           "addArg": "+ Aggiungi argomento",
@@ -30008,7 +30008,7 @@
           "question": "domanda",
           "slack": "slack"
         },
-        "title": "Schede delle domande in Slack per Bots"
+        "title": "Schede delle domande in Slack per i bot"
       }
     },
     "followSymlinkedDirectories": "Segui le cartelle collegate simbolicamente",
@@ -30505,7 +30505,7 @@
       "agents": "Agenti",
       "appearance": "Aspetto",
       "automations": "Automazioni",
-      "bots": "Bots",
+      "bots": "Bot",
       "browserComputerUse": "Browser e utilizzo del computer",
       "chatVoice": "Chat e voce",
       "general": "Generali",
@@ -30789,13 +30789,13 @@
       "teamDisabled": "La condivisione delle skill è stata disattivata dal tuo team."
     },
     "sharedLinks": {
-      "bots": "Bots",
+      "bots": "Bot",
       "botsOff": "Attiva i bot per vedere i link ai bot che hai pubblicato.",
       "description": "Link che hai pubblicato.",
       "keywordBots": "bot",
       "keywordShare": "condividi",
       "keywordSkills": "skill",
-      "openBots": "Apri Bots",
+      "openBots": "Apri Bot",
       "skills": "Skill",
       "title": "Link condivisi"
     },
@@ -30812,7 +30812,7 @@
       },
       "groups": {
         "agents": "Agenti",
-        "bots": "Bots",
+        "bots": "Bot",
         "browser": "Browser",
         "chat": "Chat",
         "editors": "Editor",
@@ -30842,7 +30842,7 @@
       "description": "Mantieni visibile almeno una sezione.",
       "hide": "Nascondi questa sezione",
       "intro": {
-        "body": "Mostra solo le sezioni che usi: Progetti, Bots o la nuova vista Thread.",
+        "body": "Mostra solo le sezioni che usi: Progetti, Bot o la nuova vista Thread.",
         "failed": "Impossibile salvare le impostazioni della barra laterale. Riprova.",
         "keptDescription": "Puoi modificarle in qualsiasi momento in Impostazioni › Aspetto.",
         "keptTitle": "Sezioni della barra laterale salvate",
