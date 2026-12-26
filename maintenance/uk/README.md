@@ -20,6 +20,8 @@ Only validation automatically invoked inside the authoring runner and release ge
 
 ## Coverage and review
 
-The first pack includes 26526 of 29493 source keys (2668561 bytes / 2.545 MiB). The 2967 omitted keys fall back to English: 2,948 protected keys, listed in omitted-protected.json, and 19 other rows left out after unconfirmed rewrites or final authoring validation. Missing rows are retried by future exports. Technical terms and product names remain English according to glossary.json.
+The first pack includes 26526 of 29493 source keys (2667677 bytes / 2.544 MiB). The 2967 omitted keys fall back to English: 2,948 protected keys, listed in omitted-protected.json, and 19 other rows left out after unconfirmed rewrites or final authoring validation. Missing rows are retried by future exports. Technical terms and product names remain English according to glossary.json.
 
 Every source batch received independent blind review; skipped-row retries used fresh translation, review and confirmation sessions. All 722 consistency groups were settled by caller; 603 corrections were confirmed. The separate risky reading covered 5,229 unprotected rows with caller file-and-line evidence; 153 corrections were confirmed. Protected copy was not translated for shipping. No external community translations were reused.
+
+The final caller-based retained-English audit confirmed eight further corrections, while preserving exact commands, tool identifiers and keyboard keys. A separate keyword reading and fresh confirmation corrected 63 single-word search keywords; ordinary prose labels retain natural Ukrainian phrasing.
