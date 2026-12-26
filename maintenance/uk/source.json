@@ -1,0 +1,17 @@
+{
+  "tag": "v1.4.323",
+  "commit": "d0ea8932dcc60124d16507afa9c7b3b31a541d27",
+  "counts": {
+    "total": 29493,
+    "catalog": 26526,
+    "skipped": 2967,
+    "protectedSource": 2948,
+    "protectedInCatalog": 0,
+    "protectedOmitted": 2948,
+    "unprotectedSkipped": 19,
+    "ukrainianValues": 25523,
+    "unchangedEnglishValues": 1003,
+    "bytes": 2668561,
+    "mib": 2.545
+  }
+}
