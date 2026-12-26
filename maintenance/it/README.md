@@ -28,7 +28,7 @@ A direct runtime check with the pinned host loader and i18next 26.7.2 returned `
 
 ## Current coverage and review scope
 
-Version 0.1.1 targets v1.4.323: 26,540 of 29,493 source keys are present (1,960,453 bytes / 1.870 MiB). The 2,953 omitted keys fall back to English: 2,948 protected keys and five unconfirmed or source-ambiguous keys. Exact code, commands, filenames, protocol/product names, Approve for me, Full access and the Bots feature name stay unchanged. Generic bot is invariant; AI model, terminal, tab, check, agent and workspace follow the updated Italian glossary.
+Version 0.1.1 targets v1.4.323: 26,540 of 29,493 source keys are present (1,960,453 bytes / 1.870 MiB). The 2,953 omitted keys fall back to English: 2,948 protected keys and five unconfirmed or source-ambiguous keys. Exact code, commands, filenames, protocol/product names, Approve for me, Full access and the Orca Bots brand stay unchanged. Generic bot is invariant; AI model, terminal, tab, check, agent and workspace follow the updated Italian glossary.
 
 All protected keys are [listed in omitted-protected.json](omitted-protected.json), including whole plural families, and **left out until the locked-text decision; translated and risk-read before they are added**. Compute this list against the entire target English keyspace, not only the incremental export: six newly protected existing entries had unchanged English and were not exported in this update. The engine floor remains >=1.4.246.
 
@@ -37,3 +37,7 @@ The native-review update used fresh translation, blind per-row ratings, independ
 Five keys remain omitted: the shared Open state/action key; an unconfirmed remote-server pairing description; two pairing errors naming a missing SSH settings section; and a mobile-pairing instruction naming a missing option. They are retried by later exports. No shared script, application code or Vietnamese data changes are part of this update.
 
 Publication remains the owner's decision. Commit plugin files first, generate release metadata with `ORCA_DIR=... node scripts/release-entry.mjs --write`, then commit the catalog. Publication checks and script tests run in GitHub Linux CI; local operations are export, translation-data checks and release generation. Open the requested ready-for-review PR, keep the generated pin reachable, and leave merging to the owner using a merge commit.
+
+## Native-review follow-up: Bot labels
+
+Native-review credits: DZCyberZec and Ebbop. Existing review history above is preserved. Italian only, native review 2026-12-25: ordinary feature/section labels use invariable **Bot**; the brand **Orca Bots** stays unchanged. Version 0.1.2 changes 21 ordinary labels/references, including matching breadcrumbs and natural running-text articles, without changing the source pin or engine floor.
