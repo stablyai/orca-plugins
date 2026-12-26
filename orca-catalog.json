@@ -4706,39 +4706,9 @@
       ],
       "releases": [
         {
-          "version": "0.1.2",
-          "commit": "d0605b484a9b258b90ef7025e24ac7c75acd2fe3",
-          "contentHash": "7665efadfbfe599dd369fec69e845bcf7c36bb044635e823db8763f8f144097a",
-          "execution": "data",
-          "minimumOrca": "1.4.246",
-          "name": "Tiếng Việt",
-          "contributes": [
-            {
-              "kind": "languagePacks",
-              "name": "vi"
-            }
-          ],
-          "license": "MIT"
-        },
-        {
-          "version": "0.1.1",
-          "commit": "b526760ffa9b084c8e5f248f501df128c2f90b6f",
-          "contentHash": "7f5af3082a97a3474aaf4a2678e007116daf4f05292133552e4b6185dd6f4b53",
-          "execution": "data",
-          "minimumOrca": "1.4.246",
-          "name": "Tiếng Việt",
-          "contributes": [
-            {
-              "kind": "languagePacks",
-              "name": "vi"
-            }
-          ],
-          "license": "MIT"
-        },
-        {
-          "version": "0.1.0",
-          "commit": "a5b0c268c6293392247ff79fcb5876ff1cbb749d",
-          "contentHash": "41fd4ce830bbc39383b569a4226bccf4a10a0c651ac328b798aed9418fad8117",
+          "version": "0.1.3",
+          "commit": "404526976e3287840a2e94534243689fe1db9326",
+          "contentHash": "0fa4a672a4a47988447a25eebfb713d6947160046069cc6140374dee0d20c2f1",
           "execution": "data",
           "minimumOrca": "1.4.246",
           "name": "Tiếng Việt",
@@ -4767,39 +4737,9 @@
       ],
       "releases": [
         {
-          "version": "0.1.2",
-          "commit": "49e2ae9b80fe1ec085e47ad767d1aa8c9477c625",
-          "contentHash": "6f548df7b55afd97f2f803a396e0fda0c8d463f78596a53d4cf75a2bc7ca9ab0",
-          "execution": "data",
-          "minimumOrca": "1.4.246",
-          "name": "Italiano",
-          "contributes": [
-            {
-              "kind": "languagePacks",
-              "name": "it"
-            }
-          ],
-          "license": "MIT"
-        },
-        {
-          "version": "0.1.1",
-          "commit": "334637f93b06cab8cf61a89b69b222048394debb",
-          "contentHash": "205045aa7aad09561e3f3682519d3cdf8f4c59e9c0a226ad3d7a568e7d9f6bbe",
-          "execution": "data",
-          "minimumOrca": "1.4.246",
-          "name": "Italiano",
-          "contributes": [
-            {
-              "kind": "languagePacks",
-              "name": "it"
-            }
-          ],
-          "license": "MIT"
-        },
-        {
-          "version": "0.1.0",
-          "commit": "4e1ac37df3d767cd7fcb0f1fd8901441e4f8429f",
-          "contentHash": "683f0a848a12537087b46af50e2a719b187feb3bc6f68713b4f40dd2598d460b",
+          "version": "0.1.3",
+          "commit": "404526976e3287840a2e94534243689fe1db9326",
+          "contentHash": "e9201715c60396790b4836ce6437c66879d46471e5c0496d34113f6dd70fb912",
           "execution": "data",
           "minimumOrca": "1.4.246",
           "name": "Italiano",
@@ -4828,9 +4768,9 @@
       ],
       "releases": [
         {
-          "version": "0.1.0",
-          "commit": "a6823acb569936f982f5acd8fd18b62157eb764d",
-          "contentHash": "dfe1e900cf45eb60944f1c0fc0f98b22bdf4506b0a7b2a1b9dccc09781118f75",
+          "version": "0.1.1",
+          "commit": "404526976e3287840a2e94534243689fe1db9326",
+          "contentHash": "46d6ce1f27ff781a8c69e91656390eea801772f325212a3888edef64c869affb",
           "execution": "data",
           "minimumOrca": "1.4.246",
           "name": "Українська",
