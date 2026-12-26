@@ -3,7 +3,7 @@
   "id": "italian",
   "publisher": "stablyai",
   "name": "Italiano",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Official Italian interface translations for Orca.",
   "execution": "data",
   "license": "MIT",

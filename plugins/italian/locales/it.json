@@ -426,7 +426,7 @@
     "accessContextExpires": "Richiesta di accesso · {{source}} · Scade tra {{left}}",
     "accessRequest": "{{name}} ha richiesto l'accesso",
     "caughtUp": "Sei in pari",
-    "caughtUpDetail": "Qui compaiono gli agenti in attesa di una tua risposta, i bot con attività per te e il lavoro completato. Gli agenti in esecuzione restano sulle schede dei rispettivi spazi di lavoro.",
+    "caughtUpDetail": "Qui compaiono le notifiche degli agenti.",
     "clear": "Cancella",
     "clearFilters": "Cancella filtri",
     "clearSearch": "Cancella ricerca",
