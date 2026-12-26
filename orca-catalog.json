@@ -4767,6 +4767,21 @@
       ],
       "releases": [
         {
+          "version": "0.1.2",
+          "commit": "49e2ae9b80fe1ec085e47ad767d1aa8c9477c625",
+          "contentHash": "6f548df7b55afd97f2f803a396e0fda0c8d463f78596a53d4cf75a2bc7ca9ab0",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Italiano",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "it"
+            }
+          ],
+          "license": "MIT"
+        },
+        {
           "version": "0.1.1",
           "commit": "334637f93b06cab8cf61a89b69b222048394debb",
           "contentHash": "205045aa7aad09561e3f3682519d3cdf8f4c59e9c0a226ad3d7a568e7d9f6bbe",
