@@ -439,7 +439,7 @@
     "accessContextExpires": "Yêu cầu truy cập · {{source}} · Hết hạn sau {{left}}",
     "accessRequest": "{{name}} đã yêu cầu quyền truy cập",
     "caughtUp": "Bạn đã cập nhật hết mọi thứ",
-    "caughtUpDetail": "Các agent đang chờ bạn, bot có tác vụ dành cho bạn và công việc đã hoàn thành sẽ xuất hiện ở đây. Các agent đang chạy vẫn hiển thị trên thẻ workspace của chúng.",
+    "caughtUpDetail": "Thông báo của agent sẽ xuất hiện ở đây.",
     "clear": "Xóa",
     "clearFilters": "Xóa bộ lọc",
     "clearSearch": "Xóa nội dung tìm kiếm",
