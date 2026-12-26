@@ -1,0 +1,27 @@
+# Ukrainian language pack maintenance
+
+Source: stable Orca v1.4.323, commit d0ea8932dcc60124d16507afa9c7b3b31a541d27. Translate fresh from English; do not reuse earlier community proposals or the Russian locale.
+
+Use the existing sync-language-pack.mjs exporter and merger with locale uk. Export batches of 100 from a clean detached stable checkout; the first build has 29,493 texts in 295 batches. Run pilot batches 1, 100 and 200 before the resumable full run with four jobs. Translation, blind review rating every id, fresh confirmation and a separate caller-based risky reading use Claude claude-opus-5-6 with medium effort, each in a different session. The provider adapter is temporary authoring infrastructure and is not shipped.
+
+Glossary decisions live in glossary.json. Omit every protected key listed in omitted-protected.json and whole affected plural families after merging; protection differs across supported hosts. Missing and skipped translations fall back to English. Protected copy requires a separate decision, translation and risky reading before it may be added.
+
+## Plurals
+
+Plural strings use count-neutral wording because the maintenance tooling exports only English one/other; true few/many forms are a possible later tooling change.
+
+At the pinned source, src/shared/i18n/i18n-plural-family.ts:27-42 fills missing categories from the plugin catalog own other value. src/shared/plugins/plugin-language-pack-i18n-resources.ts:34-39 registers that filled catalog under its real base locale. Thus few/many stay Ukrainian. Preserve count in one because Ukrainian uses it for 1, 21, 31 and 101. Where English omits count, use neutral wording and add count when appropriate; config/scripts/locale-catalog/locale-plural-forms.mjs:46-61 permits it. Review every plural family at 1, 2, 5, 11, 21, 22 and 25; other wording must also work at 0 and 12–14.
+
+## Publication
+
+Commit plugin files first, then generate release metadata with release-entry.mjs --write and commit the catalog. Keep the PR a draft; publication requires separate approval. Retain the same engine floor as Italian, >=1.4.246.
+
+Only validation automatically invoked inside the authoring runner and release generator runs locally. Standalone validators, check-catalog and test suites run in GitHub CI; any Linux testing must use Omarchy. Scripts and the Vietnamese and Italian files remain unchanged.
+
+## Coverage and review
+
+The first pack includes 26526 of 29493 source keys (2667677 bytes / 2.544 MiB). The 2967 omitted keys fall back to English: 2,948 protected keys, listed in omitted-protected.json, and 19 other rows left out after unconfirmed rewrites or final authoring validation. Missing rows are retried by future exports. Technical terms and product names remain English according to glossary.json.
+
+Every source batch received independent blind review; skipped-row retries used fresh translation, review and confirmation sessions. All 722 consistency groups were settled by caller; 603 corrections were confirmed. The separate risky reading covered 5,229 unprotected rows with caller file-and-line evidence; 153 corrections were confirmed. Protected copy was not translated for shipping. No external community translations were reused.
+
+The final caller-based retained-English audit confirmed eight further corrections, while preserving exact commands, tool identifiers and keyboard keys. A separate keyword reading and fresh confirmation corrected 63 single-word search keywords; ordinary prose labels retain natural Ukrainian phrasing.

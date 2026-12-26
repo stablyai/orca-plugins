@@ -4799,6 +4799,37 @@
       ]
     },
     {
+      "id": "stablyai.ukrainian",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/stablyai/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/ukrainian"
+      },
+      "description": "Official Ukrainian interface translations for Orca.",
+      "categories": [
+        "interface-language",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "0.1.0",
+          "commit": "a6823acb569936f982f5acd8fd18b62157eb764d",
+          "contentHash": "dfe1e900cf45eb60944f1c0fc0f98b22bdf4506b0a7b2a1b9dccc09781118f75",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Українська",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "uk"
+            }
+          ],
+          "license": "MIT"
+        }
+      ]
+    },
+    {
       "id": "stablyai.polish",
       "source": {
         "kind": "git",
