@@ -1,0 +1,196 @@
+{
+  "tag": "v1.4.323",
+  "commit": "d0ea8932dcc60124d16507afa9c7b3b31a541d27",
+  "counts": {
+    "total": 29493,
+    "catalog": 26501,
+    "skipped": 2992,
+    "protectedSource": 2948,
+    "protectedInCatalog": 0,
+    "protectedOmitted": 2948,
+    "protectedFamilyOmitted": 2948,
+    "unprotectedSkipped": 44,
+    "polishValues": 25247,
+    "unchangedEnglishValues": 1254,
+    "bytes": 1980914,
+    "mib": 1.889
+  },
+  "skipped": [
+    {
+      "key": "accounts.selection.codexSystemDefaultIncludingWsl",
+      "reason": "Independent risky correction not confirmed"
+    },
+    {
+      "key": "accounts.usageRead.failed",
+      "reason": "The product name Orca was dropped. The English says Orca itself could not read the usage, and the tooltip explains the 'Usage unavailable' state."
+    },
+    {
+      "key": "activityInbox.caughtUpDetail",
+      "reason": "'każdy bot z zadaniami' (every bot with tasks) changes the plural 'bots with tasks' and reads awkwardly in a list with a plural verb. The natural Polish plural is 'boty'."
+    },
+    {
+      "key": "activityInbox.openInBot",
+      "reason": "'w widoku bot' is ungrammatical because the genitive is required. The button opens the item in that bot's own page, so 'w widoku bota' fits; 'bota' is only the inflected form of the kept term 'bot'."
+    },
+    {
+      "key": "activityInbox.openInBotMacHint",
+      "reason": "Same missing genitive as the button this tooltip describes. The ⌘-click hint matches the caller's macOS shortcut."
+    },
+    {
+      "key": "activityInbox.openInBotOtherHint",
+      "reason": "Same missing genitive as the button this tooltip describes. The Ctrl-click hint matches the caller's non-macOS shortcut."
+    },
+    {
+      "key": "agentCliUpdate.unreadAfterUpdate",
+      "reason": "The caller reports a finished, failed attempt to read the version of the executable at a path after the update ran. The present tense \"nie może odczytać\" suggests an ongoing inability, and \"wersji z lokalizacji\" blurs that this is the version of the program at that path."
+    },
+    {
+      "key": "auto.components.GitHubItemDialog.ce360fc318",
+      "reason": "Independent consistency correction not confirmed"
+    },
+    {
+      "key": "auto.components.automations.AutomationSetupDecisionField.874b72195b",
+      "reason": "In AutomationSetupDecisionField.tsx this is the help text under the 'Run setup for each new workspace' checkbox, and it stays visible whether the box is checked (setupDecision 'run') or unchecked ('skip'). The English is an instruction describing what the option turns on. The Polish adds Orca as the subject and states as fact that it always prepares the workspace, runs setup and opens the tabs, which is untrue when the box is unchecked. The informal imperative restores the optional meaning and follows the glossary's command style."
+    },
+    {
+      "key": "auto.components.gitlab.gitlab.rate.limit.display.resetUnknown",
+      "reason": "Independent risky correction not confirmed"
+    },
+    {
+      "key": "auto.components.right.sidebar.SourceControl.b16b8f0e4b",
+      "reason": "Independent risky correction not confirmed"
+    },
+    {
+      "key": "auto.components.right.sidebar.SourceControl.createPrIntentBranchChangedDuringDetails",
+      "reason": "Independent risky correction not confirmed"
+    },
+    {
+      "key": "auto.components.right.sidebar.SourceControl.createPrIntentGenerateDetailsFailed",
+      "reason": "Independent risky correction not confirmed"
+    },
+    {
+      "key": "auto.components.settings.DeepSeekAccountsSection.forgetKey",
+      "reason": "Independent consistency correction not confirmed"
+    },
+    {
+      "key": "auto.components.settings.NotificationsPane.e4b5e909ff",
+      "reason": "The toggle is 'Notify about hidden workspaces', so both effects apply only to hidden workspaces. The current word order ties the hidden workspaces only to the unread dots, so it can read as muting all desktop and phone alerts. Moving the scope to the front makes it cover both effects."
+    },
+    {
+      "key": "auto.components.settings.ShortcutCommandBlock.9b02917027",
+      "reason": "Independent risky correction not confirmed"
+    },
+    {
+      "key": "auto.components.settings.SshPaneToolbar.hostCount_one",
+      "reason": "Unconfirmed English"
+    },
+    {
+      "key": "auto.components.settings.SshPaneToolbar.hostCount_other",
+      "reason": "Plural family omitted: Unconfirmed English"
+    },
+    {
+      "key": "auto.components.settings.SshRestoreRemovedHosts.description",
+      "reason": "Independent risky correction not confirmed"
+    },
+    {
+      "key": "auto.components.settings.sshHostServer.setupStopUnmanagedRuntime",
+      "reason": "Independent risky correction not confirmed"
+    },
+    {
+      "key": "auto.components.sidebar.SidebarWorkspaceOptionsMenu.newCardDisplay.title",
+      "reason": "This submenu selects which items appear on workspace cards (details row, project icon and so on). The product has a separate 'Card style' option, and 'Wygląd' (appearance) suggests that one. 'Zawartość' describes what this control does, and 'obszarów roboczych' still prevents confusion with tabs (karty)."
+    },
+    {
+      "key": "auto.components.skills.count.deleteFolder_one",
+      "reason": "Unconfirmed English"
+    },
+    {
+      "key": "auto.components.skills.count.deleteFolder_other",
+      "reason": "Plural family omitted: Unconfirmed English"
+    },
+    {
+      "key": "auto.components.skills.count.deleteLink_one",
+      "reason": "Unconfirmed English"
+    },
+    {
+      "key": "auto.components.skills.count.deleteLink_other",
+      "reason": "Plural family omitted: Unconfirmed English"
+    },
+    {
+      "key": "auto.components.status.bar.ResourceUsageStatusSegment.21cacb16d1",
+      "reason": "The callers show this as a muted tag after a workspace name (worktree.isRemote) or a project name (group.hasRemoteChildren), so it describes the item, not how an action is done. The adverb 'zdalnie' ('remotely') reads as if something is being done remotely. The masculine adjective agrees with both 'obszar roboczy' and 'projekt'."
+    },
+    {
+      "key": "auto.components.terminal.pane.terminal.drop.handler.writeTimeout",
+      "reason": "The caller shows this error when writing the dropped path to the terminal ends with 'operation-timeout', a technical safeguard. 'Ze względów bezpieczeństwa' reads as 'for security reasons', which wrongly suggests a security policy, and the phrase is wordy."
+    },
+    {
+      "key": "auto.store.slices.workspace.cleanup.hostCollisionUpdateNamedServer",
+      "reason": "Independent risky correction not confirmed"
+    },
+    {
+      "key": "automations.runFailures.hooksReviewBlocked",
+      "reason": "Independent risky correction not confirmed"
+    },
+    {
+      "key": "bots.composio.removeKey.description",
+      "reason": "Independent risky correction not confirmed"
+    },
+    {
+      "key": "bots.discord.connection.removeLastNote",
+      "reason": "Independent risky correction not confirmed"
+    },
+    {
+      "key": "bots.google.disconnect.confirm",
+      "reason": "Independent consistency correction not confirmed"
+    },
+    {
+      "key": "bots.teamShare.thisComputer",
+      "reason": "The row is not locked but was left in English. Both callers (BotSharingPage.tsx:184, BotTeamShareDialogHost.tsx:23) use it as the fallback for {{host}} inside the accessWarning sentence, so Polish users would see an English fragment mid-sentence. It is a common noun phrase, not a product name or a keepEnglish term. Lowercase is correct because it appears mid-sentence, and the base form matches how a computer name is inserted there.; one-time retry rejected: provider result was not exactly one parseable JSON payload"
+    },
+    {
+      "key": "bots.tools.paste.notConfig",
+      "reason": "In BotToolEditor.tsx, Edit details is a disclosure toggle that can already be expanded when this error appears, so clicking it could collapse the fields. The English only says to enter the configuration in that section and does not mention clicking."
+    },
+    {
+      "key": "components.native-chat.antigravityAuth.switchFailed",
+      "reason": "The caller shows this toast when Orca fails to change Antigravity's sign-in method on the host. \"zmienić w Orca\" makes Orca the place where the setting is changed, not the app that failed to change it. The correction makes Orca the actor and Antigravity the one signing in."
+    },
+    {
+      "key": "components.native-chat.failureWords.writeFailed",
+      "reason": "The meaning is correct, but the detached \"Orca –\" opening reads like a label rather than a sentence. It is only needed for variable agent names. Orca is a fixed name here, so a natural full sentence can say that Orca failed to hand over the message."
+    },
+    {
+      "key": "components.native-chat.notices.permissionDenied",
+      "reason": "The caller (NativeChatNoticeRow.tsx, decision 'denied') summarizes a settled refusal to let an action run. „Odmówił uprawnienia” is an unnatural calque that suggests an access right rather than consent for the action; „odmówił zgody” is idiomatic and matches the meaning."
+    },
+    {
+      "key": "components.native-chat.sideChat.argumentHint",
+      "reason": "Left in English. The caller (use-native-chat-side-chat-command.ts:36) passes it through translate() as the visible argument hint for /side and /btw. It is not a markup tag or an interpolation token, and other shipped locales translate it (de <Frage>, es <pregunta>, ru <вопрос>). Keep the angle brackets and translate the word."
+    },
+    {
+      "key": "components.native-chat.subagents.state.idleCount_one",
+      "reason": "Plural family omitted: Independent risky correction not confirmed"
+    },
+    {
+      "key": "components.native-chat.subagents.state.idleCount_other",
+      "reason": "Independent risky correction not confirmed"
+    },
+    {
+      "key": "featureWall.steps.ship.name",
+      "reason": "\"kod z SI\" can be read as \"code from AI\". The caller (feature tour review step, described as \"Let AI prepare commit and PR drafts for you\") means shipping with AI's help, so the wording should make AI the helper, not the source of the code."
+    },
+    {
+      "key": "settings.recoverServer.errors.terminalCountStale",
+      "reason": "The caller returns this when the stop was never sent and the server kept running, so no restart happened. \"Jeszcze raz uruchom serwer ponownie\" is redundant and suggests that the server had already restarted. The user should retry the restart. Naming the server also makes clear what was to be stopped."
+    },
+    {
+      "key": "settings.uninstall.detail.unverifiedDaemon",
+      "reason": "The caller shows this when Orca cannot verify the terminal daemon's process ID, so the user must stop that background process themselves. In \"Zatrzymaj proces terminala w tle ręcznie\", \"w tle\" can attach to the verb (stop it in the background) and clashes with the trailing \"ręcznie\". The correction ties \"w tle\" to the process and puts \"ręcznie\" next to the verb."
+    },
+    {
+      "key": "worktree.archiveWarning.checkoutOnlyHowToRun",
+      "reason": "Independent risky correction not confirmed"
+    }
+  ]
+}

@@ -4828,6 +4828,37 @@
           "license": "MIT"
         }
       ]
+    },
+    {
+      "id": "stablyai.polish",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/stablyai/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/polish"
+      },
+      "description": "Official Polish interface translations for Orca.",
+      "categories": [
+        "interface-language",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "0.1.0",
+          "commit": "03cb485e083c01042ae6b7b7c598bdaf60ec16bd",
+          "contentHash": "7fdbee3abb4749d6db6c8501851466877133df648b7fbd88167399893663d92c",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Polski",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "pl"
+            }
+          ],
+          "license": "MIT"
+        }
+      ]
     }
   ]
 }

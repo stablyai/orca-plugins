@@ -1,0 +1,23 @@
+{
+  "manifestVersion": 2,
+  "id": "polish",
+  "publisher": "stablyai",
+  "name": "Polski",
+  "version": "0.1.0",
+  "description": "Official Polish interface translations for Orca.",
+  "execution": "data",
+  "license": "MIT",
+  "repository": "https://github.com/stablyai/orca-plugins/tree/main/plugins/polish",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "contributes": {
+    "languagePacks": [
+      {
+        "locale": "pl",
+        "path": "locales/pl.json",
+        "displayName": "Polski"
+      }
+    ]
+  }
+}
