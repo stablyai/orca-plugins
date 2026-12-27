@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
-import { strToU8, zipSync } from 'fflate'
+import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate'
 import { fixture } from './fixture.mjs'
 import { launch, openEditor, postFile } from './harness.mjs'
 
@@ -30,6 +30,20 @@ test('renders pages, tables, headers and footers in light and dark themes', asyn
     assert.deepEqual(errors, [])
     await page.close()
   }
+})
+
+test('a style keeps its own formatting when its linked style differs', async () => {
+  const parts = unzipSync(fixture())
+  const xml = (name, from, to) => { parts[name] = strToU8(strFromU8(parts[name]).replace(from, to)) }
+  xml('word/styles.xml', '</w:styles>', '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:link w:val="Heading1Char"/><w:rPr><w:color w:val="112233"/></w:rPr></w:style><w:style w:type="character" w:styleId="Heading1Char"><w:name w:val="Heading 1 Char"/><w:link w:val="Heading1"/><w:rPr><w:color w:val="365F91"/></w:rPr></w:style></w:styles>')
+  xml('word/document.xml', '<w:body>', '<w:body><w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Paragraph style</w:t></w:r></w:p><w:p><w:r><w:rPr><w:rStyle w:val="Heading1Char"/></w:rPr><w:t>Character style</w:t></w:r></w:p>')
+  const { page, frame, errors } = await openEditor(browser)
+  await postFile(page, frame, zipSync(parts), 'docx')
+  const color = (text) => frame.getByText(text, { exact: true }).evaluate((node) => getComputedStyle(node).color)
+  assert.equal(await color('Paragraph style'), 'rgb(17, 34, 51)')
+  assert.equal(await color('Character style'), 'rgb(54, 95, 145)')
+  assert.deepEqual(errors, [])
+  await page.close()
 })
 
 test('supports zoom, fit, Ctrl-wheel, and bookmarks', async () => {

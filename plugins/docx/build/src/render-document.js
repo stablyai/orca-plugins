@@ -87,6 +87,8 @@ export function hasMarkup(parsed) {
 export async function renderNodes(bytes, { markup = false } = {}) {
   const options = { ...OPTIONS, renderComments: markup, renderChanges: markup }
   const parsed = await parseAsync(bytes, options)
+  // Why: a link only pairs two styles in Word, but docx-preview lays the linked one over the style's own formatting.
+  for (const style of parsed.stylesPart?.styles ?? []) style.linked = null
   // Why: the highlight registry is the frame's; a previous render's comment ranges would linger.
   globalThis.CSS?.highlights?.delete(COMMENT_HIGHLIGHT)
   const nodes = sanitizeNodes(await renderDocument(parsed, options))
