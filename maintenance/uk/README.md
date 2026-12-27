@@ -28,4 +28,4 @@ The final caller-based retained-English audit confirmed eight further correction
 
 ## v1.4.324 update
 
-The incremental export has 3,172 rows, including 2,951 protected rows omitted. Separate translation, blind review and risky reading cover the unprotected changes and previous skips. The authoring merge includes 219 reviewed rows and leaves two unprotected rows in English. Current catalog: 26684 entries, 2699959 bytes. Existing translations and glossary policy are preserved.
+The incremental export has 3,172 rows, including 2,951 protected rows omitted. Separate translation, blind review and risky reading cover the unprotected changes and previous skips. The authoring merge includes 219 reviewed rows and leaves two unprotected rows in English. Current catalog: 26683 entries, 2699854 bytes. One previously protected key remains omitted conservatively even though the new host permits it. Existing translations and glossary policy are preserved.

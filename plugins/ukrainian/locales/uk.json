@@ -2680,8 +2680,7 @@
           "tableName": "Назва",
           "tableProject": "Проєкт",
           "tableStatus": "Стан",
-          "usageUnavailable": "Дані про використання недоступні",
-          "cd8397cc32": "Новий робочий простір для кожного запуску"
+          "usageUnavailable": "Дані про використання недоступні"
         },
         "AutomationsPageBreadcrumb": {
           "ariaLabel": "Навігаційний ланцюжок автоматизацій"
