@@ -41,3 +41,7 @@ Publication remains the owner's decision. Commit plugin files first, generate re
 ## Native-review follow-up: Bot labels
 
 Native-review credits: DZCyberZec and Ebbop. Existing review history above is preserved. Italian only, native review 2026-12-25: ordinary feature/section labels use invariable **Bot**; the brand **Orca Bots** stays unchanged. Version 0.1.2 changes 21 ordinary labels/references, including matching breadcrumbs and natural running-text articles, without changing the source pin or engine floor.
+
+## Routine update: v1.4.324
+
+Version 0.1.3 targets stable v1.4.324 (d785a30f152398afcc3be6f59f7c3c41b3a38d4c). New/changed text and previous unprotected skips were translated with separate Claude Opus 5.6 medium translation, blind review, confirmation and caller-based safety/consistency sessions. Coverage: 26,677 of 29,637 keys; 2,955 protected/policy holdouts and five unprotected skips remain English. Previous protection holdouts remain omitted even if source policy relaxed. No glossary or engine-floor change.
