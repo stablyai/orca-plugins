@@ -4799,6 +4799,21 @@
       ],
       "releases": [
         {
+          "version": "0.1.1",
+          "commit": "2d2ef69178bdee1d6b19538d581850d03488b115",
+          "contentHash": "f05a1a0742742345b2710175b7f2598cdac67cf6a29cf50877829698c20bb985",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Polski",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "pl"
+            }
+          ],
+          "license": "MIT"
+        },
+        {
           "version": "0.1.0",
           "commit": "03cb485e083c01042ae6b7b7c598bdaf60ec16bd",
           "contentHash": "7fdbee3abb4749d6db6c8501851466877133df648b7fbd88167399893663d92c",
