@@ -1,12 +1,12 @@
 # Polish language pack maintenance
 
-Source: stable Orca v1.4.323, commit d0ea8932dcc60124d16507afa9c7b3b31a541d27. Translate fresh from English; do not reuse earlier community translations.
+Source: stable Orca v1.4.324, commit d785a30f152398afcc3be6f59f7c3c41b3a38d4c. Translate fresh from English; do not reuse earlier community translations.
 
 ## Current coverage
 
-The first pack contains 26,501 of 29,493 source keys (1,980,914 bytes / 1.889 MiB). This includes 25,247 values different from English and 1,254 reviewed unchanged values, such as retained technical terms, product names and words shared by both languages. The 2,948 protected source keys are [listed in omitted-protected.json](omitted-protected.json) and physically omitted. Another 44 skipped keys, including affected plural-family members, fall back to English; their reasons are listed in source.json.
+The current pack contains 26,677 of 29,637 source keys (2,004,168 bytes / 1.911 MiB): 25,416 values differ from English and 1,261 reviewed values are unchanged. All 2,954 protected source keys are physically omitted and listed in omitted-protected.json. Six other skipped keys fall back to English, with reasons in source.json.
 
-Independent blind review rated every active row, with fresh confirmation of proposed rewrites. Caller-based consistency reading covered 2,572 rows, and a separate risky/count-sensitive reading covered 7,395 rows. Confirmed corrections were applied; unresolved rows and their whole plural families were omitted. No earlier community translations were reused.
+The v1.4.324 update carries existing translations forward. It translates 201 new/changed rows and 38 retried or related-family rows; 47 retired catalog keys were removed. Separate blind review and fresh confirmation cover the update; an independent caller-based risky/count-sensitive reading rated all 239 accepted update rows, with two confirmed corrections applied. Earlier unprotected skips were retried once; unresolved rows remain English.
 
 Use the repository's existing `sync-language-pack.mjs` and `translate-language-pack.mjs` workflow, exporting batches of 100 from the pinned stable tag. Set `ORCA_DIR` to a trusted validator checkout with dependencies and `ORCA_STABLE_DIR` to a clean detached source checkout. Translation, independent blind review and fresh confirmation use separate Claude claude-opus-5-6 sessions at medium effort through a temporary, uncommitted CLI adapter. Pass pilot batches 1, 100 and 200 before the full four-job resumable run. Review every source ID and inspect ambiguous callers. Read risky rows independently against source code before inclusion.
 
