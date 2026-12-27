@@ -1,6 +1,6 @@
 # Ukrainian language pack maintenance
 
-Source: stable Orca v1.4.323, commit d0ea8932dcc60124d16507afa9c7b3b31a541d27. Translate fresh from English; do not reuse earlier community proposals or the Russian locale.
+Source: stable Orca v1.4.324, commit d785a30f152398afcc3be6f59f7c3c41b3a38d4c. Translate fresh from English; do not reuse earlier community proposals or the Russian locale.
 
 Use the existing sync-language-pack.mjs exporter and merger with locale uk. Export batches of 100 from a clean detached stable checkout; the first build has 29,493 texts in 295 batches. Run pilot batches 1, 100 and 200 before the resumable full run with four jobs. Translation, blind review rating every id, fresh confirmation and a separate caller-based risky reading use Claude claude-opus-5-6 with medium effort, each in a different session. The provider adapter is temporary authoring infrastructure and is not shipped.
 
@@ -25,3 +25,7 @@ The first pack includes 26526 of 29493 source keys (2667677 bytes / 2.544 MiB). 
 Every source batch received independent blind review; skipped-row retries used fresh translation, review and confirmation sessions. All 722 consistency groups were settled by caller; 603 corrections were confirmed. The separate risky reading covered 5,229 unprotected rows with caller file-and-line evidence; 153 corrections were confirmed. Protected copy was not translated for shipping. No external community translations were reused.
 
 The final caller-based retained-English audit confirmed eight further corrections, while preserving exact commands, tool identifiers and keyboard keys. A separate keyword reading and fresh confirmation corrected 63 single-word search keywords; ordinary prose labels retain natural Ukrainian phrasing.
+
+## v1.4.324 update
+
+The incremental export has 3,172 rows, including 2,951 protected rows omitted. Separate translation, blind review and risky reading cover the unprotected changes and previous skips. The authoring merge includes 219 reviewed rows and leaves two unprotected rows in English. Current catalog: 26684 entries, 2699959 bytes. Existing translations and glossary policy are preserved.
