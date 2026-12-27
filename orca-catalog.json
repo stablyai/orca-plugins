@@ -4706,6 +4706,21 @@
       ],
       "releases": [
         {
+          "version": "0.1.4",
+          "commit": "b8ae59fa019e645d3a757da96410229ae66af19d",
+          "contentHash": "745b22e920d93d3cf831d6dee329311ff563c665d2b0ccff06c47a68cfee42b2",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Tiếng Việt",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "vi"
+            }
+          ],
+          "license": "MIT"
+        },
+        {
           "version": "0.1.3",
           "commit": "404526976e3287840a2e94534243689fe1db9326",
           "contentHash": "0fa4a672a4a47988447a25eebfb713d6947160046069cc6140374dee0d20c2f1",
