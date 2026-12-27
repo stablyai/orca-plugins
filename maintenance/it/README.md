@@ -44,4 +44,4 @@ Native-review credits: DZCyberZec and Ebbop. Existing review history above is pr
 
 ## Routine update: v1.4.324
 
-Version 0.1.3 targets stable v1.4.324 (d785a30f152398afcc3be6f59f7c3c41b3a38d4c). New/changed text and previous unprotected skips were translated with separate Claude Opus 5.6 medium translation, blind review, confirmation and caller-based safety/consistency sessions. Coverage: 26,677 of 29,637 keys; 2,955 protected/policy holdouts and five unprotected skips remain English. Previous protection holdouts remain omitted even if source policy relaxed. No glossary or engine-floor change.
+Version 0.1.4 targets stable v1.4.324 (d785a30f152398afcc3be6f59f7c3c41b3a38d4c). New/changed text and previous unprotected skips were translated with separate Claude Opus 5.6 medium translation, blind review, confirmation and caller-based safety/consistency sessions. Coverage: 26,677 of 29,637 keys; 2,955 protected/policy holdouts and five unprotected skips remain English. Previous protection holdouts remain omitted even if source policy relaxed. No glossary or engine-floor change.
