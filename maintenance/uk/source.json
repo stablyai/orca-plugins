@@ -10,9 +10,10 @@
     "unprotectedSkipped": 2,
     "bytes": 2699854,
     "mib": 2.575,
-    "changedValues": 265,
+    "changedValues": 217,
     "newSourceTranslated": 187,
-    "changedSourceTranslated": 60,
-    "retryOrFamilyTranslated": 18
+    "changedSourceTranslated": 13,
+    "retryOrFamilyTranslated": 17,
+    "retiredValues": 47
   }
 }
