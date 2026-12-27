@@ -4798,6 +4798,21 @@
       ],
       "releases": [
         {
+          "version": "0.1.2",
+          "commit": "e0d39c71d5083cf25aa3a1d95240ee284d5a3890",
+          "contentHash": "a48e2945cf982a54c40a5e2afa226bdb5bf17f06d177ec6a32d259c09d362e4a",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Українська",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "uk"
+            }
+          ],
+          "license": "MIT"
+        },
+        {
           "version": "0.1.1",
           "commit": "404526976e3287840a2e94534243689fe1db9326",
           "contentHash": "46d6ce1f27ff781a8c69e91656390eea801772f325212a3888edef64c869affb",

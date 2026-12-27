@@ -1,17 +1,19 @@
 {
-  "tag": "v1.4.323",
-  "commit": "d0ea8932dcc60124d16507afa9c7b3b31a541d27",
+  "tag": "v1.4.324",
+  "commit": "d785a30f152398afcc3be6f59f7c3c41b3a38d4c",
   "counts": {
-    "total": 29493,
-    "catalog": 26526,
-    "skipped": 2967,
-    "protectedSource": 2948,
+    "total": 29637,
+    "catalog": 26683,
+    "skipped": 2954,
+    "protectedOmitted": 2952,
     "protectedInCatalog": 0,
-    "protectedOmitted": 2948,
-    "unprotectedSkipped": 19,
-    "ukrainianValues": 25531,
-    "unchangedEnglishValues": 995,
-    "bytes": 2667677,
-    "mib": 2.544
+    "unprotectedSkipped": 2,
+    "bytes": 2699854,
+    "mib": 2.575,
+    "changedValues": 217,
+    "newSourceTranslated": 187,
+    "changedSourceTranslated": 13,
+    "retryOrFamilyTranslated": 17,
+    "retiredValues": 47
   }
 }
