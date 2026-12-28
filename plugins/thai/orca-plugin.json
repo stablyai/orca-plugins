@@ -19,5 +19,9 @@
         "displayName": "ไทย"
       }
     ]
+  },
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Thai language pack artwork showing ไทย in an ivory speech tile"
   }
 }

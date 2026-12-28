@@ -4874,6 +4874,21 @@
           "license": "MIT"
         }
       ]
+    },
+    {
+      "id": "stablyai.thai",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/stablyai/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/thai"
+      },
+      "description": "Official Thai interface translations for Orca.",
+      "categories": [
+        "interface-language",
+        "official"
+      ],
+      "releases": []
     }
   ]
 }
