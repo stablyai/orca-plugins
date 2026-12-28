@@ -4707,8 +4707,8 @@
       "releases": [
         {
           "version": "0.1.5",
-          "commit": "ecf0e341aa471f08e088668cb23854d503eec0b8",
-          "contentHash": "9ab9e43fc8faf1bfb038073d082971917289d942e97bd7910a09e8d3b635c50d",
+          "commit": "6bb4b76d56c2f248bb6789bb6ecd1c030ee85af0",
+          "contentHash": "3e53f1d4fe6370202b78c0048844b87a2d894b56755a0be8ff0bcfc1c37cf565",
           "execution": "data",
           "minimumOrca": "1.4.246",
           "name": "Tiếng Việt",
@@ -4721,8 +4721,8 @@
           "images": {
             "cover": {
               "path": "plugins/vietnamese/images/cover.webp",
-              "alt": "Việt in an ivory speech tile on an indigo background",
-              "sha256": "b702db745bcffddfdd0e370e509e09a022cbffa1944a627364ea8d1992f8453b",
+              "alt": "Vietnamese language pack artwork showing Việt in an ivory speech tile",
+              "sha256": "401ad2ab510afef470cad95d2cce1e796fc76a9b5f72664f0666045ffdf940be",
               "width": 800,
               "height": 500
             }
@@ -4777,8 +4777,8 @@
       "releases": [
         {
           "version": "0.1.5",
-          "commit": "ecf0e341aa471f08e088668cb23854d503eec0b8",
-          "contentHash": "f44afc39bf56b747046a0d8fdc8600face06a27566e7b47d6cd0cb5a60229e28",
+          "commit": "6bb4b76d56c2f248bb6789bb6ecd1c030ee85af0",
+          "contentHash": "b171a950b87a2fc4ff694ac7ff372deb33494db5b4ef6818b7d082ff601ed9fe",
           "execution": "data",
           "minimumOrca": "1.4.246",
           "name": "Italiano",
@@ -4791,8 +4791,8 @@
           "images": {
             "cover": {
               "path": "plugins/italian/images/cover.webp",
-              "alt": "It in an ivory speech tile on an indigo background",
-              "sha256": "5b1a98193bb2306c81d5e00020b7917ae5ed51a838fc2bf12a6d0cf407fbec09",
+              "alt": "Italian language pack artwork showing Ita in an ivory speech tile",
+              "sha256": "452a70f28426d5bbe6519419ae7c83c9914d0cb46cfcb9397562fc3d3763752f",
               "width": 800,
               "height": 500
             }
@@ -4847,8 +4847,8 @@
       "releases": [
         {
           "version": "0.1.3",
-          "commit": "ecf0e341aa471f08e088668cb23854d503eec0b8",
-          "contentHash": "d32e6a6783e8525f65fc511a3d5777c55542fea99a99340db9fc6af2ee1a8bb3",
+          "commit": "6bb4b76d56c2f248bb6789bb6ecd1c030ee85af0",
+          "contentHash": "4ce38d671ff95c6ef229b75b822a9b7485ed9fe40634710ec81f95262819894c",
           "execution": "data",
           "minimumOrca": "1.4.246",
           "name": "Українська",
@@ -4861,8 +4861,8 @@
           "images": {
             "cover": {
               "path": "plugins/ukrainian/images/cover.webp",
-              "alt": "Укр in an ivory speech tile on an indigo background",
-              "sha256": "7e39b37f540c03f5bea2aa5997dfe0a5fc7d633f6da472798048047a7a9d7c25",
+              "alt": "Ukrainian language pack artwork showing Укр in an ivory speech tile",
+              "sha256": "e41231e8df88da4e09c205d6d933ad36c8c2006277a16ff0470d67eb1df9e275",
               "width": 800,
               "height": 500
             }
@@ -4917,8 +4917,8 @@
       "releases": [
         {
           "version": "0.1.2",
-          "commit": "ecf0e341aa471f08e088668cb23854d503eec0b8",
-          "contentHash": "cc81a3706e0279271c2abd53ca75e96c3159ddb73523d2742f99064a66848d88",
+          "commit": "6bb4b76d56c2f248bb6789bb6ecd1c030ee85af0",
+          "contentHash": "296d38c613f105dd2f7ffc3a3ba890c40a4232630d060f82ef9ffbfce6cbb459",
           "execution": "data",
           "minimumOrca": "1.4.246",
           "name": "Polski",
@@ -4931,8 +4931,8 @@
           "images": {
             "cover": {
               "path": "plugins/polish/images/cover.webp",
-              "alt": "Pl in an ivory speech tile on an indigo background",
-              "sha256": "dd7741d135660f476e99cb0e99d6fb15948077c7b9b12b704615a44a91aead91",
+              "alt": "Polish language pack artwork showing Pol in an ivory speech tile",
+              "sha256": "bbc51d48af3b0ddf010d78969a008d8f8ea3105f00a5043ddb2bb128568ad02a",
               "width": 800,
               "height": 500
             }
