@@ -3,7 +3,7 @@
   "id": "italian",
   "publisher": "stablyai",
   "name": "Italiano",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Official Italian interface translations for Orca.",
   "execution": "data",
   "license": "MIT",
@@ -19,5 +19,9 @@
         "displayName": "Italiano"
       }
     ]
+  },
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Italian language pack artwork showing Ita in an ivory speech tile"
   }
 }

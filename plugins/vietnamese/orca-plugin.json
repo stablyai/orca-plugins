@@ -3,7 +3,7 @@
   "id": "orca-vietnamese",
   "publisher": "stablyai",
   "name": "Tiếng Việt",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Official Vietnamese interface translations for Orca.",
   "execution": "data",
   "license": "MIT",
@@ -19,5 +19,9 @@
         "displayName": "Tiếng Việt"
       }
     ]
+  },
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Vietnamese language pack artwork showing Việt in an ivory speech tile"
   }
 }
