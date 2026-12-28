@@ -1,10 +1,10 @@
 # Thai language pack maintenance
 
-Source: stable Orca v1.4.324, commit d785a30f152398afcc3be6f59f7c3c41b3a38d4c. Translate fresh from English; do not reuse earlier community translations.
+Source: stable Orca v1.4.326, commit 27524a42ce82a97ec55cf1ea27f0c7c4179a1dd2. Translate fresh from English; do not reuse earlier community translations.
 
 ## Authoring
 
-Use the repository's existing `sync-language-pack.mjs` and `translate-language-pack.mjs` workflow, exporting batches of 100 from the pinned stable tag. Set `ORCA_DIR` to a trusted validator checkout with dependencies and `ORCA_STABLE_DIR` to a clean detached source checkout. Translation, blind review, fresh confirmation and the separate caller-based risky reading use separate native Codex gpt-6.3-astra sessions at medium effort through a temporary, uncommitted command adapter. Never resume a translation session for its review. Pass pilot batches 1, 100 and 200 before the full four-job resumable run. Read ambiguous callers and independently review every source ID. Do not silently switch providers after a quota or transport failure.
+Use the repository's unchanged sync-language-pack.mjs and translate-language-pack.mjs authoring workflow, exporting new or changed source rows in batches of 100 from the pinned stable tag. Carry byte-identical reviewed translations forward. Set ORCA_DIR and ORCA_STABLE_DIR to the clean detached stable checkout with existing dependencies. The owner-approved route for this refresh is agy gemini-4-neon-high with high effort, sandbox enabled and slash commands disabled, through an uncommitted task-local adapter. Use a new session for translation, blind review, fresh confirmation and the separate risky caller reading; no session reviews its own output. Serialize calls with the shared Python fcntl advisory lock before the maintained call timeout starts. Independently rate every translated ID, inspect ambiguous callers and retain per-call evidence. Follow the current owner stop rules and never silently switch providers.
 
 Use neutral, polite UI Thai without politeness particles. Buttons use short verbs, and prose uses คุณ only where a subject is needed. Preserve Western digits, placeholders, tags, code and product names. Translate everyday UI nouns according to glossary.json. Delete stored data is ลบ, removal from Orca is นำออก, discard is ละทิ้ง, and cancel is ยกเลิก; inspect the caller before choosing a destructive-action verb. Search keywords are single natural lowercase words (Thai itself has no letter case).
 
@@ -24,6 +24,8 @@ No artwork, runtime code, built-in locale or layout change is part of this data-
 
 ## Coverage
 
-The v1.4.324 export contains 29,637 source entries. This pack contains 26,683 entries and omits all 2,954 protected entries and complete protected plural families. There are no unprotected omissions.
+The v1.4.326 English catalog contains 30,004 source entries. This pack contains 27,014 entries and omits all 2,990 protected entries and complete protected plural families. There are no unprotected omissions.
 
-25,831 values differ from the English source; 852 are intentionally unchanged product names, code, retained terms or numeric templates. These are source-entry counts, not a measurement of visible UI coverage. The UTF-8 locale file is 3,307,781 bytes (3.155 MiB), within the host's 5 MiB limit. Exact counts are recorded in source.json.
+26,157 values differ from English; 857 are intentionally unchanged product names, code, retained terms or numeric templates. These are source-entry counts, not visible UI coverage. The UTF-8 locale file is 3,366,028 bytes (3.21 MiB), within the host's 5 MiB limit. Exact counts are in source.json.
+
+For this refresh, byte-identical reviewed rows were retained from the prior source snapshot. Remaining confirmation and risky reading used separate agy sessions with gemini-4-neon-high at high effort, sandbox enabled, serialized through the approved shared advisory lock. Use only maintained integrated authoring checks locally. Catalog production belongs to the external operator.
