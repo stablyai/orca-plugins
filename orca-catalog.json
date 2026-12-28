@@ -4706,6 +4706,30 @@
       ],
       "releases": [
         {
+          "version": "0.1.5",
+          "commit": "ecf0e341aa471f08e088668cb23854d503eec0b8",
+          "contentHash": "9ab9e43fc8faf1bfb038073d082971917289d942e97bd7910a09e8d3b635c50d",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Tiếng Việt",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "vi"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/vietnamese/images/cover.webp",
+              "alt": "Việt in an ivory speech tile on an indigo background",
+              "sha256": "b702db745bcffddfdd0e370e509e09a022cbffa1944a627364ea8d1992f8453b",
+              "width": 800,
+              "height": 500
+            }
+          },
+          "license": "MIT"
+        },
+        {
           "version": "0.1.4",
           "commit": "b8ae59fa019e645d3a757da96410229ae66af19d",
           "contentHash": "745b22e920d93d3cf831d6dee329311ff563c665d2b0ccff06c47a68cfee42b2",
@@ -4751,6 +4775,30 @@
         "official"
       ],
       "releases": [
+        {
+          "version": "0.1.5",
+          "commit": "ecf0e341aa471f08e088668cb23854d503eec0b8",
+          "contentHash": "f44afc39bf56b747046a0d8fdc8600face06a27566e7b47d6cd0cb5a60229e28",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Italiano",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "it"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/italian/images/cover.webp",
+              "alt": "It in an ivory speech tile on an indigo background",
+              "sha256": "5b1a98193bb2306c81d5e00020b7917ae5ed51a838fc2bf12a6d0cf407fbec09",
+              "width": 800,
+              "height": 500
+            }
+          },
+          "license": "MIT"
+        },
         {
           "version": "0.1.4",
           "commit": "89c72b4115cfcdcee7004101039fd1cf6d2cd507",
@@ -4798,6 +4846,30 @@
       ],
       "releases": [
         {
+          "version": "0.1.3",
+          "commit": "ecf0e341aa471f08e088668cb23854d503eec0b8",
+          "contentHash": "d32e6a6783e8525f65fc511a3d5777c55542fea99a99340db9fc6af2ee1a8bb3",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Українська",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "uk"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/ukrainian/images/cover.webp",
+              "alt": "Укр in an ivory speech tile on an indigo background",
+              "sha256": "7e39b37f540c03f5bea2aa5997dfe0a5fc7d633f6da472798048047a7a9d7c25",
+              "width": 800,
+              "height": 500
+            }
+          },
+          "license": "MIT"
+        },
+        {
           "version": "0.1.2",
           "commit": "e0d39c71d5083cf25aa3a1d95240ee284d5a3890",
           "contentHash": "a48e2945cf982a54c40a5e2afa226bdb5bf17f06d177ec6a32d259c09d362e4a",
@@ -4843,6 +4915,30 @@
         "official"
       ],
       "releases": [
+        {
+          "version": "0.1.2",
+          "commit": "ecf0e341aa471f08e088668cb23854d503eec0b8",
+          "contentHash": "cc81a3706e0279271c2abd53ca75e96c3159ddb73523d2742f99064a66848d88",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Polski",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "pl"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/polish/images/cover.webp",
+              "alt": "Pl in an ivory speech tile on an indigo background",
+              "sha256": "dd7741d135660f476e99cb0e99d6fb15948077c7b9b12b704615a44a91aead91",
+              "width": 800,
+              "height": 500
+            }
+          },
+          "license": "MIT"
+        },
         {
           "version": "0.1.1",
           "commit": "2d2ef69178bdee1d6b19538d581850d03488b115",
