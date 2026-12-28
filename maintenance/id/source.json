@@ -1,0 +1,24 @@
+{
+  "tag": "v1.4.324",
+  "commit": "d785a30f152398afcc3be6f59f7c3c41b3a38d4c",
+  "counts": {
+    "total": 29637,
+    "catalog": 26682,
+    "skipped": 2955,
+    "protectedSource": 2954,
+    "protectedInCatalog": 0,
+    "protectedOmitted": 2954,
+    "protectedFamilyOmitted": 2954,
+    "unprotectedSkipped": 1,
+    "indonesianValues": 25450,
+    "unchangedEnglishValues": 1232,
+    "bytes": 1938652,
+    "mib": 1.849
+  },
+  "skipped": [
+    {
+      "key": "auto.components.sidebar.AddRemoteHostDialog.sshImportSynced",
+      "reason": "Legacy unsuffixed host-count entry uses {{value1}} as an English plural suffix and has no direct live interpolation caller. The only caller supplies count and selects sshImportSynced_one/other, both translated count-neutrally. Omit this obsolete base entry rather than ship an English suffix in Indonesian; preserve its original placeholders in reviewed bookkeeping."
+    }
+  ]
+}
