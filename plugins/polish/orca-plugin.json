@@ -3,7 +3,7 @@
   "id": "polish",
   "publisher": "stablyai",
   "name": "Polski",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Official Polish interface translations for Orca.",
   "execution": "data",
   "license": "MIT",
@@ -19,5 +19,9 @@
         "displayName": "Polski"
       }
     ]
+  },
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Pl in an ivory speech tile on an indigo background"
   }
 }
