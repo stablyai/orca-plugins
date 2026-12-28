@@ -4994,6 +4994,46 @@
           "license": "MIT"
         }
       ]
+    },
+    {
+      "id": "stablyai.thai",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/stablyai/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/thai"
+      },
+      "description": "Official Thai interface translations for Orca.",
+      "categories": [
+        "interface-language",
+        "official"
+      ],
+      "releases": [
+        {
+          "version": "0.1.0",
+          "commit": "b31fc07114a9c2c88613c76ef0741c83e16afe9f",
+          "contentHash": "eaeb8110a7a9e7b33c9ea18a7d2800ad21230b13b6c04729305c7931e0e7904c",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "ไทย",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "th"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/thai/images/cover.webp",
+              "alt": "Thai language pack artwork showing ไทย in an ivory speech tile",
+              "sha256": "f1fbc6e9e806677289bb01455d7802276ad97dc6b05739270119de6676bd5b5d",
+              "width": 800,
+              "height": 500
+            }
+          },
+          "license": "MIT"
+        }
+      ]
     }
   ]
 }
