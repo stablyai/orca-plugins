@@ -1,44 +1,76 @@
 {
-  "tag": "v1.4.324",
-  "commit": "d785a30f152398afcc3be6f59f7c3c41b3a38d4c",
+  "tag": "v1.4.325",
+  "commit": "baae60bf2c9fa34f072c8b6b7c4863ec8859c8cb",
   "counts": {
-    "total": 29637,
-    "catalog": 26677,
-    "skipped": 2960,
-    "protectedSource": 2954,
+    "total": 30004,
+    "catalog": 27000,
+    "protectedOmitted": 2992,
+    "unprotectedSkipped": 12,
+    "exported": 3425,
+    "protectedExcluded": 2990,
+    "unprotectedReviewed": 435,
+    "translated": 423,
+    "changed": 419,
+    "bytes": 2036683,
+    "newTranslated": 402,
+    "changedSourceTranslated": 16,
+    "retryOrFamilyTranslated": 5,
+    "retiredCatalogKeys": 82,
+    "skipped": 3004,
+    "protectedSource": 2992,
     "protectedInCatalog": 0,
-    "protectedOmitted": 2954,
-    "protectedFamilyOmitted": 2954,
-    "unprotectedSkipped": 6,
-    "polishValues": 25416,
-    "unchangedEnglishValues": 1261,
-    "bytes": 2004168,
-    "mib": 1.911
+    "polishValues": 25738,
+    "unchangedEnglishValues": 1262,
+    "mib": 1.942
   },
   "skipped": [
     {
       "key": "auto.components.settings.NotificationsPane.e4b5e909ff",
-      "reason": "In the caller (NotificationsPane.tsx, toggle \"Notify about hidden workspaces\"), turning this off mutes alerts only for workspaces hidden by the sidebar filters. In the current Polish, \"w obszarach roboczych ukrytych…\" attaches only to the unread dots, so it can read as muting all desktop and phone alerts. Putting the workspace scope first makes it cover both effects."
+      "reason": "„Nieprzeczytana aktywność” is unnatural Polish. The setting suppresses both alerts and unread indicators for hidden workspaces. The revised wording makes that scope explicit."
     },
     {
-      "key": "auto.components.settings.sshHostServer.setupStopUnmanagedRuntime",
-      "reason": "The meaning is correct, but \"Details\" is a real control: a menu item on the host in Settings > SSH Hosts that opens a dialog of the same name (SshTargetServerStatus.tsx:139 and :207). The lowercase, inflected \"w szczegółach tego hosta\" reads as general prose, so the user isn't told which item to open. The label should appear in its displayed form, \"Szczegóły\"."
+      "key": "auto.components.settings.serverList.wslProjectsMoved",
+      "reason": "risky-reading correction not confirmed"
     },
     {
-      "key": "components.native-chat.failureWords.writeFailed",
-      "reason": "The meaning is correct, but \"Orca nie udało się\" is ungrammatical: \"udało się\" needs a dative subject (Orce). Using \"Orca nie mogła\" keeps the product name unchanged and the sentence correct."
+      "key": "components.native-chat.composer.uploadWslOffline",
+      "reason": "risky-reading correction not confirmed"
     },
     {
-      "key": "components.native-chat.sideChat.argumentHint",
-      "reason": "This is not markup or an interpolation placeholder. use-native-chat-side-chat-command.ts:36 passes it as argumentHint, and NativeChatAutocompleteMenus.tsx:211-214 shows it as plain text beside the /side and /btw commands. The user sees an untranslated English word. The angle brackets are a visual convention and are kept; only the word inside is translated."
+      "key": "hostCopy.chatCopyNotOnHost",
+      "reason": "The translation implies that a saved conversation exists. The caller also handles cases where no saved session record exists."
     },
     {
-      "key": "bots.teamShare.thisComputer",
-      "reason": "The row is still in English, but it is unlocked, ordinary UI text and contains no keepEnglish term. Both callers (src/renderer/src/components/bots/settings-view/BotSharingPage.tsx:184 and src/renderer/src/components/bots/team-share/BotTeamShareDialogHost.tsx:23) use it as the fallback when the bot's host has no label. It is inserted mid-sentence as {{host}} in bots.teamShare.accessWarning, so it stays lowercase. {{host}} can also be a computer name that does not inflect, so the nominative is the safe form. The Polish accessWarning was not among the supplied rows and could not be checked: it must put {{host}} where a nominative works, e.g. after a colon or in parentheses, not directly after 'korzystają z'."
+      "key": "threads.limited",
+      "reason": "risky-reading correction not confirmed"
     },
     {
-      "key": "agentCliUpdate.unreadAfterUpdate",
-      "reason": "\"Could not read\" means Orca tried and failed, but \"nie odczytała\" only says it did not read the version, which could sound like a skipped step. In the caller (src/main/agent-cli-update/agent-cli-updater-output.ts:59-63 and agent-cli-version-read-note.ts:15-20), this note appears in the update failure output when no version could be read. {{location}} is the path of the CLI executable, sometimes followed by its real path in parentheses, so \"programu {{location}}\" is correct and stays."
+      "key": "wslDriveWorktreeMove.card.text_one",
+      "reason": "Whole unresolved plural family"
+    },
+    {
+      "key": "wslDriveWorktreeMove.card.text_other",
+      "reason": "Whole unresolved plural family"
+    },
+    {
+      "key": "wslDriveWorktreeMove.card.onWindowsGit_one",
+      "reason": "Whole unresolved plural family"
+    },
+    {
+      "key": "wslDriveWorktreeMove.card.onWindowsGit_other",
+      "reason": "Whole unresolved plural family"
+    },
+    {
+      "key": "startPage.keptAsDraft",
+      "reason": "fresh-confirm correction not confirmed"
+    },
+    {
+      "key": "startPage.noGitlab",
+      "reason": "fresh-confirm correction not confirmed"
+    },
+    {
+      "key": "startPage.showClosedPullRequests",
+      "reason": "The small filter button unnecessarily repeats PR-y. A shorter label preserves both states and the existing open results."
     }
   ]
 }
