@@ -1,6 +1,8 @@
 # Polish language pack maintenance
 
-Source: stable Orca v1.4.325, commit baae60bf2c9fa34f072c8b6b7c4863ec8859c8cb. Translate fresh from English; do not reuse earlier community translations.
+Source: stable Orca v1.4.326, commit 27524a42ce82a97ec55cf1ea27f0c7c4179a1dd2. Translate fresh from English; do not reuse earlier community translations.
+
+The v1.4.326 English catalog is byte-identical to v1.4.325: no new, changed or retired rows. All settled translations and unresolved fallbacks are retained unchanged; this update advances only source provenance.
 
 ## Current coverage
 
