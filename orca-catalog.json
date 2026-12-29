@@ -5194,6 +5194,30 @@
       ],
       "releases": [
         {
+          "version": "0.1.1",
+          "commit": "81956754bc55a051ba13f4d501c492a0f29306d9",
+          "contentHash": "b0da9c0cc8aa050a152df0d4a9cbe959addeecfca09ed51f1574a6300c9c20a5",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Bahasa Indonesia",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "id"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/indonesian/images/cover.webp",
+              "alt": "Indonesian language pack artwork showing Ind in an ivory speech tile",
+              "sha256": "72a197f7b69c03624d7108708b112397a4c2e3966f54842eef33f8ae3f05c9b1",
+              "width": 800,
+              "height": 500
+            }
+          },
+          "license": "MIT"
+        },
+        {
           "version": "0.1.0",
           "commit": "e603cfe8fa31b7ec7de231f70e409c2c60bba659",
           "contentHash": "bd5c345d8047f9ae5058675a2ec1af49b8bcaf8c84a2ac6b0a24b1d11cfe2cc5",
