@@ -16048,8 +16048,7 @@
               "submodules": "Workspace này chứa các submodule, nên Git chỉ xóa workspace khi dùng Buộc xóa. Buộc xóa cũng sẽ xóa vĩnh viễn mọi nội dung chưa từng được push trong các submodule đó: commit, branch cục bộ và stash.",
               "unstoppedPty": "Orca không thể xác nhận tất cả terminal trong workspace này đã thoát, nên đã dừng trước khi xóa tệp. Dùng Buộc xóa để vẫn xóa workspace.",
               "unstoppedPtyLive": "Workspace này vẫn có terminal đang chạy, nên Orca đã dừng trước khi xóa tệp. Buộc xóa sẽ dừng các terminal đó và loại bỏ mọi công việc chưa được commit trong đó.",
-              "partialRemoval": "Orca đã chuyển bản checkout này sang vị trí khác và có thể đã xóa một số tệp.",
-              "unchecked": "Orca không thể kiểm tra xem workspace này có thay đổi chưa commit hoặc submodule hay không. Thao tác Buộc xóa sẽ xóa vĩnh viễn mọi thứ trong thư mục của workspace, bao gồm các thay đổi chưa commit và những thay đổi trong submodule chưa từng được push."
+              "partialRemoval": "Orca đã chuyển bản checkout này sang vị trí khác và có thể đã xóa một số tệp."
             }
           }
         },
@@ -22721,8 +22720,7 @@
         "useQrInstead": "Thay vào đó, dùng mã QR",
         "waitingCountdown": "Đang chờ quét · hết hạn sau {{time}}",
         "waitingShort": "Đang chờ quét…",
-        "yourOrg": "Tổ chức của bạn",
-        "doneNoteTeammate": "Hiện chỉ bạn mới có thể hỏi {{name}} tại đây. Chủ sở hữu có thể thêm người trong mục Connector."
+        "yourOrg": "Tổ chức của bạn"
       },
       "whoCanAsk": {
         "addManyGroups": "Thêm {{count}} nhóm",
@@ -26401,7 +26399,6 @@
         "sendShortcutHint": "{{shortcut}} để gửi",
         "imageMoved": "Đã chuyển ảnh đến vị trí {{position}} trong tổng số {{total}}.",
         "imageReorderHint": "Kéo để sắp xếp lại hoặc nhấn Shift cùng phím mũi tên trái hoặc phải.",
-        "permissionAskMiniMaxDescription": "Chỉnh sửa tệp dự án mà không cần hỏi; hỏi trước khi thực hiện các chỉnh sửa khác và chạy các lệnh có rủi ro cao hơn",
         "preparingDrop": "Đang chuẩn bị các tệp vừa thả…",
         "uploadWslOffline": "Không thể đính kèm {{name}} vì Orca không còn mở dự án chứa tệp này trong {{distro}} từ Windows. Sao chép tệp vào một thư mục Windows trước."
       },
@@ -29261,8 +29258,7 @@
         "restartFailed": "Không thể khởi động lại dịch vụ terminal.",
         "restartRelay": "Khởi động lại relay",
         "serviceChanged": "Dịch vụ terminal đã thay đổi. Xem lại việc khởi động lại.",
-        "someSessionsUnchecked": "Không thể kiểm tra một số phiên.",
-        "restartDescription": "Khởi động lại sẽ kết thúc mọi tiến trình đang chạy trong các terminal đang mở của bạn, kể cả agent. Mọi thay đổi chưa lưu sẽ bị mất. Các terminal trên host từ xa không bị ảnh hưởng."
+        "someSessionsUnchecked": "Không thể kiểm tra một số phiên."
       }
     },
     "sidebar": {
@@ -30664,23 +30660,6 @@
     "chatCopyAfterRewind": "Sau khi quay về điểm này trong chat, gửi một tin nhắn rồi mở chat trong terminal.",
     "chatCopyNotOnHost": "Không có cuộc trò chuyện nào của chat này được lưu trên host này.",
     "chatCopySaveUnconfirmed": "Không thể xác nhận cuộc trò chuyện này đã được lưu. Thử lại sau khi agent phản hồi.",
-    "claudeAccountAlreadyAdded": "Tài khoản Claude này đã được thêm.",
-    "claudeCommandExited": "Lệnh Claude đã thoát với mã {{code}}.",
-    "claudeCommandExitedWithoutCode": "Lệnh Claude đã thoát với mã không xác định.",
-    "claudeLoginAlreadyUsed": "Bạn đã đăng nhập bằng {{login}}, thông tin đăng nhập mà một tài khoản Claude khác đang dùng. Đăng nhập lại bằng {{account}}.",
-    "claudeLoginMismatch": "Bạn đã đăng nhập bằng {{login}} thay vì {{account}}. Đăng nhập lại bằng {{account}} hoặc thêm tài khoản vừa đăng nhập làm tài khoản mới.",
-    "claudeLoginWithoutEmail": "Đã đăng nhập Claude nhưng Orca không thể xác định địa chỉ email của tài khoản.",
-    "claudePastedCodeRejected": "Claude không chấp nhận mã đó. Bắt đầu lại quá trình đăng nhập.",
-    "claudeSignInDenied": "Yêu cầu đăng nhập Claude bị từ chối. Thử lại.",
-    "claudeSignInTimedOut": "Quá trình đăng nhập Claude mất quá nhiều thời gian.",
-    "codexAppServerTimedOut": "Phiên codex app-server đã vượt quá {{limit}}",
-    "codexCliCannotRun": "Đã tìm thấy Codex CLI nhưng không thể chạy — có thể Node.js không có trong PATH của bạn.",
-    "codexCliNotFound": "Không tìm thấy Codex CLI.",
-    "codexCustomProviderPinned": "Orca không thể thêm tài khoản OAuth của Codex khi ~/.codex/config.toml đang ghim nhà cung cấp tùy chỉnh {{provider}}. Tiếp tục dùng tài khoản mặc định của hệ thống cho nhà cung cấp này hoặc xóa model_provider (hay đặt thành \"openai\") trước khi thêm tài khoản OAuth. Orca đã giữ nguyên cấu hình của bạn.",
-    "codexLoginExited": "Quá trình đăng nhập Codex đã thoát với mã {{code}}.",
-    "codexLoginExitedWithoutCode": "Quá trình đăng nhập Codex đã thoát với mã không xác định.",
-    "codexLoginWithoutEmail": "Đã đăng nhập Codex nhưng Orca không thể xác định địa chỉ email của tài khoản.",
-    "codexNoSignInLink": "Codex không trả về liên kết đăng nhập.",
     "workspacePortCannotStopSelf": "Orca không thể dừng tiến trình của chính mình.",
     "workspacePortHostMismatch": "Cổng này được tìm thấy trên một host khác với host đang chạy workspace. Quét lại trước.",
     "workspacePortInvalidTarget": "Tiến trình hoặc cổng không hợp lệ.",
@@ -31746,10 +31725,7 @@
     "stalledDetail": "Orca đã tải lại cửa sổ sau sự cố, nhưng quá trình tải không bao giờ hoàn tất.",
     "stalledMessage": "Cửa sổ ứng dụng đã ngừng phản hồi khi tải lại sau sự cố.",
     "title": "Orca liên tục không tải được",
-    "tryAgain": "Thử lại",
-    "restart": "Khởi động lại Orca",
-    "restartDetail": "Nếu thử lại vẫn không được, khởi động lại Orca. Thao tác này sẽ đóng tất cả cửa sổ Orca.",
-    "restartFailed": "Orca không thể khởi động lại. Thử lại hoặc thoát rồi mở lại Orca."
+    "tryAgain": "Thử lại"
   },
   "resourceManager": {
     "browserProcesses": "Các tab trình duyệt",
@@ -35640,12 +35616,7 @@
       "body": "Orca đã kết nối lại terminal này nhiều lần trong vài phút qua.",
       "title": "Terminal này đã ngừng phản hồi"
     },
-    "unkeptTerminalsBanner": {
-      "body": "Dịch vụ terminal trên máy tính này không thể duy trì hoạt động của các terminal mới. Khởi động lại dịch vụ để khắc phục. Thao tác này cũng sẽ kết thúc các terminal và agent đang mở của bạn.",
-      "dismiss": "Đóng",
-      "restart": "Khởi động lại dịch vụ",
-      "title": "Các terminal mới sẽ kết thúc khi bạn thoát Orca"
-    }
+    "unkeptTerminalsBanner": {}
   },
   "tray": {
     "activityWaiting": "Orca - có hoạt động đang chờ",
@@ -36037,13 +36008,7 @@
     "moreActions": "Các tùy chọn xóa cưỡng bức khác",
     "moreBranchActions": "Các tùy chọn xóa branch khác",
     "preferenceSaveFailed": "Không thể lưu tùy chọn xóa",
-    "preservedBranchDescription": "Git không thể xóa branch này một cách an toàn.",
-    "protectedBranchDescription": "Branch này được bảo vệ.",
-    "protectedBranchLabel": "Được bảo vệ",
-    "reviewKeptBranches": "Xem lại các branch được giữ lại",
-    "reviewKeptBranchesWarning": "Xóa branch có thể làm mất các commit chưa merge.",
-    "unverifiedBranchDescription": "Orca không thể xác minh branch mặc định.",
-    "unverifiedBranchLabel": "Chưa rõ branch mặc định"
+    "preservedBranchDescription": "Git không thể xóa branch này một cách an toàn."
   },
   "workspaceSpace": {
     "breakdown": {
@@ -36193,8 +36158,7 @@
       "notDeletedChildrenUpdateFailed": "Workspace chưa bị xóa: không thể cập nhật các workspace con. Thử lại.",
       "onHost": "Trên {{host}}",
       "reason": {
-        "submodulesNoForce": "Workspace này có các submodule.",
-        "uncheckedNoForce": "Orca không thể kiểm tra xem workspace này có thay đổi chưa commit hoặc submodule nào không."
+        "submodulesNoForce": "Workspace này có các submodule."
       },
       "showDetails": "Hiện chi tiết",
       "singleTitle": "Xóa {{name}}?",
@@ -36217,7 +36181,6 @@
       "preservedBranches": "Một số branch của worktree lồng bên trong đã được giữ lại",
       "refreshFailed": "Không thể làm mới danh sách workspace",
       "retry": "Xem lại lần nữa",
-      "pairedRefreshFailed": "Không thể làm mới một danh sách workspace trên host này",
       "scanTimedOut": "Đã hết thời gian chờ quét workspace qua SSH."
     },
     "setupTerminalTitle": "Thiết lập",
