@@ -3,7 +3,7 @@
   "id": "orca-vietnamese",
   "publisher": "stablyai",
   "name": "Tiếng Việt",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Official Vietnamese interface translations for Orca.",
   "execution": "data",
   "license": "MIT",
