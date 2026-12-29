@@ -1,6 +1,6 @@
 # Italian language pack maintenance
 
-Source: stable Orca v1.4.323, commit d0ea8932dcc60124d16507afa9c7b3b31a541d27. Translate fresh from English; do not reuse retired Italian proposals.
+Source: stable Orca v1.4.326, commit 27524a42ce82a97ec55cf1ea27f0c7c4179a1dd2. Translate fresh from English; do not reuse retired Italian proposals.
 
 Use `ORCA_DIR` for an isolated trusted validator checkout with installed dependencies and `ORCA_STABLE_DIR` for a clean detached checkout of that source. Export once in batches of 100:
 
@@ -26,7 +26,7 @@ At the first-build source v1.4.320, English had 660 one/other families; Italian 
 
 A direct runtime check with the pinned host loader and i18next 26.7.2 returned `un elemento`, `2 elementi`, and `1000000 elementi` from a pack containing only count_one/count_other. The focused script test requires one/other, accepts omitted many only when absent from English, and rejects a missing source-defined many. Vietnamese data is not edited.
 
-## Current coverage and review scope
+## Native-review coverage and review scope (0.1.1)
 
 Version 0.1.1 targets v1.4.323: 26,540 of 29,493 source keys are present (1,960,453 bytes / 1.870 MiB). The 2,953 omitted keys fall back to English: 2,948 protected keys and five unconfirmed or source-ambiguous keys. Exact code, commands, filenames, protocol/product names, Approve for me, Full access and the Orca Bots brand stay unchanged. Generic bot is invariant; AI model, terminal, tab, check, agent and workspace follow the updated Italian glossary.
 
@@ -36,7 +36,7 @@ The native-review update used fresh translation, blind per-row ratings, independ
 
 Five keys remain omitted: the shared Open state/action key; an unconfirmed remote-server pairing description; two pairing errors naming a missing SSH settings section; and a mobile-pairing instruction naming a missing option. They are retried by later exports. No shared script, application code or Vietnamese data changes are part of this update.
 
-Publication remains the owner's decision. Commit plugin files first, generate release metadata with `ORCA_DIR=... node scripts/release-entry.mjs --write`, then commit the catalog. Publication checks and script tests run in GitHub Linux CI; local operations are export, translation-data checks and release generation. Open the requested ready-for-review PR, keep the generated pin reachable, and leave merging to the owner using a merge commit.
+Publication remains the owner's decision. Publish plugin files first, generate release metadata with `scripts/release-entry.mjs --write` in hosted CI, then commit the exact generated catalog diff. Publication checks and script tests run in GitHub Linux CI; local operations are export and the maintained runner's integrated translation-data checks and merge. Do not run local tests, standalone validators or release generation on the Mac. Open the requested ready-for-review PR, keep the generated pin reachable, and leave merging to the owner using a merge commit.
 
 ## Native-review follow-up: Bot labels
 
@@ -45,3 +45,20 @@ Native-review credits: DZCyberZec and Ebbop. Existing review history above is pr
 ## Routine update: v1.4.324
 
 Version 0.1.4 targets stable v1.4.324 (d785a30f152398afcc3be6f59f7c3c41b3a38d4c). New/changed text and previous unprotected skips were translated with separate Claude Opus 5.6 medium translation, blind review, confirmation and caller-based safety/consistency sessions. Coverage: 26,677 of 29,637 keys; 2,955 protected/policy holdouts and five unprotected skips remain English. Previous protection holdouts remain omitted even if source policy relaxed. No glossary or engine-floor change.
+
+## Routine update: v1.4.326
+
+Version 0.1.6 targets stable v1.4.326 (27524a42ce82a97ec55cf1ea27f0c7c4179a1dd2), directly from the shipped v1.4.324 source. The v1.4.325 and v1.4.326 English catalogs have identical keys and values. Coverage: 27,007 of 30,004 source keys, 2,010,268 bytes (1.917 MiB). Accepted: 410 new texts, 16 changed texts and four retries. All 83 retired source keys are removed.
+
+The 3,425-row export contains 2,991 protected exclusions and 434 unprotected candidates. Forty-four settled rows with byte-identical English were reused; the other 390 were grouped in four compact batches of 100, 100, 100 and 90 original ids. Separate translation, blind per-id review, fresh confirmation and caller-based risky readings were completed. Every rebuilt canonical window passed the unchanged maintained row and plural checks before the maintained integrated merge. Native session receipts, compact-to-window mapping and exact changed rows are retained in the build report.
+
+All 2,992 current protected keys are absent, including `auto.lib.agent.catalog.muse_label` and `auto.components.sidebar.WorktreeContextMenu.250de158fd`, whose unchanged English kept them out of the incremental export. The historical holdout `auto.components.automations.AutomationsPage.cd8397cc32` also remains absent. All 2,993 holdouts, including whole plural families, are listed in omitted-protected.json and stay left out until the locked-text decision; translated and risk-read before they are added.
+
+Four unprotected keys remain English and will be retried:
+
+- `auto.components.TaskPage.606a85c774`: the shared Open key serves both status/filter and opening-action callers; it needs a source-key split.
+- `settings.unifiedSidebar.newChatsStartInDescription`: fresh confirmation rejected the option-reference wording.
+- `startPage.keptAsDraft`: fresh confirmation found an unclear pronoun referring to the unsent text.
+- `threads.archiveRunning`: fresh confirmation found ambiguous placement of “first.”
+
+The glossary, informal tu address, engine floor, artwork and contributor credits are unchanged. No shared script, runtime code or other language is modified. Tests, standalone validators and catalog generation run only in hosted Linux CI; local authoring used the maintained integrated translation-data checks and merge.
