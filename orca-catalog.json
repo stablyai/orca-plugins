@@ -4874,6 +4874,21 @@
           "license": "MIT"
         }
       ]
+    },
+    {
+      "id": "stablyai.indonesian",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/stablyai/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/indonesian"
+      },
+      "description": "Official Indonesian interface translations for Orca.",
+      "categories": [
+        "interface-language",
+        "official"
+      ],
+      "releases": []
     }
   ]
 }

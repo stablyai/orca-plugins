@@ -19,5 +19,9 @@
         "displayName": "Bahasa Indonesia"
       }
     ]
+  },
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Indonesian language pack artwork showing Ind in an ivory speech tile"
   }
 }
