@@ -1,18 +1,16 @@
 {
-  "tag": "v1.4.326",
-  "commit": "27524a42ce82a97ec55cf1ea27f0c7c4179a1dd2",
+  "tag": "v1.4.327",
+  "commit": "34283ef696c52425cdcc9b72a966585890ca8aef",
   "counts": {
-    "total": 30004,
-    "catalog": 27008,
-    "skipped": 2996,
-    "protectedOmitted": 2991,
+    "total": 30244,
+    "catalog": 27150,
+    "skipped": 3094,
+    "protectedOmitted": 3091,
     "protectedInCatalog": 0,
-    "unprotectedSkipped": 5,
-    "bytes": 2743618,
-    "mib": 2.617,
-    "newSourceTranslated": 409,
-    "changedSourceTranslated": 13,
-    "retryOrFamily": 1,
-    "retired": 82
+    "unprotectedSkipped": 3,
+    "bytes": 2757671,
+    "new": 172,
+    "changed": 9,
+    "retried": 3
   }
 }
