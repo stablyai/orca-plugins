@@ -4707,8 +4707,8 @@
       "releases": [
         {
           "version": "0.1.6",
-          "commit": "5ef42cb80b2bc4835303c0aefc937a3858651e7d",
-          "contentHash": "b74f6bfb5675fdb50009d55662751cc6b766278db47ddf9002e87fb09207ea30",
+          "commit": "b5e04c21644690c4f55fa819dd0db0e33535bc50",
+          "contentHash": "caaa1d1d109b514d8537e1d0cd56e90e68049115e7ec3013f0863913b1d65cbf",
           "execution": "data",
           "minimumOrca": "1.4.246",
           "name": "Tiếng Việt",
