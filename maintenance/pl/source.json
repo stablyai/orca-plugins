@@ -1,48 +1,29 @@
 {
-  "tag": "v1.4.326",
-  "commit": "27524a42ce82a97ec55cf1ea27f0c7c4179a1dd2",
+  "tag": "v1.4.327",
+  "commit": "34283ef696c52425cdcc9b72a966585890ca8aef",
   "counts": {
-    "total": 30004,
-    "catalog": 27000,
-    "protectedOmitted": 2992,
-    "unprotectedSkipped": 12,
-    "exported": 3425,
-    "protectedExcluded": 2990,
-    "unprotectedReviewed": 435,
-    "translated": 423,
-    "changed": 419,
-    "bytes": 2036683,
-    "newTranslated": 402,
-    "changedSourceTranslated": 16,
-    "retryOrFamilyTranslated": 5,
-    "retiredCatalogKeys": 82,
-    "skipped": 3004,
-    "protectedSource": 2992,
-    "protectedInCatalog": 0,
-    "polishValues": 25738,
-    "unchangedEnglishValues": 1262,
-    "mib": 1.942
+    "total": 30244,
+    "catalog": 27147,
+    "protectedOmitted": 3091,
+    "unprotectedSkipped": 6,
+    "exported": 3283,
+    "protectedExcluded": 3087,
+    "unprotectedReviewed": 196,
+    "translated": 190,
+    "changed": 188,
+    "bytes": 2047480,
+    "newTranslated": 171,
+    "changedTranslated": 10,
+    "retriedOrFamilyTranslated": 9,
+    "retiredCatalog": 28,
+    "polishValues": 25886,
+    "unchangedEnglishValues": 1261,
+    "mib": 1.953
   },
   "skipped": [
     {
-      "key": "auto.components.settings.NotificationsPane.e4b5e909ff",
-      "reason": "„Nieprzeczytana aktywność” is unnatural Polish. The setting suppresses both alerts and unread indicators for hidden workspaces. The revised wording makes that scope explicit."
-    },
-    {
-      "key": "auto.components.settings.serverList.wslProjectsMoved",
-      "reason": "risky-reading correction not confirmed"
-    },
-    {
-      "key": "components.native-chat.composer.uploadWslOffline",
-      "reason": "risky-reading correction not confirmed"
-    },
-    {
-      "key": "hostCopy.chatCopyNotOnHost",
-      "reason": "The translation implies that a saved conversation exists. The caller also handles cases where no saved session record exists."
-    },
-    {
-      "key": "threads.limited",
-      "reason": "risky-reading correction not confirmed"
+      "key": "bots.teams.howToAsk",
+      "reason": "Preposition mismatch (\"na kanale, w którym\") and slightly stiff phrasing (\"jest obecny\"); \"w kanale, w którym się znajduje\" keeps prepositions consistent and sounds natural in Polish Microsoft Teams usage."
     },
     {
       "key": "wslDriveWorktreeMove.card.text_one",
@@ -61,16 +42,8 @@
       "reason": "Whole unresolved plural family"
     },
     {
-      "key": "startPage.keptAsDraft",
-      "reason": "fresh-confirm correction not confirmed"
-    },
-    {
-      "key": "startPage.noGitlab",
-      "reason": "fresh-confirm correction not confirmed"
-    },
-    {
-      "key": "startPage.showClosedPullRequests",
-      "reason": "The small filter button unnecessarily repeats PR-y. A shorter label preserves both states and the existing open results."
+      "key": "startPage.hostUpdate.updateForChat",
+      "reason": "In StartPageHostUpdateLine.tsx, this inline button sits next to 'Opens in a terminal on {{host}}' and updates Orca on the remote host so chat becomes supported rather than toggling or opening a chat; 'aby włączyć czat' sounds like turning on or launching chat, whereas 'aby używać czatu' accurately matches 'Update for chat' and what the action does."
     }
   ]
 }
