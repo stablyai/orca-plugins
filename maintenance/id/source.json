@@ -1,0 +1,19 @@
+{
+  "tag": "v1.4.326",
+  "commit": "27524a42ce82a97ec55cf1ea27f0c7c4179a1dd2",
+  "counts": {
+    "total": 30004,
+    "catalog": 27012,
+    "skipped": 2992,
+    "protectedSource": 2992,
+    "protectedInCatalog": 0,
+    "protectedOmitted": 2992,
+    "protectedFamilyOmitted": 2992,
+    "unprotectedSkipped": 0,
+    "indonesianValues": 25772,
+    "unchangedEnglishValues": 1240,
+    "bytes": 1968317,
+    "mib": 1.877
+  },
+  "skipped": []
+}

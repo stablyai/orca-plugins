@@ -1,0 +1,27 @@
+{
+  "manifestVersion": 2,
+  "id": "indonesian",
+  "publisher": "stablyai",
+  "name": "Bahasa Indonesia",
+  "version": "0.1.0",
+  "description": "Official Indonesian interface translations for Orca.",
+  "execution": "data",
+  "license": "MIT",
+  "repository": "https://github.com/stablyai/orca-plugins/tree/main/plugins/indonesian",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "contributes": {
+    "languagePacks": [
+      {
+        "locale": "id",
+        "path": "locales/id.json",
+        "displayName": "Bahasa Indonesia"
+      }
+    ]
+  },
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Indonesian language pack artwork showing Ind in an ivory speech tile"
+  }
+}
