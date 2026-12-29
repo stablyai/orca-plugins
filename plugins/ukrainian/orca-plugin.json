@@ -3,7 +3,7 @@
   "id": "ukrainian",
   "publisher": "stablyai",
   "name": "Українська",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "description": "Official Ukrainian interface translations for Orca.",
   "execution": "data",
   "license": "MIT",
@@ -19,5 +19,9 @@
         "displayName": "Українська"
       }
     ]
+  },
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Ukrainian language pack artwork showing Укр in an ivory speech tile"
   }
 }
