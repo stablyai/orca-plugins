@@ -1,16 +1,12 @@
 # Polish language pack maintenance
 
-Source: stable Orca v1.4.326, commit 27524a42ce82a97ec55cf1ea27f0c7c4179a1dd2. Translate fresh from English; do not reuse earlier community translations.
-
-The v1.4.326 English catalog is byte-identical to v1.4.325: no new, changed or retired rows. All settled translations and unresolved fallbacks are retained unchanged; this update advances only source provenance.
+Source: stable Orca v1.4.327, commit 34283ef696c52425cdcc9b72a966585890ca8aef.
 
 ## Current coverage
 
-The current pack contains 27,000 of 30,004 source keys (2,036,683 bytes / 1.942 MiB): 25,738 values differ from English and 1,262 reviewed values are unchanged. All 2,992 protected source keys are physically omitted and listed in omitted-protected.json. Twelve other skipped keys, including unresolved plural-family members, fall back to English, with reasons in source.json.
+The pack contains 27,147 of 30,244 source keys (2,047,480 bytes / 1.953 MiB), with 3,091 protected host-policy keys physically omitted and six unprotected English fallbacks listed with reasons in source.json. This update accepts 171 new, ten changed and nine retried or related-family rows; 28 retired catalog keys were removed.
 
-The v1.4.325 update carries existing translations forward. It accepts translations for 402 new source rows, 16 changed source rows and five retried or related-family rows; 82 retired catalog keys were removed. Earlier unprotected skips were retried once; unresolved rows remain English.
-
-Use the maintained translation-data functions unchanged, exporting batches of 100 from a clean detached stable checkout. Translation, blind review, fresh confirmation and separate risky reading use fresh native Codex gpt-6.3-astra medium sessions; no session reviews its own output. The approved temporary orchestrator filters protected rows before model calls, preserves original ids and exact maintained runner prompts, and records protected omissions separately for the checker. It imports runBatch, checkRows, checkPlurals and mergeCatalog without modifying them. Read every ambiguous caller. Calls are sequential and use the coordinator-approved shared advisory lock; stop on a throttle or quota error without a retry or provider switch. Temporary authoring helpers are never committed.
+Translation, blind review, fresh confirmation and separate risky reading use distinct agy gemini-4-neon-high sessions, sequentially under the coordinator-approved shared lock. Protected keys and whole plural families come from the pinned host policy. Original ids and maintained prompts/checks are preserved in the temporary, uncommitted compact orchestrator. Integrated checks run per batch and rebuilt original source window before the unchanged merge. Unconfirmed rows remain English; no model output is edited to pass checks.
 
 ## Plural wording
 
