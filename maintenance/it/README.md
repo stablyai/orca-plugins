@@ -1,6 +1,6 @@
 # Italian language pack maintenance
 
-Source: stable Orca v1.4.326, commit 27524a42ce82a97ec55cf1ea27f0c7c4179a1dd2. Translate fresh from English; do not reuse retired Italian proposals.
+Source: stable Orca v1.4.327, commit 34283ef696c52425cdcc9b72a966585890ca8aef. Translate fresh from English; do not reuse retired Italian proposals.
 
 Use `ORCA_DIR` for an isolated trusted validator checkout with installed dependencies and `ORCA_STABLE_DIR` for a clean detached checkout of that source. Export once in batches of 100:
 
@@ -62,3 +62,11 @@ Four unprotected keys remain English and will be retried:
 - `threads.archiveRunning`: fresh confirmation found ambiguous placement of “first.”
 
 The glossary, informal tu address, engine floor, artwork and contributor credits are unchanged. No shared script, runtime code or other language is modified. Tests, standalone validators and catalog generation run only in hosted Linux CI; local authoring used the maintained integrated translation-data checks and merge.
+
+## Routine update for v1.4.327
+
+Version 0.1.7 targets stable v1.4.327. The pack includes 27,152 of 30,244 keys (2,020,428 bytes). The full host policy excludes 3,091 keys. One historical holdout also stays omitted. No unprotected keys remain in English fallback.
+
+The update includes 173 new texts, 10 changed texts, four previously deferred translations and one plural sibling. The old Open key now covers status and filters. Opening actions and the View noun have separate keys. Thanks to matteoeusebi for the suggestions in #132, including the explicit reference to the saved draft text.
+
+Two batches of 100 and 88 went through translation, blind review, fresh confirmation and separate review of sensitive wording. The maintained row and plural checks ran on every rebuilt window before the integrated merge. The glossary, informal tu, engine floor, credits and cover are unchanged.
