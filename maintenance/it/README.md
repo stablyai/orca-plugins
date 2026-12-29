@@ -65,8 +65,10 @@ The glossary, informal tu address, engine floor, artwork and contributor credits
 
 ## Routine update for v1.4.327
 
-Version 0.1.7 targets stable v1.4.327. The pack includes 27,152 of 30,244 keys (2,020,428 bytes). The full host policy excludes 3,091 keys. One historical holdout also stays omitted. No unprotected keys remain in English fallback.
+Version 0.1.7 targets stable v1.4.327. The pack includes 27,152 of 30,244 keys (2,020,665 bytes). The full host policy excludes 3,091 keys. One historical holdout also stays omitted. No unprotected keys remain in English fallback.
 
 The update includes 173 new texts, 10 changed texts, four previously deferred translations and one plural sibling. The old Open key now covers status and filters. Opening actions and the View noun have separate keys. Thanks to matteoeusebi for the suggestions in #132, including the explicit reference to the saved draft text.
 
 Two batches of 100 and 88 went through translation, blind review, fresh confirmation and separate review of sensitive wording. The maintained row and plural checks ran on every rebuilt window before the integrated merge. The glossary, informal tu, engine floor, credits and cover are unchanged.
+
+Use **Conversazioni** for the Threads view and **conversazione** for a single item, with feminine agreement in actions and statuses. This includes the sidebar, mobile announcement and snooze controls. Keep the existing terms for external messaging threads, code review discussions and provider commands. The glossary file is unchanged.
