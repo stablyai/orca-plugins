@@ -174,7 +174,6 @@
       "historyCannotMove": "{{agent}} đã hết lượt sử dụng, nhưng chat này không thể tiếp tục trên tài khoản khác. Bắt đầu chat mới để dùng tài khoản khác.",
       "noOtherAccount": "{{agent}} đã hết lượt sử dụng. Bạn chỉ lưu một tài khoản {{agent}}, nên không có tài khoản nào khác để chuyển sang.",
       "notSignedIn": "{{agent}} đã hết lượt sử dụng. Bạn cần đăng nhập lại vào các tài khoản khác trước khi Orca có thể chuyển.",
-      "onwardMoved": "{{from}} chưa đăng nhập. Đã chuyển sang {{to}}.",
       "onwardStopped": "{{from}} đã đăng xuất và không có tài khoản {{agent}} nào khác sẵn sàng. Đăng nhập vào {{from}} để tiếp tục.",
       "staysOnProfile": "Chat này tiếp tục dùng {{from}}. Các chat mới sẽ dùng {{to}}.",
       "noOtherCodexAccount": "{{agent}} đã hết hạn mức sử dụng và không có tài khoản {{agent}} nào khác đã lưu để chuyển sang. Tính năng tự động chuyển tài khoản chỉ chuyển sang các tài khoản đã lưu trong Orca, không chuyển sang Mặc định của hệ thống."
@@ -298,7 +297,6 @@
       "openBrowser": "Mở trình duyệt",
       "order": "Kéo để đặt thứ tự ưu tiên khi Claude, Codex hoặc Antigravity có từ hai tài khoản đã lưu trở lên. Bạn vẫn có thể tự chuyển sang các tài khoản đang tạm dừng.",
       "pending": "Hoàn tất hoặc hủy lần đăng nhập hiện tại trước.",
-      "reapply": "Áp dụng lại tài khoản",
       "refresh": "Làm mới mức sử dụng Claude và Codex",
       "restart": "Các phiên đủ điều kiện sẽ khởi động lại trên tài khoản mới, làm gián đoạn mọi công việc đang diễn ra.",
       "restartAgy": "Các phiên đang bận sẽ dừng công việc và khởi động lại. Các phiên không có chat đã lưu sẽ bắt đầu chat mới.",
@@ -682,10 +680,12 @@
     "inTerminal": "trong terminal",
     "models": "Model",
     "nothingMatches": "Không có kết quả nào khớp với “{{query}}”",
-    "openInTerminal": "Mở trong terminal",
     "opensInTerminal": "Sẽ mở trong terminal",
     "reasoning": "Mức độ suy luận",
-    "searchBotsAndModels": "Tìm bot và model"
+    "searchBotsAndModels": "Tìm bot và model",
+    "commandNotRunnable": "Không thể chạy lệnh",
+    "otherAgents": "Các agent khác",
+    "terminalIgnoresModel": "{{agent}} dùng model riêng trong terminal. Lựa chọn của bạn áp dụng cho chat."
   },
   "agentSendTargets": {
     "disabledReason": {
@@ -2102,7 +2102,9 @@
         "shownCount_other": "Đã hiển thị {{count}}",
         "startWorkspaceFromIssue": "Tạo workspace từ issue {{number}}",
         "startWorkspaceFromMr": "Tạo workspace từ MR {{number}}",
-        "useIssueNumber": "Dùng issue #{{value0}}"
+        "useIssueNumber": "Dùng issue #{{value0}}",
+        "openAction": "Mở",
+        "viewNoun": "Chế độ xem"
       },
       "TaskPageJiraSavedFilters": {
         "0ab71bb840": "Đã có bộ lọc được lưu với tên này.",
@@ -3761,11 +3763,9 @@
         },
         "DashboardAgentRow": {
           "0272969e28": "Gửi cho agent này",
-          "5ae84475cc": "Đóng",
           "912e136cd9": "Gửi",
           "a41fb5376e": "Thu gọn thông tin chi tiết",
           "a743da52ff": "Mở rộng thông tin chi tiết",
-          "b06e13fcf7": "Ẩn agent",
           "dispatchedAgents_one": "{{agentType}} - đã điều phối {{count}} agent",
           "dispatchedAgents_other": "{{agentType}} - đã điều phối {{count}} agent",
           "doneAgo": "hoàn thành {{time}}",
@@ -5009,9 +5009,6 @@
           "FeatureWallModal": {
             "33dca8bbbe": "Giới thiệu ngắn về từng quy trình làm việc trong Orca.",
             "3567e147c8": "Tìm hiểu Orca"
-          },
-          "FeatureWallPreview": {
-            "a666384798": "Cũng có trong quy trình này"
           },
           "FeatureWallRail": {
             "69ea857689": "Đã hoàn thành",
@@ -6665,13 +6662,12 @@
           "AiVaultScanProgressStrip": {
             "agentCheckedCount_one": "{{agent}}: Đã kiểm tra {{settled}} trên {{total}} mục lịch sử tiềm năng",
             "agentCheckedCount_other": "{{agent}}: Đã kiểm tra {{settled}} trên {{total}} mục lịch sử tiềm năng",
-            "checking": "Đang kiểm tra {{value0}}",
             "databaseCount_one": "{{value0}} cơ sở dữ liệu",
             "databaseCount_other": "{{value0}} cơ sở dữ liệu",
             "fileCount_one": "{{value0}} tệp",
             "fileCount_other": "{{value0}} tệp",
             "historyRefreshed": "Đã làm mới lịch sử",
-            "scanning": "Đang quét {{value0}}"
+            "loadingSessions": "Đang tải các phiên: {{value0}}"
           },
           "AiVaultSearchEvidence": {
             "metadataMatch": "Khớp trong siêu dữ liệu phiên",
@@ -14712,8 +14708,7 @@
         "guide": {
           "SetupGuideModal": {
             "3598a3ca0c": "Hoàn thành các quy trình cốt lõi để sử dụng Orca cho công việc với nhiều agent song song.",
-            "48a9e5ef2d": "Bắt đầu",
-            "f3b5ffb2a6": "Ẩn danh sách kiểm tra"
+            "48a9e5ef2d": "Bắt đầu"
           },
           "SetupGuideProgressRing": {
             "dac3a4724a": "Đã hoàn thành {{value0}} trên {{value1}} bước thiết lập"
@@ -15369,10 +15364,6 @@
           "wslStoppedTitle": "Bản phân phối WSL {{value0}} đang dừng",
           "wslUnverifiableTitle": "Không thể xác nhận bản phân phối WSL {{value0}} đang chạy",
           "xcodeLicenseCause": "Chấp nhận giấy phép Xcode để chạy Git."
-        },
-        "SetupGuideSidebarEntry": {
-          "88d402b71d": "Danh sách thiết lập ban đầu",
-          "b0a7bfc34c": "Ẩn khỏi thanh bên"
         },
         "SetupScriptCodeBlock": {
           "showLess": "Thu gọn",
@@ -18793,7 +18784,8 @@
           "branch": "trước đó là {{branch}}",
           "mr": "trước đó là MR !{{number}}",
           "pr": "trước đó là PR #{{number}}"
-        }
+        },
+        "setupChangedDuringCreate": "Script thiết lập hoặc cài đặt chạy của nó đã thay đổi ở nơi khác. Kiểm tra lại rồi tạo lại."
       },
       "useGlobalFileDrop": {
         "245faa95b9": "Không có đường dẫn workspace từ xa cho các tệp được thả vào.",
@@ -19426,7 +19418,8 @@
         "preparingWorkspace": "Đang chuẩn bị workspace…",
         "provisioningVm": "Đang cấp phát VM…",
         "settingUpWorkspace": "Đang thiết lập workspace của bạn…",
-        "vmChecksFailed": "Kiểm tra môi trường thất bại"
+        "vmChecksFailed": "Kiểm tra môi trường thất bại",
+        "creatingNewWorkspace": "Đang tạo workspace mới"
       },
       "pluginCommandKeybindings": {
         "group": "Plugin"
@@ -19835,7 +19828,6 @@
       "errors": {
         "hostChangedInFlight": "Host đã thay đổi trong khi {{method}} đang được thực hiện; tải lại để xem thao tác đã chạy chưa.",
         "linearFilterUpdateRequired": "Cần cập nhật môi trường chạy từ xa này để lọc Linear issue.",
-        "quickOpenUpdateRequired": "Tìm kiếm trong Mở nhanh yêu cầu phiên bản Orca mới hơn trên host đã ghép nối. Cập nhật host từ xa rồi kết nối lại.",
         "remoteDownloadUpdateRequired": "Tải tệp từ xa yêu cầu phiên bản server Orca mới hơn. Cập nhật server không giao diện rồi thử lại."
       },
       "forgeCredentialTarget": {
@@ -20451,7 +20443,8 @@
     },
     "webhooksOff": "Sẽ không chạy: Orca Cloud chưa hỗ trợ webhook",
     "webhooksOffScheduled": "Chỉ chạy theo lịch: Orca Cloud chưa hỗ trợ webhook",
-    "wontFire": "Sẽ không chạy: cần connector {{connectors}}"
+    "wontFire": "Sẽ không chạy: cần connector {{connectors}}",
+    "botPaused": "{{bot}} đang tạm dừng"
   },
   "backgroundWorkerPaused": {
     "description": "Tính năng khôi phục chat Claude đang tắt cho đến khi bạn thử lại. Các tác vụ sao chép, quay về điểm trước và quét dung lượng sẽ tiếp tục khi bạn khởi động lại chúng.",
@@ -20693,7 +20686,8 @@
         "telegram": "Nhóm, chủ đề và tin nhắn trực tiếp",
         "todoist": "Thêm, sắp xếp và hoàn thành tác vụ",
         "vercel": "Kiểm tra các lần triển khai và đọc nhật ký",
-        "zapier": "Chạy hành động trong các ứng dụng bạn đã thiết lập trong Zapier"
+        "zapier": "Chạy hành động trong các ứng dụng bạn đã thiết lập trong Zapier",
+        "teams": "Kênh, luồng và tin nhắn trực tiếp"
       },
       "mcp": {
         "addTitle": "Thêm {{app}}",
@@ -20995,7 +20989,8 @@
       "toldBot": "Tôi đã đăng nhập Orca Cloud.",
       "webhooksChat": "Webhook cần đăng nhập Orca Cloud. Tôi sẽ tạo webhook sau khi bạn đăng nhập.",
       "webhooksHostChat": "Webhook cần {{host}} đăng nhập Orca Cloud. Tôi sẽ tạo webhook sau khi host đăng nhập.",
-      "webhooksNotReaching": "Orca Cloud không kết nối được với {{name}}, nên chưa thể tạo webhook."
+      "webhooksNotReaching": "Orca Cloud không kết nối được với {{name}}, nên chưa thể tạo webhook.",
+      "teams": "Microsoft Teams kết nối qua Orca Cloud. Đăng nhập vào Orca để tiếp tục."
     },
     "composio": {
       "addTool": "Thêm",
@@ -21194,7 +21189,8 @@
       "tab": "Connector",
       "telegram": "Chat với bot qua các nhóm, chủ đề diễn đàn và tin nhắn trực tiếp trên Telegram.",
       "title": "Connector",
-      "webhooks": "Cho phép bất kỳ công cụ hoặc tập lệnh nào khởi động bot bằng yêu cầu web. Thiết lập trong chat."
+      "webhooks": "Cho phép bất kỳ công cụ hoặc tập lệnh nào khởi động bot bằng yêu cầu web. Thiết lập trong chat.",
+      "teams": "Chat với bot từ các kênh, luồng và tin nhắn trực tiếp trên Microsoft Teams."
     },
     "deepLink": {
       "itemMissing": "Mục đó không có trên máy tính này.",
@@ -21410,7 +21406,7 @@
       "toolNotUpdated": "Công cụ chưa được cập nhật.",
       "toolSavedValueGone": "Giá trị đã lưu đó không còn khả dụng. Nhập lại hoặc xóa hàng chứa giá trị đó.",
       "toolSignInAddressIncomplete": "Dán toàn bộ địa chỉ cuối cùng của trang đăng nhập.",
-      "toolSignInAddressWrong": "Đây không phải địa chỉ cuối cùng của quá trình đăng nhập. Bắt đầu lại bằng Kết nối, đăng nhập, rồi dán địa chỉ hiển thị trên trình duyệt.",
+      "toolSignInAddressWrong": "Địa chỉ đó không khớp với lần đăng nhập này. Dán địa chỉ cuối cùng mà trình duyệt hiển thị sau khi đăng nhập, hoặc bắt đầu đăng nhập lại.",
       "toolSignInAgentUnsupported": "Orca chỉ đăng nhập vào {{name}} cho Claude Code và Codex. Thay vào đó, thêm công cụ bằng các giá trị đăng nhập.",
       "toolSignInEnded": "Quá trình đăng nhập đã kết thúc hoặc hết thời gian. Bắt đầu lại bằng Kết nối.",
       "toolSignInFolderFailed": "Không thể chuẩn bị thư mục đăng nhập: {{detail}}",
@@ -22739,7 +22735,9 @@
         "peopleIn": "Người trong {{org}}",
         "searchInWithGroups": "Tìm nhóm hoặc người trong {{org}}",
         "hearAppsFeishu": "Để nhận tin từ {{names}}, bật “Receive mentions from other bots and users” trong <permissions>quyền Feishu</permissions>",
-        "hearAppsLark": "Để nhận tin từ {{names}}, bật “Receive mentions from other bots and users” trong <permissions>quyền Lark</permissions>"
+        "hearAppsLark": "Để nhận tin từ {{names}}, bật “Receive mentions from other bots and users” trong <permissions>quyền Lark</permissions>",
+        "findColleagues": "Để tìm đồng nghiệp bất kỳ theo tên, <permissions>cho phép ứng dụng này tra cứu mọi người</permissions>",
+        "noMatchColleaguesDetail": "Các nhóm mà {{name}} tham gia và những người bot có thể tra cứu trong {{org}} sẽ hiển thị ở đây."
       }
     },
     "linear": {
@@ -23636,7 +23634,6 @@
       "discardTitleMany": "Hủy bỏ {{count}} lời mời?",
       "discardTitleOne": "Bỏ lời mời?",
       "done": "Xong",
-      "emailNotSent": "Email chưa được gửi",
       "give": {
         "accounts": "Sử dụng các tài khoản của bạn, như GitHub và Google",
         "chats": "Đọc tất cả các chat của {{name}}, bao gồm cả chat của bạn",
@@ -24594,6 +24591,52 @@
     "offlineSkills": {
       "inWsl": "Không tải được skill từ các dự án WSL ngoại tuyến: {{projects}}. Để sử dụng các skill này, sao chép thư mục của từng skill vào mục skill riêng của {{bot}} trong phần cài đặt của bot.",
       "onDrive": "Không tải được skill từ các dự án ngoại tuyến trên ổ đĩa Windows: {{projects}}. Xem hướng dẫn mở từng dự án trên thanh bên, sau đó bắt đầu một cuộc chat mới."
+    },
+    "teams": {
+      "connection": {
+        "addCompany": "Thêm vào công ty khác",
+        "addCompanyShort": "Thêm công ty",
+        "connected": "đã kết nối",
+        "connectedByYou": "do bạn kết nối",
+        "openSetup": "Mở thiết lập",
+        "stopped": "{{name}} hiện không thể trả lời trong Teams.",
+        "waitingAdmin": "Quản trị viên của công ty cần xử lý trước khi {{name}} có thể trả lời trong Teams."
+      },
+      "disconnect": {
+        "confirm": "Ngắt kết nối",
+        "from": "Ngắt kết nối khỏi {{company}}…",
+        "menu": "Ngắt kết nối…",
+        "note": "{{name}} sẽ ngừng trả lời trong Teams ngay lập tức. Bot vẫn nằm trong danh sách ứng dụng Teams của công ty bạn cho đến khi quản trị viên gỡ bot tại đó.",
+        "title": "Ngắt kết nối {{name}} khỏi {{company}}?",
+        "unfinished": "Thao tác này sẽ kết thúc quá trình thiết lập {{name}} trong Teams."
+      },
+      "howToAsk": "Nhắc đến <code>@{{name}}</code> trong kênh có bot tham gia hoặc gửi tin nhắn trực tiếp cho bot.",
+      "status": {
+        "attention": "Cần chú ý",
+        "making": "Đang thiết lập",
+        "waitingAdmin": "Đang chờ quản trị viên"
+      },
+      "unreadable": {
+        "team": "{{name}} không thể đọc các tin nhắn trước đó trong {{team}}. Chủ sở hữu nhóm có thể khắc phục bằng cách gỡ {{name}} khỏi nhóm rồi thêm lại.",
+        "unnamed": "{{name}} không thể đọc các tin nhắn trước đó trong một nhóm. Chủ sở hữu nhóm có thể khắc phục bằng cách gỡ {{name}} khỏi nhóm rồi thêm lại."
+      },
+      "update": {
+        "button": "Cập nhật trong Teams",
+        "old": "Teams vẫn hiển thị tên hoặc ảnh cũ của {{name}}."
+      },
+      "whoCanAsk": {
+        "noMatchDetail": "Chỉ có thể thêm những người thuộc nhóm có cả bạn và {{name}}. Những người khác sẽ nhận được tin nhắn riêng nhắc họ hỏi bạn.",
+        "notYet": "Hoàn tất thiết lập trước để chọn những người có thể hỏi {{name}} trong Teams.",
+        "outsiders": "Tất cả những người khác tại {{company}} sẽ nhận được tin nhắn riêng nhắc họ hỏi bạn.",
+        "outsidersUnnamed": "Tất cả những người khác trong công ty bạn sẽ nhận được tin nhắn riêng nhắc họ hỏi bạn.",
+        "place": "các nhóm của {{name}}"
+      }
+    },
+    "workIntro": {
+      "body": "Các bot của bạn có thể tự xử lý công việc code. Việc theo dõi tác vụ cũng là tùy chọn.",
+      "eyebrow": "Mới trong Bots",
+      "openSettings": "Mở cài đặt",
+      "title": "Worker agent của Bots nay là tùy chọn"
     }
   },
   "browser": {
@@ -25588,6 +25631,15 @@
         },
         "project": {
           "folderBody": "Chọn dự án cho workspace này."
+        }
+      },
+      "unifiedSidebar": {
+        "view": {
+          "done": "Xong",
+          "example": "Ví dụ",
+          "threads": "Danh sách agent dạng phẳng",
+          "title": "Chọn chế độ xem thanh bên",
+          "workspaces": "Các agent nhóm theo git worktree"
         }
       }
     },
@@ -26640,7 +26692,7 @@
         "selectedModel": "model đã chọn",
         "sendAgainToTryOnceMore": "Gửi lại tin nhắn để thử thêm lần nữa.",
         "sendToTryAgain": "Gửi tin nhắn để thử lại.",
-        "sessionBackendChanged": "Antigravity hiện đăng nhập theo cách khác, nên chat này tiếp tục trong một cuộc trò chuyện mới có chứa các tin nhắn trước đó.",
+        "sessionBackendChanged": "Chat này tiếp tục trong một cuộc trò chuyện Antigravity mới.",
         "sessionNotRestored": "{{agent}} không thể mở lại phiên trước đó, nên chat này tiếp tục trong một phiên mới. {{agent}} không nhớ các tin nhắn trước đó.",
         "sessionReplacedForMcpServers": "Cuộc trò chuyện đã lưu của chat này có thể có cấu hình server MCP đã cũ, nên chat tiếp tục trong một cuộc trò chuyện mới có chứa các tin nhắn trước đó.",
         "sessionRestoredWithHistory": "{{agent}} không thể mở lại phiên trước đó, nên chat này tiếp tục trong một cuộc trò chuyện mới có chứa các tin nhắn trước đó.",
@@ -26669,7 +26721,10 @@
         "compactionNotEnoughFreed": "Không thể thu gọn ngữ cảnh vì không giải phóng được đủ dung lượng.",
         "compactionTooFewMessages": "Không thể thu gọn ngữ cảnh vì có quá ít tin nhắn trước đó để thu gọn.",
         "contextFull": "Ngữ cảnh đã đầy.",
-        "contextFullNotFreed": "Ngữ cảnh đã đầy và việc thu gọn không giải phóng được đủ dung lượng. Bắt đầu chat mới hoặc rút ngắn các tệp hướng dẫn lớn như CLAUDE.md."
+        "contextFullNotFreed": "Ngữ cảnh đã đầy và việc thu gọn không giải phóng được đủ dung lượng. Bắt đầu chat mới hoặc rút ngắn các tệp hướng dẫn lớn như CLAUDE.md.",
+        "sessionModels": "Các model khả dụng của Antigravity không khớp với cuộc trò chuyện trước đó của chat này, nên chat tiếp tục trong một cuộc trò chuyện mới.",
+        "sessionSignInChanged": "Cài đặt đăng nhập đã thay đổi, nên chat này tiếp tục trong một cuộc trò chuyện Antigravity mới.",
+        "sessionUnreadable": "Orca không thể đọc bản ghi đã lưu của cuộc trò chuyện Antigravity này, nên chat này tiếp tục trong một cuộc trò chuyện mới."
       },
       "fileLinks": {
         "folderUnavailable": "Máy tính này không thể mở thư mục {{value0}}",
@@ -26721,7 +26776,6 @@
         "stopLinkingBareReferences": "Ngừng hiển thị bản xem trước này cho các số như #123"
       },
       "goal": {
-        "attachmentsUnsupported": "Gỡ tệp đính kèm trước khi đặt mục tiêu.",
         "blocked": "Mục tiêu bị chặn",
         "checks_one": "{{count}} lần kiểm tra",
         "checks_other": "{{count}} lần kiểm tra",
@@ -26762,7 +26816,10 @@
         "serverOff": "Server này chưa thể chuyển đổi agent",
         "thisServer": "server này",
         "updateHostToSwitchAgents": "Cần phiên bản mới hơn trên {{host}} để chuyển đổi",
-        "viaCli": "qua CLI"
+        "viaCli": "qua CLI",
+        "clearFailed": "Thao tác chuyển agent đang chờ chưa được hủy.",
+        "clearUnconfirmed": "Orca không thể xác nhận thao tác chuyển agent đang chờ đã được hủy. Kiểm tra lại chat.",
+        "saveFailed": "Không thể lưu thao tác chuyển agent. Thử lại."
       },
       "hostOutage": {
         "connecting": "Đang kết nối với {{distro}}…",
@@ -27319,10 +27376,11 @@
         "unsupported": "Chat này không thể quay lại tin nhắn trước đó.",
         "workspaceBusy": "Một chat khác đang hoạt động trong workspace này. Dừng chat đó trước để khôi phục tệp, hoặc giữ nguyên các thay đổi tệp.",
         "filesPartlyRestored": "Đã quay về điểm trước trong chat, nhưng các tệp trong {{folder}} có thể chỉ được khôi phục một phần. Bản sao lưu các tệp trước đó của bạn được giữ trong {{backupDir}}.",
-        "folderChanged": "Orca không thể xác nhận ký tự ổ đĩa này vẫn trỏ đến thư mục nơi bản chụp nhanh được tạo. Chưa có gì bị thay đổi.",
+        "folderChanged": "Orca không thể xác nhận đường dẫn này vẫn trỏ đến thư mục nơi bản chụp nhanh được tạo. Chưa có gì bị thay đổi.",
         "folderUnverified": "Orca không thể kiểm tra ổ đĩa này trỏ đến đâu. Chưa có gì bị thay đổi. Thử lại. Nếu vẫn gặp lỗi này, khởi động lại hoặc cập nhật Orca.",
-        "unavailableFolderChanged": "Orca không thể xác nhận ký tự ổ đĩa này vẫn trỏ đến thư mục nơi bản snapshot được tạo.",
-        "unavailableFolderUnverified": "Orca không thể kiểm tra ổ đĩa này trỏ đến đâu. Thử lại. Nếu vẫn gặp lỗi này, khởi động lại hoặc cập nhật Orca."
+        "unavailableFolderChanged": "Orca không thể xác nhận đường dẫn này vẫn trỏ đến thư mục nơi bản chụp nhanh được tạo.",
+        "unavailableFolderUnverified": "Orca không thể kiểm tra ổ đĩa này trỏ đến đâu. Thử lại. Nếu vẫn gặp lỗi này, khởi động lại hoặc cập nhật Orca.",
+        "filesKeptAfterRewind": "Một số tệp đã được giữ lại vì Orca không thể xác định liệu chúng đã tồn tại trước tin nhắn này hay chưa."
       },
       "runtime": {
         "readError": "Không thể đọc chat của agent từ môi trường chạy từ xa.",
@@ -27364,7 +27422,8 @@
         "questionUnconfirmed": "{{agent}} không thể xác nhận chat phụ đã nhận được câu hỏi của bạn",
         "questionUnconfirmedDetail": "Kiểm tra chat phụ trước khi hỏi lại. Câu hỏi của bạn vẫn còn trong chat này.",
         "replyRunning": "Khả dụng khi câu trả lời này hoàn tất.",
-        "textOnly": "Chat phụ chỉ nhận văn bản. Gỡ các tệp đính kèm rồi gửi lại."
+        "textOnly": "Chat phụ chỉ nhận văn bản. Gỡ các tệp đính kèm rồi gửi lại.",
+        "pendingSwitch": "Chat phụ sử dụng {{target}}. Chuyển lại hoặc gửi một tin nhắn thông thường để đổi agent trước."
       },
       "signIn": {
         "title": "Đăng nhập vào {{agent}} để bắt đầu chat"
@@ -28457,8 +28516,9 @@
         "equalizeSplits": "Chia đều các khung terminal",
         "equalizeSplitsDescription": "Chia đều không gian trong cùng một hàng hoặc cột khi bạn chia hoặc đóng một khung.",
         "equalizeSplitsFailed": "Không thể tắt tính năng chia đều các khung terminal.",
-        "equalizeSplitsNotice": "Các khung terminal giờ đây được chia đều không gian.",
-        "turnOff": "Tắt"
+        "equalizeSplitsNotice": "Các khung nay chia đều không gian",
+        "turnOff": "Tắt",
+        "equalizeSplitsNoticeBody": "Tách hoặc đóng một khung và các khung còn lại sẽ tự điều chỉnh."
       },
       "TerminalPredictiveEcho": {
         "allRemoteHosts": "Tất cả host từ xa",
@@ -28908,7 +28968,8 @@
             "parakeetV3": "Nhanh. Hỗ trợ {{languages}} ngôn ngữ châu Âu.",
             "senseVoice": "Nhanh. Dành cho tiếng Trung, tiếng Nhật và tiếng Hàn.",
             "whisperTiny": "Dung lượng tải xuống nhỏ nhất. Phù hợp để dùng thử tính năng đọc chính tả.",
-            "whisperTurbo": "Hỗ trợ nhiều ngôn ngữ nhất, khoảng 100 ngôn ngữ. Chạy chậm nếu không có GPU."
+            "whisperTurbo": "Hỗ trợ nhiều ngôn ngữ nhất, khoảng 100 ngôn ngữ. Chạy chậm nếu không có GPU.",
+            "qwen3Asr": "Tự động nhận diện {{languages}} ngôn ngữ, bao gồm tiếng Quảng Đông và tiếng Hindi."
           },
           "cloud": "Đám mây",
           "columnModel": "Model",
@@ -29633,6 +29694,12 @@
         "savedToDownloads": "Đã lưu {{name}} vào Downloads",
         "serverCannotReceive": "Không thể sao chép tệp sang máy tính đang chạy thiết bị này. Không hỗ trợ workspace trên host SSH.",
         "unknownSource": "Kéo các tệp này từ trình khám phá tệp để thêm."
+      }
+    },
+    "dashboard": {
+      "agentRow": {
+        "close": "Đóng",
+        "closeAgent": "Đóng agent"
       }
     }
   },
@@ -30365,44 +30432,6 @@
         "name": "Mức sử dụng"
       }
     },
-    "tiles": {
-      "tile01": {
-        "title": "Điều phối workspace song song"
-      },
-      "tile02": {
-        "title": "Terminal đẳng cấp Ghostty"
-      },
-      "tile03": {
-        "title": "Tích hợp GitHub và Linear trực tiếp"
-      },
-      "tile04": {
-        "title": "Các agent CLI được hỗ trợ"
-      },
-      "tile05": {
-        "title": "Trình duyệt tích hợp + Design Mode"
-      },
-      "tile06": {
-        "title": "Workspace từ xa"
-      },
-      "tile07": {
-        "title": "Trình chỉnh sửa Monaco, kéo vào agent"
-      },
-      "tile08": {
-        "title": "Review trực tiếp, gửi lại cho agent"
-      },
-      "tile09": {
-        "title": "Orca CLI"
-      },
-      "tile10": {
-        "title": "Tối ưu cho bàn phím"
-      },
-      "tile11": {
-        "title": "Theo dõi mức sử dụng và giới hạn tần suất"
-      },
-      "tile12": {
-        "title": "PDF, hình ảnh, CSV, Markdown"
-      }
-    },
     "workflows": {
       "agents": {
         "lede": "Chạy nhiều agent cùng lúc, theo dõi tiến độ và dùng tự động hóa để điều khiển Orca khi cần.",
@@ -30927,7 +30956,9 @@
       "workspaceRename": "Đổi tên worktree",
       "worktreeNavigateDown": "Worktree tiếp theo",
       "worktreeNavigateUp": "Worktree trước",
-      "worktreePalette": "Tìm kiếm mọi thứ"
+      "worktreePalette": "Tìm kiếm mọi thứ",
+      "chatDecreaseEffort": "Giảm mức độ suy luận",
+      "chatIncreaseEffort": "Tăng mức độ suy luận"
     }
   },
   "languages": {
@@ -30985,7 +31016,8 @@
     "switchBack": "Chuyển lại",
     "systemResolved": "{{system}} ({{language}})",
     "turnOnPlugins": "Bật trong Plugins",
-    "yourLanguage": "Ngôn ngữ của bạn"
+    "yourLanguage": "Ngôn ngữ của bạn",
+    "orcaOfficial": "Chính thức từ Orca"
   },
   "localBuild": {
     "cancelButton": "Hủy",
@@ -32001,7 +32033,8 @@
       "titleMatchesOnly": "Không có kết quả khớp toàn văn. Đang hiển thị các phiên có tiêu đề hoặc thông tin phù hợp.",
       "titleOnly": "Tìm kiếm toàn văn đã tắt trên máy tính này, vì vậy chỉ tìm theo tiêu đề phiên.",
       "truncated": "Một số kết quả hoặc đoạn văn bản khớp đã bị giới hạn. Thu hẹp tìm kiếm để có kết quả chính xác hơn.",
-      "unsupportedAgent": "Máy tính này không hỗ trợ tìm kiếm lịch sử cho agent đã chọn. Cập nhật Orca trên máy tính đó hoặc chọn agent khác."
+      "unsupportedAgent": "Máy tính này không hỗ trợ tìm kiếm lịch sử cho agent đã chọn. Cập nhật Orca trên máy tính đó hoặc chọn agent khác.",
+      "listIncomplete": "Danh sách phiên đang tải; kết quả có thể chưa đầy đủ."
     }
   },
   "settings": {
@@ -32726,7 +32759,13 @@
       "unsaved": "Chưa lưu",
       "useTheirs": "Dùng của họ",
       "whoCanAsk": "Ai có thể hỏi {{bot}}",
-      "permissionDefaultTooltipTeamDisabled": "Nhóm của bạn đã tắt {{configured}}, nên bot bắt đầu ở chế độ {{mode}}."
+      "permissionDefaultTooltipTeamDisabled": "Nhóm của bạn đã tắt {{configured}}, nên bot bắt đầu ở chế độ {{mode}}.",
+      "defaultSaveFailed": "Không thể lưu cài đặt này cho các bot của bạn.",
+      "onlyForBot": "Chỉ dành cho {{name}}",
+      "trackTasks": "Theo dõi tác vụ và câu hỏi",
+      "trackTasksDescription": "Các bot liệt kê chúng trong mục Cần bạn và Đang tiến hành. Khi tắt, chúng chỉ hiển thị trong chat.",
+      "useWorkers": "Dùng worker agent",
+      "useWorkersDescription": "Các bot giao công việc code cho các agent khác để có thể chạy nhiều tác vụ cùng lúc. Khi tắt, bot sẽ tự thực hiện."
     },
     "breadcrumb": {
       "back": "Quay lại {{label}}",
@@ -33232,6 +33271,16 @@
           "workspaces": "workspace"
         },
         "title": "Thanh bên hợp nhất"
+      },
+      "newAgentLoader": {
+        "description": "Hiển thị các dấu chấm chuyển động thay vì vòng xoay khi agent đang làm việc.",
+        "kw": {
+          "animation": "hoạt ảnh",
+          "loader": "biểu tượng tải",
+          "spinner": "vòng xoay",
+          "working": "đang làm việc"
+        },
+        "title": "Biểu tượng tải mới cho agent"
       }
     },
     "followSymlinkedDirectories": "Theo liên kết tượng trưng đến thư mục",
@@ -33472,7 +33521,10 @@
       "unlinkTitleIn": "Hủy liên kết {{name}} trong {{workspace}}?",
       "unreachable": "Không thể kết nối với Orca Cloud. Kiểm tra kết nối của bạn rồi thử lại.",
       "waiting": "Đang chờ {{service}}…",
-      "description": "Giúp các bot được chia sẻ với bạn nhận ra bạn trên từng dịch vụ."
+      "description": "Giúp các bot được chia sẻ với bạn nhận ra bạn trên từng dịch vụ.",
+      "linkedOn": "Đã liên kết {{date}}",
+      "unlinkNoteTeams": "Các bot được chia sẻ với bạn sẽ không nhận ra bạn ở đó, và các bot của riêng bạn ở đó sẽ ngừng trả lời cho đến khi bạn đăng nhập lại vào Microsoft.",
+      "unlinkTitleService": "Hủy liên kết {{service}}?"
     },
     "mcp": {
       "claudeWorkspace": "Workspace Claude",
@@ -33734,7 +33786,12 @@
       "yours": "Của bạn"
     },
     "mobile": {
-      "teamDisabledRelay": "Orca Relay đã bị nhóm của bạn tắt. Sử dụng LAN."
+      "teamDisabledRelay": "Orca Relay đã bị nhóm của bạn tắt. Sử dụng LAN.",
+      "viewsBanner": {
+        "body": "Workspace và Bots hiện đã hoạt động trên di động. Luồng sẽ có mặt trong bản cập nhật ứng dụng tiếp theo.",
+        "eta": "Dự kiến {{date}}",
+        "title": "Luồng sắp có mặt trên di động"
+      }
     },
     "navigation": {
       "accounts": {
@@ -34412,7 +34469,7 @@
       "description": "Giữ ít nhất một mục hiển thị.",
       "hide": "Ẩn mục này",
       "intro": {
-        "body": "Chỉ hiển thị những mục bạn dùng: Dự án, Bots hoặc Luồng, một chế độ xem mới.",
+        "body": "Chỉ hiển thị những mục bạn dùng. Thử chế độ xem Luồng mới.",
         "failed": "Không thể lưu cài đặt thanh bên. Thử lại.",
         "keptDescription": "Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt › Giao diện.",
         "keptTitle": "Đã lưu các mục trên thanh bên",
@@ -34423,7 +34480,7 @@
         "previewBody": "Thanh bên cập nhật ngay khi bạn bật hoặc tắt. Quay lại để hoàn tác các thay đổi.",
         "previewTitle": "Chọn các mục của bạn",
         "title": "Tùy chỉnh thanh bên theo ý bạn",
-        "bodyWithoutThreads": "Chỉ hiện các mục bạn sử dụng, gồm Dự án hoặc Bots."
+        "bodyWithoutThreads": "Chỉ hiển thị những mục bạn dùng."
       },
       "open": "Cài đặt thanh bên",
       "title": "Các mục trên thanh bên"
@@ -34632,7 +34689,7 @@
       "noWorkspace": "Không có mục nào đang mở",
       "renameBotPage": "Trang của bot hoặc nhóm không phải là worktree. Để đổi tên, dùng mục Đổi tên trong menu của hàng tương ứng.",
       "renameUnlisted": "Workspace này hiện không được liệt kê trên thanh bên nên không thể đổi tên tại đó.",
-      "projectsHidden": "Hiện Dự án để thấy workspace này"
+      "projectsHidden": "Hiện {{section}} để thấy workspace này"
     },
     "revealFiltered": {
       "cancel": "Giữ bộ lọc",
@@ -34819,7 +34876,23 @@
       "show": "Hiển thị",
       "showThreads": "Luồng",
       "showWorkspaces": "Workspace",
-      "view": "Chế độ xem"
+      "view": "Chế độ xem",
+      "intro": {
+        "backTitle": "Chuyển lại bất cứ lúc nào",
+        "body": "Nhập tác vụ và chọn nơi chạy. Chế độ xem Luồng mới liệt kê các cuộc chat của bạn từ mọi workspace.",
+        "close": "Đóng",
+        "failed": "Không thể lưu thanh bên mới. Thử lại.",
+        "laterTitle": "Thử chế độ xem Luồng bất cứ lúc nào",
+        "otherTask": "Hiển thị số lượng trong giỏ hàng",
+        "otherWorkspace": "cart-badge",
+        "seeThreads": "Hiển thị luồng",
+        "settingPath": "Cài đặt › Thử nghiệm › Thanh bên hợp nhất",
+        "task": "Sửa lỗi thanh toán",
+        "threadsBody": "Tất cả chat của bạn trong một danh sách.",
+        "threadsTitle": "Mới: Chế độ xem Luồng",
+        "title": "Bắt đầu ở bất cứ đâu, theo dõi trong Luồng",
+        "workspace": "checkout-fix"
+      }
     }
   },
   "sidebarPill": {
@@ -34829,8 +34902,7 @@
     "orcaFail": "Orca gặp lỗi",
     "prep": "Đang chuẩn bị…",
     "ready": "Orca đã sẵn sàng",
-    "readyTitle": "Orca v{{v}} đã sẵn sàng",
-    "restart": "Khởi động lại"
+    "readyTitle": "Orca v{{v}} đã sẵn sàng"
   },
   "sourceControl": {
     "actionSaveFailed": "Không thể lưu hành động này. Thử lưu lại trong Cài đặt.",
@@ -35449,8 +35521,6 @@
     },
     "claudeThemeSyncOffer": {
       "accept": "Đồng bộ chủ đề",
-      "accepted": "Đã bật đồng bộ chủ đề Claude Code",
-      "acceptedDescription": "Các phiên Claude Code mới trên máy tính này sử dụng chủ đề Orca của bạn.",
       "decline": "Không, cảm ơn",
       "description": "Claude Code trên máy tính này sẽ sử dụng màu terminal của bạn và cập nhật theo thay đổi chủ đề, kể cả khi ở ngoài Orca. Bạn có thể thay đổi điều này trong Cài đặt.",
       "failed": "Không thể bật đồng bộ chủ đề Claude Code",
@@ -35615,8 +35685,7 @@
     "manualRecoveryBanner": {
       "body": "Orca đã kết nối lại terminal này nhiều lần trong vài phút qua.",
       "title": "Terminal này đã ngừng phản hồi"
-    },
-    "unkeptTerminalsBanner": {}
+    }
   },
   "tray": {
     "activityWaiting": "Orca - có hoạt động đang chờ",
@@ -35736,7 +35805,10 @@
       "waiting": "Orca đang chờ các agent đang hoạt động trước khi khởi động lại."
     },
     "wslMoveInstallHeld": "Một dự án đang được chuyển sang host WSL. Cài đặt bản cập nhật sau khi chuyển xong.",
-    "wslMoveUndoInstallHeld": "Một dự án đang được chuyển về từ host WSL. Cài đặt bản cập nhật sau khi chuyển xong."
+    "wslMoveUndoInstallHeld": "Một dự án đang được chuyển về từ host WSL. Cài đặt bản cập nhật sau khi chuyển xong.",
+    "ready": {
+      "cliBusy": "Đang đợi cập nhật CLI của agent cục bộ hoàn tất"
+    }
   },
   "usage": {
     "failure": {
@@ -36863,7 +36935,32 @@
     "running": "Đang chạy",
     "showMore": "Hiển thị thêm",
     "terminal": "Terminal",
-    "unconfirmed": "Chưa xác nhận"
+    "unconfirmed": "Chưa xác nhận",
+    "deleteCountMenu": "Xóa {{count}} luồng",
+    "deleteMenu": "Xóa luồng",
+    "hostPending": "Đợi Orca xác minh host này, rồi thử lại.",
+    "snooze": {
+      "action": "Tạm ẩn luồng",
+      "forHours_one": "{{count}} giờ",
+      "forHours_other": "{{count}} giờ",
+      "inDays": "sau {{days}} ngày",
+      "inHours": "sau {{hours}} giờ",
+      "inMinutes": "sau {{minutes}} phút",
+      "menu": "Tạm ẩn",
+      "nextWeek": "Tuần sau",
+      "now": "ngay bây giờ",
+      "pick": "Chọn thời gian…",
+      "pickLater": "Chọn thời điểm muộn hơn",
+      "quarterHour": "15 phút",
+      "section": "Đã tạm ẩn",
+      "time": "Giờ",
+      "tomorrow": "Ngày mai",
+      "until": "Tạm ẩn đến",
+      "untilTime": "Tạm ẩn đến {{time}}",
+      "wake": "Hiện lại luồng",
+      "woke": "Đã hiện lại",
+      "wokeFrom": "Đã hiện lại sau khi tạm ẩn"
+    }
   },
   "agentHooks": {
     "copyPath": "Sao chép đường dẫn",
@@ -36984,7 +37081,55 @@
     "useItsBranchHint": "Các commit mới sẽ vào {{branch}}",
     "where": "Vị trí: {{place}}",
     "whereSearch": "Tìm workspace",
-    "whereWithOptions": "Vị trí: {{place}}, đã đặt tùy chọn"
+    "whereWithOptions": "Vị trí: {{place}}, đã đặt tùy chọn",
+    "alwaysStartLast": "Luôn bắt đầu trong workspace gần nhất của bạn?",
+    "alwaysStartNew": "Luôn bắt đầu trong workspace mới?",
+    "chooseDraftHost": "Chọn một host cho bản nháp này trước khi gửi.",
+    "hostChanged": "Host này đã thay đổi. Chọn lại host trước khi gửi.",
+    "hostNeedsProject": "Cần một dự án",
+    "hostUnavailable": "Host này không khả dụng. Chọn một host khác.",
+    "hostUpdate": {
+      "byHand": "Cập nhật thủ công",
+      "chat": "Sẽ mở trong terminal trên {{host}}",
+      "checkFailed": "Không thể kiểm tra bản cập nhật trên {{host}}",
+      "checking": "Đang kiểm tra bản cập nhật trên {{host}}…",
+      "copied": "Đã sao chép",
+      "copyFailed": "Không thể sao chép các bước.",
+      "copySteps": "Sao chép các bước",
+      "details": "Chi tiết",
+      "disconnects_one": "Orca sẽ khởi động lại trên đó, việc này có thể tạm ngắt kết nối {{count}} terminal đang mở.",
+      "disconnects_other": "Orca sẽ khởi động lại trên đó, việc này có thể tạm ngắt kết nối {{count}} terminal đang mở.",
+      "dontSend": "Không gửi",
+      "failed": "Không thể cập nhật Orca trên {{host}}",
+      "first": "Sẽ cập nhật Orca trên {{host}} trước",
+      "firstDisconnects_one": "Có thể ngắt kết nối {{count}} terminal trên {{host}}",
+      "firstDisconnects_other": "Có thể ngắt kết nối {{count}} terminal trên {{host}}",
+      "gettingReady": "Đang chuẩn bị",
+      "hostRestarting": "Đang khởi động lại Orca trên {{host}}",
+      "hostUpdating": "Đang cập nhật Orca trên {{host}}",
+      "notSent": "Orca trên {{host}} đã được cập nhật, nhưng tác vụ của bạn chưa được gửi. Kiểm tra các lựa chọn bên dưới rồi gửi lại.",
+      "restarting": "Đang khởi động lại",
+      "retry": "Thử cập nhật lại",
+      "review": "Cập nhật…",
+      "sendsAfter": "Ở lại đây để gửi ngay khi {{host}} hoạt động trở lại",
+      "showSteps": "Hiển thị các bước",
+      "stepDownload": "Trên {{host}}, mở {{url}}",
+      "stepInstall": "Cài đặt Orca đè lên phiên bản cũ",
+      "stepOpen": "Mở lại Orca",
+      "title": "Cập nhật Orca trên {{host}}",
+      "tooOld": "Orca trên {{host}} quá cũ",
+      "update": "Cập nhật",
+      "updateAndSend": "Cập nhật & gửi",
+      "updateAndStart": "Cập nhật & bắt đầu",
+      "updateAnyway": "Vẫn cập nhật",
+      "updateForChat": "Cập nhật để dùng chat",
+      "updating": "Đang cập nhật",
+      "updatingProgress": "Đang cập nhật {{percent}}%"
+    },
+    "moreProjects": "+{{count}} khác",
+    "newFile": "Tệp mới",
+    "openBrowser": "Mở trình duyệt",
+    "recentPlaces": "Gần đây"
   },
   "wslDriveWorktreeMove": {
     "blocker": {
@@ -37112,5 +37257,13 @@
       "recordsUnreadable": "Orca không thể đọc các bản ghi worktree của repo này tại {{path}}. Đảm bảo có thể truy cập thư mục rồi kiểm tra lại."
     },
     "untitledChat": "Chat chưa có tiêu đề"
+  },
+  "tabMove": {
+    "alreadyOpen": "Tệp này đã mở trong workspace đó.",
+    "busy": "Tab này vẫn đang khởi động. Thử lại sau giây lát.",
+    "failed": "Không thể di chuyển tab sang workspace đó.",
+    "otherHost": "Chỉ có thể di chuyển tab giữa các workspace trên cùng một host.",
+    "stays": "Tab này thuộc về workspace của nó.",
+    "unsaved": "Lưu tệp này trước khi di chuyển sang cửa sổ khác."
   }
 }
