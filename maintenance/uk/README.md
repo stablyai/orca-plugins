@@ -33,3 +33,11 @@ The incremental export has 3,172 rows, including 2,951 protected rows omitted. S
 ## v1.4.326 update
 
 Target caught up directly from v1.4.324. Settled source-identical Astra work is retained; remaining rows use Gemini Neon High in separate translation, blind review, confirmation and risky-reading sessions. Protected rows are excluded before model calls and omitted at assembly using the full v1.4.326 protection inventory. Four compact batches map original source ids back to 35 canonical windows, all strictly checked before the maintained merge. There are 27008 shipped entries; 2991 protected and 5 other keys remain English. Existing artwork, glossary and engine floor are preserved. No local standalone tests or release generation ran; catalog generation and checks run in hosted CI.
+
+## v1.4.327 update
+
+Source: v1.4.327, commit 34283ef696c52425cdcc9b72a966585890ca8aef. Pinned host policy supplies the full protected list, including Muse identity and the worktree context-menu protected key; zero protected keys ship. Two compact unprotected batches received fresh Neon High translation, blind review, confirmation and separate risky reading. All canonical windows passed maintained checks before merge. Current coverage: 27150 of 30244, 3091 protected omissions and 3 other English fallbacks. No local tests or catalog generation ran.
+
+## Threads terminology
+
+Use тред (view title «Треди») for the Orca Threads view and its thread rows, with Ukrainian case and agreement. Messaging threads in Slack, Teams and email use гілка. Use сеанс for session, including session-history and incomplete-list copy. Caller-based correction reviewed and separately confirmed; glossary policy file unchanged.
