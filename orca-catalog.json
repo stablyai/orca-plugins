@@ -4870,6 +4870,30 @@
       ],
       "releases": [
         {
+          "version": "0.1.4",
+          "commit": "ab8ff83a0a3b6ce165653a96f076dd66590d17d0",
+          "contentHash": "dc572bfd3275a0f8f54756a1a2bf1bd2f50c7a7e4f79462fbc1c0a0970cb060f",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Українська",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "uk"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/ukrainian/images/cover.webp",
+              "alt": "Ukrainian language pack artwork showing Укр in an ivory speech tile",
+              "sha256": "e41231e8df88da4e09c205d6d933ad36c8c2006277a16ff0470d67eb1df9e275",
+              "width": 800,
+              "height": 500
+            }
+          },
+          "license": "MIT"
+        },
+        {
           "version": "0.1.3",
           "commit": "6bb4b76d56c2f248bb6789bb6ecd1c030ee85af0",
           "contentHash": "4ce38d671ff95c6ef229b75b822a9b7485ed9fe40634710ec81f95262819894c",
