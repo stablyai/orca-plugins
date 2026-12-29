@@ -4919,8 +4919,8 @@
       "releases": [
         {
           "version": "0.1.5",
-          "commit": "80a2b789458c9690bd889016b2657fe34ad82d79",
-          "contentHash": "baba7a65fde7c82d2079f079db4f1524f1b2a86935d7c3da69faaa106bbd0919",
+          "commit": "3c097404d521e2b82d0e856c0f2462fbe5b106f7",
+          "contentHash": "a26bdd7476dbd8ae24da35c45e6d30006bfe6ea2e7ee455d65d5e43eb9c873dd",
           "execution": "data",
           "minimumOrca": "1.4.246",
           "name": "Українська",
