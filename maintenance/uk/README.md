@@ -1,6 +1,6 @@
 # Ukrainian language pack maintenance
 
-Source: stable Orca v1.4.324, commit d785a30f152398afcc3be6f59f7c3c41b3a38d4c. Translate fresh from English; do not reuse earlier community proposals or the Russian locale.
+Source: stable Orca v1.4.326, commit 27524a42ce82a97ec55cf1ea27f0c7c4179a1dd2. Translate fresh from English; do not reuse earlier community proposals or the Russian locale.
 
 Use the existing sync-language-pack.mjs exporter and merger with locale uk. Export batches of 100 from a clean detached stable checkout; the first build has 29,493 texts in 295 batches. Run pilot batches 1, 100 and 200 before the resumable full run with four jobs. Translation, blind review rating every id, fresh confirmation and a separate caller-based risky reading use Claude claude-opus-5-6 with medium effort, each in a different session. The provider adapter is temporary authoring infrastructure and is not shipped.
 
@@ -29,3 +29,7 @@ The final caller-based retained-English audit confirmed eight further correction
 ## v1.4.324 update
 
 The incremental export has 3,172 rows, including 2,951 protected rows omitted. Separate translation, blind review and risky reading cover the unprotected changes and previous skips. The authoring merge includes 219 reviewed rows and leaves two unprotected rows in English. Current catalog: 26683 entries, 2699854 bytes. One previously protected key remains omitted conservatively even though the new host permits it. Existing translations and glossary policy are preserved.
+
+## v1.4.326 update
+
+Target caught up directly from v1.4.324. Settled source-identical Astra work is retained; remaining rows use Gemini Neon High in separate translation, blind review, confirmation and risky-reading sessions. Protected rows are excluded before model calls and omitted at assembly using the full v1.4.326 protection inventory. Four compact batches map original source ids back to 35 canonical windows, all strictly checked before the maintained merge. There are 27008 shipped entries; 2991 protected and 5 other keys remain English. Existing artwork, glossary and engine floor are preserved. No local standalone tests or release generation ran; catalog generation and checks run in hosted CI.
