@@ -3445,8 +3445,8 @@
       "releases": [
         {
           "version": "1.3.0",
-          "commit": "8447cead2a5820b78db82c92a3fc3ff6e80a5d4d",
-          "contentHash": "21f6008d2f142fc20f88cecdc70fb700b3c262716598c712d7462283994c3d13",
+          "commit": "0bd53745754ae4657ac720d666e0df34de4e944e",
+          "contentHash": "96ea7d0adf5773a2fbd5525dd72dc61b745467620e18a57ad33646e9f3fc5cc5",
           "execution": "data",
           "minimumOrca": "1.4.245",
           "name": "Material Icon Theme for Orca",
