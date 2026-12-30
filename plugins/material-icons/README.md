@@ -30,7 +30,7 @@ Folders are matched by their own name, with an open variant when expanded: `src`
 
 ## Rebuilding
 
-The icon themes are generated from a Material Icon Theme release by [`material-icons-build.py`](https://github.com/brennanb2025/orca-plugins/blob/main/tools/material-icons-build.py), which holds the curated lists of file names and extensions. Version 1.2.0 edited `icons/theme.json` and `icons/theme-light.json` by hand: it added the C++, assembly, object, library and binary mappings and `icons/object.svg`, and removed file names their extension already covers. Carry those changes into the script before rebuilding.
+The icon themes are generated from a Material Icon Theme release by [`material-icons-build.py`](https://github.com/brennanb2025/orca-plugins/blob/main/tools/material-icons-build.py), which holds the curated lists of file names and extensions. Version 1.2.0 edited `icons/theme.json` and `icons/theme-light.json` by hand: it added the C++, assembly, object, library and binary mappings and `icons/object.svg`, and removed file names their extension already covers. Version 1.3.0 adds the Blood drop icon to both themes by hand. Carry those changes into the script before rebuilding.
 
 ## License
 
