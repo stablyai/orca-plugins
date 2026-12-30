@@ -17,7 +17,7 @@ After installing it from **Settings → Plugins**, open **Settings → Appearanc
 
 ## How files are matched
 
-Orca looks up a file's exact name first (`package.json`, `Dockerfile`, `.gitignore`), then its longest known suffix (`.test.ts` before `.ts`). Names are matched without regard to case. Files with no match keep Orca's default file icon. Blood source files (`.blood`) use a red drop icon drawn for this plugin.
+Orca looks up a file's exact name first (`package.json`, `Dockerfile`, `.gitignore`), then its longest known suffix (`.test.ts` before `.ts`). Names are matched without regard to case. Files with no match keep Orca's default file icon.
 
 Folders are matched by their own name, with an open variant when expanded: `src`, `docs`, `test`, `tests`, `scripts`, `public`, `assets`, `components`, `lib`, `config`, `.github`, `node_modules`, `dist`, `build`, `.vscode`, `images`, `packages`, `api` and `utils`. Other folders use the plain folder icon. Folder icons need an Orca release newer than 1.4.245; older releases show the plain folder icon everywhere.
 
@@ -30,8 +30,8 @@ Folders are matched by their own name, with an open variant when expanded: `src`
 
 ## Rebuilding
 
-The icon themes are generated from a Material Icon Theme release by [`material-icons-build.py`](https://github.com/brennanb2025/orca-plugins/blob/main/tools/material-icons-build.py), which holds the curated lists of file names and extensions. Version 1.2.0 added the C++, assembly, object, library and binary mappings and `icons/object.svg` by hand, and removed file names their extension already covers. Version 1.3.0 adds the Blood drop icon to both themes by hand. Carry those changes into the script before rebuilding.
+The icon themes are generated from a Material Icon Theme release by [`material-icons-build.py`](https://github.com/brennanb2025/orca-plugins/blob/main/tools/material-icons-build.py), which holds the curated lists of file names and extensions. Version 1.2.0 edited `icons/theme.json` and `icons/theme-light.json` by hand: it added the C++, assembly, object, library and binary mappings and `icons/object.svg`, and removed file names their extension already covers. Version 1.3.0 adds the Blood drop icon to both themes by hand. Carry those changes into the script before rebuilding.
 
 ## License
 
-An unofficial Orca port of [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme). MIT. Most icons © Material Extensions. The Blood drop icon was drawn for this plugin; see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+An unofficial Orca port of [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme). MIT. Icons © Material Extensions; see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
