@@ -4706,6 +4706,30 @@
       ],
       "releases": [
         {
+          "version": "0.1.8",
+          "commit": "32906dbbd44fa9def6abf1833ed58478fd7768fe",
+          "contentHash": "eefd326f2d4faef01003faac52b12432233c6ddcca731b3ce2ef2164efe06150",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Tiếng Việt",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "vi"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/vietnamese/images/cover.webp",
+              "alt": "Vietnamese language pack artwork showing Việt in an ivory speech tile",
+              "sha256": "401ad2ab510afef470cad95d2cce1e796fc76a9b5f72664f0666045ffdf940be",
+              "width": 800,
+              "height": 500
+            }
+          },
+          "license": "MIT"
+        },
+        {
           "version": "0.1.7",
           "commit": "946a13f1184a91f92ba9c3e7c3232c08efc7a9ef",
           "contentHash": "adb55f14d75c41886639984fcaa9a16e355ec44bc566251bc3c9e66edea5f447",
@@ -5060,6 +5084,30 @@
       ],
       "releases": [
         {
+          "version": "0.1.5",
+          "commit": "89c784fbfb442580673139a3ceb50f14c4b07e28",
+          "contentHash": "aa07e661b6523a914a5cb64760d49e44da2c0faaab0de0fccd65267588567008",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Polski",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "pl"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/polish/images/cover.webp",
+              "alt": "Polish language pack artwork showing Pol in an ivory speech tile",
+              "sha256": "bbc51d48af3b0ddf010d78969a008d8f8ea3105f00a5043ddb2bb128568ad02a",
+              "width": 800,
+              "height": 500
+            }
+          },
+          "license": "MIT"
+        },
+        {
           "version": "0.1.4",
           "commit": "26ed6fc84cbabe3a6d871c0752fca91b3189c0f6",
           "contentHash": "bf3e2d61a8a70d9a7974333d4f2fd42a630acacf7830058106e7ee3beae89a39",
@@ -5178,6 +5226,30 @@
       ],
       "releases": [
         {
+          "version": "0.1.2",
+          "commit": "c561e61a7912d6f8d39dbf5e5a760352e4533ce4",
+          "contentHash": "82ffe15b5b7f4146b08bccbbf3442b28fcd0b5e39cee09a25062f9afb47ba48a",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "ไทย",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "th"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/thai/images/cover.webp",
+              "alt": "Thai language pack artwork showing ไทย in an ivory speech tile",
+              "sha256": "f1fbc6e9e806677289bb01455d7802276ad97dc6b05739270119de6676bd5b5d",
+              "width": 800,
+              "height": 500
+            }
+          },
+          "license": "MIT"
+        },
+        {
           "version": "0.1.1",
           "commit": "112c6577834ad781f29393657e1bef821431e642",
           "contentHash": "953c4d6d3f75098c1136b853de9379c58ccae886ee960e3e72e9d35124957848",
@@ -5241,6 +5313,30 @@
         "official"
       ],
       "releases": [
+        {
+          "version": "0.1.2",
+          "commit": "f2c95ec27e3f6801faaca58dcaad9b7560932c47",
+          "contentHash": "e6464755c487b0cd81e1365cff4a89d2e9d6560444ac290e008834f00641c261",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Bahasa Indonesia",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "id"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/indonesian/images/cover.webp",
+              "alt": "Indonesian language pack artwork showing Ind in an ivory speech tile",
+              "sha256": "72a197f7b69c03624d7108708b112397a4c2e3966f54842eef33f8ae3f05c9b1",
+              "width": 800,
+              "height": 500
+            }
+          },
+          "license": "MIT"
+        },
         {
           "version": "0.1.1",
           "commit": "81956754bc55a051ba13f4d501c492a0f29306d9",
