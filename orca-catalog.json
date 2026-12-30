@@ -1547,41 +1547,6 @@
       ]
     },
     {
-      "id": "stablyai.orca-blood",
-      "source": {
-        "kind": "git",
-        "url": "https://github.com/stablyai/orca-plugins.git",
-        "ref": "main",
-        "path": "plugins/blood"
-      },
-      "description": "Syntax highlighting, comment toggling and bracket matching for Blood source files.",
-      "categories": [
-        "syntax",
-        "official"
-      ],
-      "releases": [
-        {
-          "version": "1.0.0",
-          "commit": "8447cead2a5820b78db82c92a3fc3ff6e80a5d4d",
-          "contentHash": "2d1efaa05d808d7a6f5bd17f122c0b8ea2171c5c1dcb6778a5fb169bedce0a79",
-          "execution": "data",
-          "minimumOrca": "1.4.245",
-          "name": "Blood Syntax",
-          "contributes": [
-            {
-              "kind": "syntaxes",
-              "name": "Blood",
-              "detail": ".blood"
-            }
-          ],
-          "fileTypes": [
-            "blood"
-          ],
-          "license": "MIT"
-        }
-      ]
-    },
-    {
       "id": "stablyai.orca-gleam",
       "source": {
         "kind": "git",
