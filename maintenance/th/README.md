@@ -1,6 +1,6 @@
 # Thai language pack maintenance
 
-Source: stable Orca v1.4.327, commit 34283ef696c52425cdcc9b72a966585890ca8aef. Translate fresh from English; do not reuse earlier community translations.
+Source: stable Orca v1.4.328, commit 4f816346f01766765b7f5898dac160e3fed0160a. Translate fresh from English; do not reuse earlier community translations.
 
 ## Authoring
 
@@ -24,8 +24,8 @@ No artwork, runtime code, built-in locale or layout change is part of this data-
 
 ## Coverage
 
-The v1.4.327 catalog contains 30,244 source entries. This pack ships 27,153 entries and omits all 3,091 protected keys and complete plural families from the pinned host policy. It has 0 unprotected English fallbacks, individually recorded with reasons in source.json.
+The v1.4.328 English catalog contains 30,629 source entries. The pack ships 27,218 entries, omits all 3,409 protected keys and whole plural families, and has 2 unprotected English fallbacks with reasons in source.json.
 
-26,296 values differ from English; 857 intentionally retain product names, code, prescribed technical terms or numeric templates. These source-entry counts are not visible UI coverage. The UTF-8 locale is 3,382,489 bytes (3.226 MiB), below the 5 MiB limit.
+26,357 values differ from English; 861 intentionally retain product names, code, prescribed technical terms or numeric templates. These source-entry counts are not visible UI coverage. The UTF-8 locale is 3,398,614 bytes (3.241 MiB), below 5 MiB.
 
-For this update, carry forward source-identical reviewed translations and retry unprotected fallbacks when unblocked. Build the full protected inventory directly from the pinned host policy, expanding whole plural families; do not rely on export flags alone. agy calls use the existing task-local adapter and shared advisory lock before the maintained call timeout. Publication uses guarded Git Data API UTF-8 blobs, with hosted catalog generation and exact-head CI; no local tests or standalone validators.
+Persist task-local authoring data under ~/Library/Caches/orca-plugin-update/thai-1.4.328/. Rebuilt adapters must pass a small real pilot before the remaining batches. Use the lane-2 Python advisory lock before the maintained call timeout. The current model route is agy gemini-4-neon-high without an --effort flag. Publication uses guarded whole-file UTF-8 Git Data API writes, with hosted catalog production and exact-head CI; no local tests or standalone validators.
