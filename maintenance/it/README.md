@@ -1,6 +1,6 @@
 # Italian language pack maintenance
 
-Source: stable Orca v1.4.327, commit 34283ef696c52425cdcc9b72a966585890ca8aef. Translate fresh from English; do not reuse retired Italian proposals.
+Source: stable Orca v1.4.328, commit 4f816346f01766765b7f5898dac160e3fed0160a. Translate fresh from English; do not reuse retired Italian proposals.
 
 Use `ORCA_DIR` for an isolated trusted validator checkout with installed dependencies and `ORCA_STABLE_DIR` for a clean detached checkout of that source. Export once in batches of 100:
 
@@ -72,3 +72,13 @@ The update includes 173 new texts, 10 changed texts, four previously deferred tr
 Two batches of 100 and 88 went through translation, blind review, fresh confirmation and separate review of sensitive wording. The maintained row and plural checks ran on every rebuilt window before the integrated merge. The glossary, informal tu, engine floor, credits and cover are unchanged.
 
 Use **Conversazioni** for the Threads view and **conversazione** for a single item, with feminine agreement in actions and statuses. This includes the sidebar, mobile announcement and snooze controls. Keep the existing terms for external messaging threads, code review discussions and provider commands. The glossary file is unchanged.
+
+## Routine update for v1.4.328
+
+Version 0.1.8 targets stable Orca v1.4.328. 27,218 of 30,629 English keys ship in Italian (2,029,626 bytes). The full host policy excludes 3,409 keys and one historical holdout remains omitted. The only unprotected fallback is the MCP Apps search keyword.
+
+The update accepts 238 new texts and 10 changed texts. No retries were needed from the previous release. It removes 119 retired entries.
+
+The export contained 3,610 rows. We excluded 3,361 protected rows and reviewed the remaining 249 in batches of 9, 100, 100 and 40. Each batch used separate translation, blind review, fresh confirmation and sensitive-text review sessions. The maintained row and plural checks ran on every batch and all 37 rebuilt windows before the integrated merge. The protected Show app and Extensions labels stay in English when referenced in instructions. The glossary, informal tu address, engine floor, credits and artwork are unchanged.
+
+Retry `components.settings.nativeChat.mcpAppsSearchMcp` in the next export. Confirmation rejected the English plural after the batch had used its repair pass.
