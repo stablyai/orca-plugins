@@ -1,49 +1,21 @@
 {
-  "tag": "v1.4.327",
-  "commit": "34283ef696c52425cdcc9b72a966585890ca8aef",
+  "tag": "v1.4.328",
+  "commit": "4f816346f01766765b7f5898dac160e3fed0160a",
   "counts": {
-    "total": 30244,
-    "catalog": 27147,
-    "protectedOmitted": 3091,
-    "unprotectedSkipped": 6,
-    "exported": 3283,
-    "protectedExcluded": 3087,
-    "unprotectedReviewed": 196,
-    "translated": 190,
-    "changed": 188,
-    "bytes": 2047480,
-    "newTranslated": 171,
+    "total": 30629,
+    "catalog": 27219,
+    "protectedOmitted": 3409,
+    "unprotectedSkipped": 1,
+    "accepted": 254,
+    "bytes": 2057133,
+    "newTranslated": 238,
     "changedTranslated": 10,
-    "retriedOrFamilyTranslated": 9,
-    "retiredCatalog": 28,
-    "polishValues": 25886,
-    "unchangedEnglishValues": 1261,
-    "mib": 1.953
+    "retriedOrFamily": 6
   },
   "skipped": [
     {
-      "key": "bots.teams.howToAsk",
-      "reason": "Preposition mismatch (\"na kanale, w którym\") and slightly stiff phrasing (\"jest obecny\"); \"w kanale, w którym się znajduje\" keeps prepositions consistent and sounds natural in Polish Microsoft Teams usage."
-    },
-    {
-      "key": "wslDriveWorktreeMove.card.text_one",
-      "reason": "Whole unresolved plural family"
-    },
-    {
-      "key": "wslDriveWorktreeMove.card.text_other",
-      "reason": "Whole unresolved plural family"
-    },
-    {
-      "key": "wslDriveWorktreeMove.card.onWindowsGit_one",
-      "reason": "Whole unresolved plural family"
-    },
-    {
-      "key": "wslDriveWorktreeMove.card.onWindowsGit_other",
-      "reason": "Whole unresolved plural family"
-    },
-    {
-      "key": "startPage.hostUpdate.updateForChat",
-      "reason": "In StartPageHostUpdateLine.tsx, this inline button sits next to 'Opens in a terminal on {{host}}' and updates Orca on the remote host so chat becomes supported rather than toggling or opening a chat; 'aby włączyć czat' sounds like turning on or launching chat, whereas 'aby używać czatu' accurately matches 'Update for chat' and what the action does."
+      "key": "auto.components.NativeChatResumeToast.dismiss",
+      "reason": "fresh correction not confirmed"
     }
   ]
 }
