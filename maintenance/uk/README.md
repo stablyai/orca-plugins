@@ -41,3 +41,7 @@ Source: v1.4.327, commit 34283ef696c52425cdcc9b72a966585890ca8aef. Pinned host p
 ## Threads terminology
 
 Use тред (view title «Треди») for the Orca Threads view and its thread rows, with Ukrainian case and agreement. Messaging threads in Slack, Teams and email use гілка. Use сеанс for session, including session-history and incomplete-list copy. Caller-based correction reviewed and separately confirmed; glossary policy file unchanged.
+
+## v1.4.328 update
+
+Source: v1.4.328, commit 4f816346f01766765b7f5898dac160e3fed0160a. Full pinned host policy supplies 3409 protected omissions; zero protected keys ship. Four compact batches cover 252 unprotected new, changed and retried rows, with independent translation, blind review, fresh confirmation and separate risky reading, followed by a caller/glossary correction pass. Protected button names stay English in help text when the buttons stay English. All 37 rebuilt canonical windows pass the unchanged maintained row and plural checks before merge. Current coverage: 27216 of 30629 source keys; 4 unprotected English fallbacks are recorded for retry. Technical argument tokens remain exact. Existing Chat UI terminology, glossary, register, count-neutral plurals, engine floor, artwork and contributor credit are preserved. No local tests, standalone validators or catalog generation ran; release metadata is generated in hosted CI.
