@@ -31,6 +31,7 @@ Plugins.
 | Orca Minimal Icons | `plugins/minimal-icons` | A monochrome file icon theme |
 | Solarized Terminal | `plugins/solarized-terminal` | Solarized Dark terminal colors |
 | Gleam Language | `plugins/gleam` | Highlighting for `.gleam` files |
+| Blood Syntax | `plugins/blood` | Highlighting for `.blood` files |
 | Prisma Syntax | `plugins/prisma` | Prisma-aware highlighting for `.prisma` files |
 | VHDL Syntax | `plugins/vhdl` | Highlighting for `.vhd`, `.vhdl`, `.vho` and `.vht` files |
 | VCL Syntax | `plugins/vcl` | Highlighting for Varnish and Fastly `.vcl` files |

@@ -259,6 +259,7 @@
   "zig": "icons/zig.svg",
   "nim": "icons/nim.svg",
   "gleam": "icons/gleam.svg",
+  "blood": "icons/blood.svg",
   "sol": "icons/solidity.svg",
   "nix": "icons/nix.svg",
   "txt": "icons/document.svg",
