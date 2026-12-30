@@ -1,10 +1,10 @@
 # Polish language pack maintenance
 
-Source: stable Orca v1.4.327, commit 34283ef696c52425cdcc9b72a966585890ca8aef.
+Source: stable Orca v1.4.328, commit 4f816346f01766765b7f5898dac160e3fed0160a.
 
 ## Current coverage
 
-The pack contains 27,147 of 30,244 source keys (2,047,480 bytes / 1.953 MiB), with 3,091 protected host-policy keys physically omitted and six unprotected English fallbacks listed with reasons in source.json. This update accepts 171 new, ten changed and nine retried or related-family rows; 28 retired catalog keys were removed.
+The pack contains 27,219 of 30,629 source keys (2,057,133 bytes), with 3,409 protected host-policy keys omitted and one unresolved English fallback listed in source.json. A ten-row pilot completed every language stage before the remainder.
 
 Translation, blind review, fresh confirmation and separate risky reading use distinct agy gemini-4-neon-high sessions, sequentially under the coordinator-approved shared lock. Protected keys and whole plural families come from the pinned host policy. Original ids and maintained prompts/checks are preserved in the temporary, uncommitted compact orchestrator. Integrated checks run per batch and rebuilt original source window before the unchanged merge. Unconfirmed rows remain English; no model output is edited to pass checks.
 
