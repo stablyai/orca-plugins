@@ -4848,6 +4848,30 @@
       ],
       "releases": [
         {
+          "version": "0.1.8",
+          "commit": "4aef43dbe07d9fb34121cedee3dddb8c38817bdb",
+          "contentHash": "8d106d097284c8f2d44f36a7f9a8755092f879ccdc6cca93c9b8a03405d8bd82",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Italiano",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "it"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/italian/images/cover.webp",
+              "alt": "Italian language pack artwork showing Ita in an ivory speech tile",
+              "sha256": "452a70f28426d5bbe6519419ae7c83c9914d0cb46cfcb9397562fc3d3763752f",
+              "width": 800,
+              "height": 500
+            }
+          },
+          "license": "MIT"
+        },
+        {
           "version": "0.1.7",
           "commit": "ba4bc33d3e5eee339c6d083aa4fb8eb810e2cc9f",
           "contentHash": "dd7ddd237113e4159b90aad16c5263867ce4645a30a308cccb100d0a6c9ed8d3",
