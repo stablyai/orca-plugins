@@ -1,19 +1,24 @@
 {
-  "tag": "v1.4.327",
-  "commit": "34283ef696c52425cdcc9b72a966585890ca8aef",
+  "tag": "v1.4.328",
+  "commit": "4f816346f01766765b7f5898dac160e3fed0160a",
   "counts": {
-    "total": 30244,
-    "catalog": 27153,
-    "skipped": 3091,
-    "protectedSource": 3091,
+    "total": 30629,
+    "catalog": 27219,
+    "skipped": 3410,
+    "protectedSource": 3409,
     "protectedInCatalog": 0,
-    "protectedOmitted": 3091,
-    "protectedFamilyOmitted": 3091,
-    "unprotectedSkipped": 0,
-    "indonesianValues": 25912,
-    "unchangedEnglishValues": 1241,
-    "bytes": 1977717,
-    "mib": 1.886
+    "protectedOmitted": 3409,
+    "protectedFamilyOmitted": 3409,
+    "unprotectedSkipped": 1,
+    "indonesianValues": 25971,
+    "unchangedEnglishValues": 1248,
+    "bytes": 1985553,
+    "mib": 1.894
   },
-  "skipped": []
+  "skipped": [
+    {
+      "key": "components.settings.nativeChat.mcpAppsCopy",
+      "reason": "Left the UI button label \"Show app\" untranslated in English, whereas the actual button (`components.native-chat.mcpApp.show` in NativeChatMcpAppToggles.tsx / NativeChatMcpAppFrame.tsx) is localized and should be rendered as \"Tampilkan aplikasi\" (consistent with rows 2476–2477)."
+    }
+  ]
 }
