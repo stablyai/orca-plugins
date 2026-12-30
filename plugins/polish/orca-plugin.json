@@ -3,7 +3,7 @@
   "id": "polish",
   "publisher": "stablyai",
   "name": "Polski",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Official Polish interface translations for Orca.",
   "execution": "data",
   "license": "MIT",
