@@ -5311,6 +5311,30 @@
       ],
       "releases": [
         {
+          "version": "0.1.3",
+          "commit": "ed8a2fd7232b6608dc835eda87e3af7da0bd1076",
+          "contentHash": "40841f0f5eff78c53d01e7bce1c8fb8b3e258141f743566ffb232c1b41d5a58a",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "ไทย",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "th"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/thai/images/cover.webp",
+              "alt": "Thai language pack artwork showing ไทย in an ivory speech tile",
+              "sha256": "f1fbc6e9e806677289bb01455d7802276ad97dc6b05739270119de6676bd5b5d",
+              "width": 800,
+              "height": 500
+            }
+          },
+          "license": "MIT"
+        },
+        {
           "version": "0.1.2",
           "commit": "c561e61a7912d6f8d39dbf5e5a760352e4533ce4",
           "contentHash": "82ffe15b5b7f4146b08bccbbf3442b28fcd0b5e39cee09a25062f9afb47ba48a",
