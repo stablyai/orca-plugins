@@ -82,3 +82,13 @@ The update accepts 238 new texts and 10 changed texts. No retries were needed fr
 The export contained 3,610 rows. We excluded 3,361 protected rows and reviewed the remaining 249 in batches of 9, 100, 100 and 40. Each batch used separate translation, blind review, fresh confirmation and sensitive-text review sessions. The maintained row and plural checks ran on every batch and all 37 rebuilt windows before the integrated merge. The protected Show app and Extensions labels stay in English when referenced in instructions. The glossary, informal tu address, engine floor, credits and artwork are unchanged.
 
 Retry `components.settings.nativeChat.mcpAppsSearchMcp` in the next export. Confirmation rejected the English plural after the batch had used its repair pass.
+
+## Routine update for v1.4.329
+
+Version 0.1.9 targets stable Orca v1.4.329. 27,246 of 30,673 English keys ship in Italian (2,032,223 bytes). The full host policy excludes 3,414 keys (removing 11 newly protected keys) and 12 historical holdouts remain omitted. The only unprotected fallback is `settings.automaticUpdates.serverDescription`.
+
+The update accepts 105 new texts, 58 changed texts and 1 retry (`components.settings.nativeChat.mcpAppsSearchMcp`). It removes 67 retired shipped entries.
+
+The export contained 3,580 rows. We excluded 3,415 protected rows and reviewed the remaining 165 in batches of 10, 100 and 55. Each batch used separate translation, blind review, fresh confirmation and sensitive-text review sessions, followed by batch 002's single repair pass and focused alignment passes for the protected `Exported file` label, pack Settings/UI labels and unified `Accesso CLI di {{agent}}` wording. The maintained row and plural checks ran on every batch and all 36 rebuilt windows before the integrated merge. The glossary, informal tu address, engine floor, credits and artwork are unchanged.
+
+Retry `settings.automaticUpdates.serverDescription` in the next export. Fresh confirmation rejected the omitted remote-host reference after batch 003 had already used its single repair pass.
