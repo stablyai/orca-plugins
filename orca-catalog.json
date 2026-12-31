@@ -4743,6 +4743,30 @@
       ],
       "releases": [
         {
+          "version": "0.1.9",
+          "commit": "5824dac25341ac9caa1012dac373c709d847fbc4",
+          "contentHash": "fbbddbd3a1995609cfc5faa7874cc5d72631fa0e9415eea0a97407eab4046178",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Tiếng Việt",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "vi"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/vietnamese/images/cover.webp",
+              "alt": "Vietnamese language pack artwork showing Việt in an ivory speech tile",
+              "sha256": "401ad2ab510afef470cad95d2cce1e796fc76a9b5f72664f0666045ffdf940be",
+              "width": 800,
+              "height": 500
+            }
+          },
+          "license": "MIT"
+        },
+        {
           "version": "0.1.8",
           "commit": "32906dbbd44fa9def6abf1833ed58478fd7768fe",
           "contentHash": "eefd326f2d4faef01003faac52b12432233c6ddcca731b3ce2ef2164efe06150",
