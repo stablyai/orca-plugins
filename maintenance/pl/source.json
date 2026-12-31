@@ -1,21 +1,30 @@
 {
-  "tag": "v1.4.328",
-  "commit": "4f816346f01766765b7f5898dac160e3fed0160a",
+  "tag": "v1.4.329",
+  "commit": "5295be1d143c49f3fa2756b27820b05b69a9fdff",
   "counts": {
-    "total": 30629,
-    "catalog": 27219,
-    "protectedOmitted": 3409,
-    "unprotectedSkipped": 1,
-    "accepted": 254,
-    "bytes": 2057133,
-    "newTranslated": 238,
-    "changedTranslated": 10,
-    "retriedOrFamily": 6
+    "total": 30673,
+    "catalog": 27256,
+    "protectedOmitted": 3414,
+    "unprotectedSkipped": 3,
+    "accepted": 174,
+    "bytes": 2060275,
+    "newTranslated": 105,
+    "changedTranslated": 56,
+    "retriedOrFamily": 12,
+    "unchangedFix": 1
   },
   "skipped": [
     {
-      "key": "auto.components.NativeChatResumeToast.dismiss",
+      "key": "accounts.claude.systemDefaultIsSaved",
+      "reason": "In Polish, 'logowanie' refers to the act of signing in, so 'skopiować tam to logowanie' and 'Twoje logowanie' are awkward calques of 'copy that login'/'your own login'. Use idiomatic 'te dane logowania' / 'Twoje dane logowania' while keeping the consistent UI label „Logowanie Claude CLI”."
+    },
+    {
+      "key": "bots.notices.chatStopped",
       "reason": "fresh correction not confirmed"
+    },
+    {
+      "key": "bots.discord.connection.removeSharedNote",
+      "reason": "In Settings › Bots › Discord (DiscordAccountSettings.tsx), the action disconnects the Discord server ('Disconnect {{server}}?'), not the user's Orca account. 'rozłącz je' uses neuter 'je' pointing to 'Twoje konto' (and 'rozłącz' instead of 'odłącz'), making 'jeśli nie korzysta z niego żaden inny komputer' read as disconnecting the account. Also 'osoby ... zostaną wyczyszczone' is an awkward calque of 'cleared'. Change to 'lista przypisanych tu osób i ról z Discorda zostanie wyczyszczona' and 'odłącz ten serwer'."
     }
   ]
 }
