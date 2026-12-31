@@ -3,7 +3,7 @@
   "id": "ukrainian",
   "publisher": "stablyai",
   "name": "Українська",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Official Ukrainian interface translations for Orca.",
   "execution": "data",
   "license": "MIT",
