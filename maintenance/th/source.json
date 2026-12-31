@@ -1,28 +1,24 @@
 {
-  "tag": "v1.4.328",
-  "commit": "4f816346f01766765b7f5898dac160e3fed0160a",
+  "tag": "v1.4.329",
+  "commit": "5295be1d143c49f3fa2756b27820b05b69a9fdff",
   "counts": {
-    "total": 30629,
-    "catalog": 27218,
-    "skipped": 3411,
-    "protectedSource": 3409,
+    "total": 30673,
+    "catalog": 27258,
+    "skipped": 3415,
+    "protectedSource": 3414,
     "protectedInCatalog": 0,
-    "protectedOmitted": 3409,
-    "protectedFamilyOmitted": 3409,
-    "unprotectedSkipped": 2,
-    "thaiValues": 26357,
-    "unchangedEnglishValues": 861,
-    "bytes": 3398614,
-    "mib": 3.241
+    "protectedOmitted": 3414,
+    "protectedFamilyOmitted": 3414,
+    "unprotectedSkipped": 1,
+    "thaiValues": 26395,
+    "unchangedEnglishValues": 863,
+    "bytes": 3403033,
+    "mib": 3.245
   },
   "skipped": [
     {
-      "key": "bots.pluginChat.howToAsk",
-      "reason": "\"ตอบกลับข้อความนั้น\" (\"reply to that message\") drops \"its\" and ambiguously refers back to the user's own DM (\"ข้อความส่วนตัว\") instead of the bot's messages, which is important in group chats where replying to the bot's messages continues the conversation. Clarify \"its messages\" as \"ข้อความของ bot\" (keeping \"bot\" in English per glossary) while preserving <code>{{handle}}</code>."
-    },
-    {
-      "key": "hostCopy.branchCheckedOutElsewhere",
-      "reason": "Omitting 'its' ('ของพื้นที่ทำงานนั้น') makes 'สลับ branch ในเทอร์มินัล' ambiguous as if switching the current workspace's branch instead of switching the branch in the workspace at {{path}} that currently holds the checkout."
+      "key": "components.native-chat.failureWords.codexSystemHomeMissing",
+      "reason": "Awkward calque and modifier ambiguity in \"โดยใช้การติดตั้ง Codex ที่รองรับชุดเดียวกัน\": \"การติดตั้ง\" refers to the act of installing rather than the installed Codex binary/copy, mismatches the classifier \"ชุดเดียวกัน\", and placing \"ชุดเดียวกัน\" immediately after transitive \"ที่รองรับ\" creates a garden-path parse (\"supports the same set\"). Reword to \"โดยใช้ Codex ชุดเดียวกันที่ติดตั้งไว้และได้รับการรองรับ\" while preserving the consistent CLI login phrasing (\"การลงชื่อเข้าใช้ Codex CLI\"), HOME, `~/.codex`, and the exact backticked shell command."
     }
   ]
 }
