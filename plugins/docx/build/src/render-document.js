@@ -80,6 +80,19 @@ export function hasMarkup(parsed) {
   return false
 }
 
+/** docx-preview lays a linked style over the style's own formatting, and inherits fully only from styles listed earlier. */
+function resolvableStyles(styles) {
+  const byId = new Map(styles.map((style) => [style.id, style]))
+  const ordered = new Set()
+  for (const first of [...styles.filter((style) => style.isDefault), ...styles]) {
+    const chain = new Set()
+    for (let style = first; style && !ordered.has(style) && !chain.has(style); style = style.basedOn && byId.get(style.basedOn)) chain.add(style)
+    for (const style of [...chain].reverse()) ordered.add(style)
+  }
+  for (const style of ordered) style.linked = null
+  return [...ordered]
+}
+
 /**
  * Renders the document's nodes; `markup` shows tracked changes and comments as Word's
  * "All Markup" view does, otherwise the document reads as if every change was accepted.
@@ -87,6 +100,7 @@ export function hasMarkup(parsed) {
 export async function renderNodes(bytes, { markup = false } = {}) {
   const options = { ...OPTIONS, renderComments: markup, renderChanges: markup }
   const parsed = await parseAsync(bytes, options)
+  if (parsed.stylesPart) parsed.stylesPart.styles = resolvableStyles(parsed.stylesPart.styles)
   // Why: the highlight registry is the frame's; a previous render's comment ranges would linger.
   globalThis.CSS?.highlights?.delete(COMMENT_HIGHLIGHT)
   const nodes = sanitizeNodes(await renderDocument(parsed, options))

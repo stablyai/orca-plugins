@@ -2800,6 +2800,37 @@
       ],
       "releases": [
         {
+          "version": "2.0.2",
+          "commit": "898692fb884c73d14a2e948402947257015c67c0",
+          "contentHash": "a081b49cb3d20506a4cb09150d3a5080fe0aa85472826183c050e5578273af6e",
+          "execution": "sandboxed-ui",
+          "minimumOrca": "1.4.248",
+          "name": "Word Document Viewer",
+          "contributes": [
+            {
+              "kind": "customEditors",
+              "name": "Word Preview",
+              "detail": ".docx"
+            }
+          ],
+          "fileTypes": [
+            "docx"
+          ],
+          "editorFileTypes": [
+            "docx"
+          ],
+          "license": "MIT",
+          "images": {
+            "cover": {
+              "path": "assets/orca-docx/cover.jpg",
+              "alt": "Illustration of a document preview and blue document icon",
+              "sha256": "6c183bc8a56414e8bda11f9e3ea1393979165077776dfd3a279a00f80ffb50a1",
+              "width": 1586,
+              "height": 992
+            }
+          }
+        },
+        {
           "version": "2.0.1",
           "commit": "e8d9d3e74dc97f60357c94e42039ccf8f5252618",
           "contentHash": "c4590340c2e262fc0d41446b801ccfecbf5d03f4b8fadbb1bb103c0cd2eb9383",
