@@ -1,24 +1,24 @@
 {
-  "tag": "v1.4.329",
-  "commit": "5295be1d143c49f3fa2756b27820b05b69a9fdff",
+  "tag": "v1.4.330",
+  "commit": "7ab6a84d2861e2ce12952b36a4c42b488b8d8674",
   "counts": {
-    "total": 30673,
-    "catalog": 27258,
-    "skipped": 3415,
-    "protectedSource": 3414,
+    "total": 31071,
+    "catalog": 27543,
+    "skipped": 3528,
+    "protectedSource": 3527,
     "protectedInCatalog": 0,
-    "protectedOmitted": 3414,
-    "protectedFamilyOmitted": 3414,
+    "protectedOmitted": 3527,
+    "protectedFamilyOmitted": 3527,
     "unprotectedSkipped": 1,
-    "thaiValues": 26395,
-    "unchangedEnglishValues": 863,
-    "bytes": 3403033,
-    "mib": 3.245
+    "thaiValues": 26681,
+    "unchangedEnglishValues": 862,
+    "bytes": 3452195,
+    "mib": 3.292
   },
   "skipped": [
     {
-      "key": "components.native-chat.failureWords.codexSystemHomeMissing",
-      "reason": "Awkward calque and modifier ambiguity in \"โดยใช้การติดตั้ง Codex ที่รองรับชุดเดียวกัน\": \"การติดตั้ง\" refers to the act of installing rather than the installed Codex binary/copy, mismatches the classifier \"ชุดเดียวกัน\", and placing \"ชุดเดียวกัน\" immediately after transitive \"ที่รองรับ\" creates a garden-path parse (\"supports the same set\"). Reword to \"โดยใช้ Codex ชุดเดียวกันที่ติดตั้งไว้และได้รับการรองรับ\" while preserving the consistent CLI login phrasing (\"การลงชื่อเข้าใช้ Codex CLI\"), HOME, `~/.codex`, and the exact backticked shell command."
+      "key": "bots.wish.todayFor",
+      "reason": "Without a clause delimiter, '{{file}} ปัจจุบัน อนุมัติให้ {{name}}' runs together so 'ปัจจุบัน อนุมัติให้ {{name}}' reads like a present-tense predicate ('currently approves/grants access for {{name}}') rather than a diff caption for the current file state from {{name}}'s previously approved request—especially on mobile where MobileBotWishCard hides card.sentence when today is present. Adding parentheses and 'อนุมัติตามคำขอของ {{name}}' cleanly separates the current file state from the approved-request attribution while keeping both placeholders exact and preserving the accurate 'ปัจจุบัน' rendering for idiomatic 'today'."
     }
   ]
 }
