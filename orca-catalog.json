@@ -3743,8 +3743,8 @@
       "releases": [
         {
           "version": "1.1.0",
-          "commit": "48b4aaf5a3e5534a97d0d34e7a653da14bb43aa2",
-          "contentHash": "4b30949065f38d894997c0aa47ad048ab1c5b62ad0f10b697ea60e4ce88f581a",
+          "commit": "5a4af45ca11ba5b6c35ff822499adef5c1278c14",
+          "contentHash": "78ffe45de9356338529b29f88996ff18cbbc152107fa313e656b0e550cb8b50e",
           "execution": "trusted-worker",
           "minimumOrca": "1.4.330",
           "name": "Bot Calendar",
@@ -3763,7 +3763,7 @@
             "cover": {
               "path": "plugins/bot-calendar/images/cover.png",
               "alt": "Eight of Orca's bot mascots looking over a week in Bot Calendar: a usage limit that stopped five bots, and a few jobs on each day. Sample data.",
-              "sha256": "352902dd723245839aff5dcacb197f1a6b58256cb1839fda18a49747b4594cd4",
+              "sha256": "0c7ad1bcb8d847d0ee13d970728ff2eea607e111df07baa5cbcf86209a135c7e",
               "width": 1600,
               "height": 1000
             },
@@ -3771,14 +3771,14 @@
               {
                 "path": "plugins/bot-calendar/images/week.png",
                 "alt": "A week in light theme: failures at the top of Monday and Tuesday, jobs with their bots' pictures on each day, and a line counting the routine jobs. Sample data.",
-                "sha256": "38471867880efdbe6278522415f725152326bef5a6d041bb6c80db4fdcfbaafb",
+                "sha256": "6a110b4ba31f9f470be6bf760e3f14d82dc6898962698ea93976a1f7fdc8ddf3",
                 "width": 1600,
                 "height": 1000
               },
               {
                 "path": "plugins/bot-calendar/images/details.png",
                 "alt": "In dark theme, the five jobs a usage limit stopped: two haven't worked since, three work again. Each has a Pause button. Sample data.",
-                "sha256": "1f2f54aef865b4946d283d0ba459233a8a1dc11dfa4a2341f79424d9027f0eda",
+                "sha256": "086882871eed52dd3880bc8ed3883548eac14efd6ba0c82e56d12ef8e0ba122d",
                 "width": 1600,
                 "height": 1000
               }
