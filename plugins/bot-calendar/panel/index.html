@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bot Calendar</title>
+    <link rel="stylesheet" href="calendar.css" />
+    <link rel="modulepreload" href="schedule.js" />
+    <link rel="modulepreload" href="week.js" />
+    <link rel="modulepreload" href="store.js" />
+    <link rel="modulepreload" href="pictures.js" />
+    <script type="module" src="calendar.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1 id="title"></h1>
+      <nav aria-label="Week">
+        <button id="previous" class="icon" aria-label="Previous week"><svg viewBox="0 0 16 16"><path d="m10 3-5 5 5 5" /></svg></button>
+        <button id="today" class="text">Today</button>
+        <button id="next" class="icon" aria-label="Next week"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" /></svg></button>
+      </nav>
+      <p id="status" role="status"></p>
+      <div id="faces" role="group" aria-label="Show only these bots"></div>
+    </header>
+    <main id="calendar" tabindex="-1"></main>
+    <p id="empty" hidden><b>Nothing scheduled yet</b>Ask a bot to do something on a schedule, and it shows up here.</p>
+    <div id="details" popover role="dialog" aria-label="Runs"></div>
+  </body>
+</html>

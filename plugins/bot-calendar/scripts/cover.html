@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- The listing's cover: bots, as Orca draws them, looking over the real page (images/week.png). See README. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bot Calendar cover</title>
+    <style>
+      body { position: relative; display: flow-root; width: 1600px; height: 1000px; margin: 0; overflow: hidden; background: radial-gradient(1100px 620px at 50% 44%, #2c5c94, transparent), linear-gradient(#10203c, #17345c); color: #fff; font-family: Geist, system-ui, sans-serif; }
+      h1 { margin: 84px 0 0; text-align: center; font-size: 100px; font-weight: 650; line-height: 1; letter-spacing: -0.04em; }
+      .bots { position: absolute; left: 50%; top: 254px; display: flex; gap: 14px; translate: -50% 0; }
+      .bots img { width: 156px; height: 156px; border-radius: 40px; background: var(--tile); translate: 0 var(--y, 0); rotate: var(--r, 0deg); box-shadow: 0 18px 40px rgb(4 12 28 / 0.35); }
+      .page { position: absolute; left: 80px; top: 376px; display: block; width: 1440px; border-radius: 24px 24px 0 0; box-shadow: 0 -10px 70px rgb(4 12 28 / 0.45); }
+    </style>
+  </head>
+  <body>
+    <h1>Bot Calendar</h1>
+    <div class="bots">
+      <img src="../panel/mascots/O1.webp" alt="" style="--tile: #b5e3d8; --y: 14px; --r: -5deg" />
+      <img src="../panel/mascots/M1.webp" alt="" style="--tile: #f6e3a1; --y: -4px; --r: 3deg" />
+      <img src="../panel/mascots/D1.webp" alt="" style="--tile: #c9b8e8; --y: 10px; --r: -2deg" />
+      <img src="../panel/mascots/A1.webp" alt="" style="--tile: #b3dbf4; --y: -12px; --r: 2deg" />
+      <img src="../panel/mascots/J1.webp" alt="" style="--tile: #f8cfa8; --y: 6px; --r: -3deg" />
+      <img src="../panel/mascots/R3.webp" alt="" style="--tile: #c5dfb5; --y: -8px; --r: 4deg" />
+      <img src="../panel/mascots/P3.webp" alt="" style="--tile: #f4c4cf; --y: 12px; --r: -2deg" />
+      <img src="../panel/mascots/T1.webp" alt="" style="--tile: #ffffff; --y: 0px; --r: 5deg" />
+    </div>
+    <img class="page" src="../images/week.png" alt="" />
+  </body>
+</html>
