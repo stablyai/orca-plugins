@@ -3785,26 +3785,6 @@
             ]
           },
           "license": "MIT"
-        },
-        {
-          "version": "1.0.0",
-          "commit": "a5c395fee5c6a5150e3d41e7f1a736d584cfd829",
-          "contentHash": "f26f6b813370ae2dcf0b70628575a2cd22b0ba2f3bc3c176e31f8cfbcd2408e3",
-          "execution": "trusted-worker",
-          "minimumOrca": "1.4.330",
-          "name": "Bot Calendar",
-          "contributes": [
-            {
-              "kind": "panels",
-              "name": "Bot Calendar",
-              "detail": "page"
-            }
-          ],
-          "capabilities": [
-            "automation:read",
-            "automation:write"
-          ],
-          "license": "MIT"
         }
       ]
     },
