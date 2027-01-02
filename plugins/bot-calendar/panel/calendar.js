@@ -3,7 +3,7 @@
 import { createPictures } from './pictures.js'
 import { calendarFor } from './schedule.js'
 import { createStore } from './store.js'
-import { buildWeek, DAYS, kindOf, ownerOf, weekDays } from './week.js'
+import { buildWeek, DAYS, isProblem, kindOf, ownerOf, weekDays } from './week.js'
 
 const REFRESH_MS = 60_000
 const LISTS_MS = 5 * REFRESH_MS
@@ -54,10 +54,28 @@ const KINDS = { done: 'Done', failed: 'Failed', missed: 'Missed', running: 'Runn
 const causeOf = ({ kind, error }) =>
   /usage limit/i.test(error ?? '') ? 'Hit a usage limit' : error || (kind === 'missed' ? 'Missed' : 'Failed')
 
+const list = new Intl.ListFormat(locale, { type: 'conjunction' })
+
+/** When a job runs on a day, as a person would say it: "Every hour", "9:00 AM and 5:00 PM". */
+function whenText(times) {
+  if (times.length <= 3) return list.format(times.map(clock))
+  const minutes = Math.round((times[1] - times[0]) / 60_000)
+  const isEven = times.every((time, i) => !i || Math.round((time - times[i - 1]) / 60_000) === minutes)
+  if (!isEven) return `${times.length} times, ${clock(times[0])} to ${clock(times.at(-1))}`
+  if (minutes < 60) return `Every ${minutes} minutes`
+  return minutes === 60 ? 'Every hour' : minutes % 60 ? `${times.length} times a day` : `Every ${minutes / 60} hours`
+}
+
 function dayName(time) {
   const today = local.startOfDay(Date.now())
   const near = { [local.addDays(today, -1)]: 'Yesterday', [today]: 'Today', [local.addDays(today, 1)]: 'Tomorrow' }
   return near[local.startOfDay(time)] ?? fullDay(time)
+}
+
+/** The day inside a sentence: "jobs tomorrow", "jobs on Monday, January 4". */
+function onDay(time) {
+  const name = dayName(time)
+  return name === fullDay(time) ? `on ${name}` : name.toLowerCase()
 }
 
 // ---- State
@@ -95,7 +113,7 @@ function face(owner) {
 function problemHtml(problem, at) {
   const bots = [...new Set(problem.entries.map(({ owner }) => owner))]
   const [first] = problem.entries
-  const who = bots.length > 1 ? `${bots.length} bots, ${count(problem.entries.length, 'automation')}` : problem.entries.length > 1 ? `${nameOf(bots[0])}, ${problem.entries.length} automations` : shortName(first.name)
+  const who = bots.length > 1 ? `${bots.length} bots, ${count(problem.entries.length, 'job')}` : problem.entries.length > 1 ? `${nameOf(bots[0])}, ${problem.entries.length} jobs` : shortName(first.name)
   return (
     `<button class="card ${problem.kind}" data-at="${at}"><b>${escape(causeOf(problem))}</b><small>${escape(who)}</small>` +
     `<span class="faces">${bots.slice(0, FACES).map(face).join('')}${bots.length > FACES ? `<em>+${bots.length - FACES}</em>` : ''}</span></button>`
@@ -113,18 +131,26 @@ function cardHtml({ kind, entries }, at) {
   )
 }
 
-function routineText({ done, ahead }) {
-  if (done && ahead) return `${done} routine runs done, ${ahead} to go`
-  return done ? `${count(done, 'routine run')} went fine` : count(ahead, 'routine run')
+/** A day's routine jobs, each once however often it runs. */
+function routineJobs(index) {
+  const jobs = new Map()
+  for (const { kind, ...entry } of week[index].routine) {
+    const job = jobs.get(entry.id) ?? { ...entry, kind: '', times: [] }
+    job.times = [...job.times, ...entry.times].sort((a, b) => a - b)
+    jobs.set(entry.id, job)
+  }
+  return [...jobs.values()].sort((a, b) => nameOf(a.owner).localeCompare(nameOf(b.owner)) || a.times[0] - b.times[0])
 }
 
 function dayHtml(day, index) {
-  const { problems, cards, done, ahead } = week[index]
+  const { problems, cards, routine } = week[index]
   const body =
     problems.map((problem, i) => problemHtml(problem, `${index}:problems:${i}`)).join('') +
     cards.map((card, i) => cardHtml(card, `${index}:cards:${i}`)).join('')
-  const routine = done || ahead ? `<button class="routine" data-at="${index}:routine">${routineText({ done, ahead })}</button>` : ''
-  return `<h2>${weekday(day)} <b>${new Date(day).getDate()}</b></h2>${body}${routine}`
+  const jobs = new Set(routine.map(({ id }) => id)).size
+  const isOver = days[index + 1] <= Date.now()
+  const rest = jobs ? `<button class="routine" data-at="${index}:routine">${count(jobs, 'routine job')}${isOver ? ' ran' : ''}</button>` : ''
+  return `<h2>${weekday(day)} <b>${new Date(day).getDate()}</b></h2>${body}${rest}`
 }
 
 calendar.innerHTML = '<section></section>'.repeat(DAYS)
@@ -204,22 +230,25 @@ const actionsFor = (id) => {
   return `<button class="act" data-set="${escape(id)}">${automation.on ? 'Pause' : 'Resume'}</button>`
 }
 
-function entryHtml({ id, owner, name, kind, times }, { faced, said }) {
-  const note = pausedHere.has(id) ? 'Paused' : said ? '' : KINDS[kind]
-  const line = [faced && escape(nameOf(owner)), note && `<span class="${kind}">${note}</span>`].filter(Boolean).join(' · ')
-  const when = times.length > 2 ? `${times.length} times` : times.map(clock).join(', ')
-  return `<li class="${faced ? 'faced' : ''}">${faced ? face(owner) : ''}<b>${escape(name)}</b><time>${when}</time><p>${line}</p>${actionsFor(id)}</li>`
+function entryHtml({ id, owner, name, kind, times }, faced) {
+  const state = pausedHere.has(id) ? 'Paused' : isProblem(kind) ? '' : (KINDS[kind] ?? '')
+  const line = [state, whenText(times), faced && nameOf(owner)].filter(Boolean).map(escape).join(' · ')
+  return `<li>${faced ? face(owner) : ''}<div><b>${escape(name)}</b><p>${line}</p></div>${actionsFor(id)}</li>`
 }
 
 function fillDetails() {
-  const { day, title, problem, entries } = openDetails
+  const { day, problem, isRoutine, entries } = openDetails
   const faced = new Set(entries.map(({ owner }) => owner)).size > 1
   const [{ owner }] = entries
-  const heading = title ?? (faced ? dayName(day) : nameOf(owner))
+  const what = problem ? causeOf(problem) : isRoutine ? 'Routine jobs' : entries.length > 1 ? 'Jobs' : ''
+  // One bot's details are about that bot; several bots' are about what they have in common.
+  const title = faced ? what : nameOf(owner)
+  const under = faced || problem || !what ? dayName(day) : `${what} ${onDay(day)}`
+  // The title already says what several bots have in common.
+  const cause = problem?.error && !faced ? `<p class="cause ${problem.kind}">${escape(problem.error)}</p>` : ''
   details.innerHTML =
-    `<header>${faced ? '' : face(owner)}<div><h2>${escape(heading)}</h2><p>${title || !faced ? dayName(day) : ''}</p></div></header>` +
-    (problem?.error ? `<p class="cause ${problem.kind}">${escape(problem.error)}</p>` : '') +
-    `<ul>${entries.map((entry) => entryHtml(entry, { faced, said: Boolean(problem?.error) || Boolean(title) })).join('')}</ul>`
+    `<header>${faced ? '' : face(owner)}<div><h2>${escape(title)}</h2><p>${escape(under)}</p></div></header>` +
+    `${cause}<ul>${entries.map((entry) => entryHtml(entry, faced)).join('')}</ul>`
 }
 
 function showDetails(anchor, content) {
@@ -239,14 +268,11 @@ function showDetails(anchor, content) {
 calendar.addEventListener('click', ({ target }) => {
   const button = target.closest('[data-at]')
   if (!button) return
-  const [index, list, i] = button.dataset.at.split(':')
+  const [index, group, i] = button.dataset.at.split(':')
   const day = days[index]
-  if (list === 'routine') {
-    const entries = [...week[index].routine].sort((a, b) => a.times[0] - b.times[0])
-    return showDetails(button, { day, title: 'Routine', entries })
-  }
-  const { entries, ...card } = week[index][list][i]
-  showDetails(button, { day, entries, problem: list === 'problems' ? card : null, title: list === 'problems' && entries.length > 1 ? causeOf(card) : undefined })
+  if (group === 'routine') return showDetails(button, { day, isRoutine: true, entries: routineJobs(index) })
+  const { entries, ...card } = week[index][group][i]
+  showDetails(button, { day, entries, problem: group === 'problems' ? card : null })
 })
 
 details.addEventListener('click', async ({ target }) => {

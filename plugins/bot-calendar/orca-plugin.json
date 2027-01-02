@@ -5,7 +5,7 @@
   "name": "Bot Calendar",
   "version": "1.0.0",
   "execution": "trusted-worker",
-  "description": "See your bots' week at a glance: what failed and why, what runs once or rarely, and a count of the routine work that went fine. Pick the bots to show, open any run for details, and pause an automation.",
+  "description": "See your bots' week at a glance: what failed and why, what runs once or rarely, and a count of the routine jobs. Pick the bots to show, open any run for details, and pause an automation.",
   "license": "MIT",
   "repository": "https://github.com/stablyai/orca-plugins/tree/main/plugins/bot-calendar",
   "engines": { "orca": ">=1.4.330" },
@@ -30,13 +30,13 @@
   "screenshots": [
     {
       "path": "images/week.png",
-      "alt": "A week in light theme: failures at the top of Monday and Tuesday, jobs with their bots' pictures on each day, and a line counting the routine runs. Sample data.",
+      "alt": "A week in light theme: failures at the top of Monday and Tuesday, jobs with their bots' pictures on each day, and a line counting the routine jobs. Sample data.",
       "caption": "What failed, what's different this week, and a count of the rest"
     },
     {
       "path": "images/details.png",
-      "alt": "In dark theme, the details of a usage limit: the five automations it stopped, with their bots, times and a Pause button each. Sample data.",
-      "caption": "Every automation behind a failure, with Pause"
+      "alt": "In dark theme, the details of a usage limit: the five jobs it stopped, with their bots, times and a Pause button each. Sample data.",
+      "caption": "Every job behind a failure, with Pause"
     }
   ]
 }
