@@ -3735,7 +3735,7 @@
         "ref": "main",
         "path": "plugins/bot-calendar"
       },
-      "description": "See your bots' week at a glance: what failed and why, what runs once or rarely, and a count of the routine work that went fine.",
+      "description": "See your bots' week at a glance: what failed and why, what runs once or rarely, and a count of the routine jobs.",
       "categories": [
         "productivity",
         "official"
