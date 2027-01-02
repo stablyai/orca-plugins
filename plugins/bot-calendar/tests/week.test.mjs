@@ -100,3 +100,21 @@ test('a skip that happened again shows on each of its days', () => {
   const before = buildWeek({ days: weekDays(days[1]), now: later, automations: new Map([automation('a', { rule: '0 9 * * *' })]), paused: new Set(), rows: [row], folded: [row] })
   assert.deepEqual(before.map(({ problems }) => problems.length), [1, 1, 0, 0, 0, 0, 0])
 })
+
+test('a problem is over once the same automation has gone fine since, this week or later', () => {
+  const rows = [
+    ['r0', 'a', today, 'completed', 'a'],
+    ['r1', 'a', today + 1, 'dispatch_failed', 'a', 'Limit'],
+    ['r2', 'b', today + 2, 'dispatch_failed', 'b', 'Limit'],
+    ['r3', 'c', today + 3, 'dispatch_failed', 'c', 'Broke'],
+    ['r4', 'c', today + 5 * HOUR, 'completed', 'c'],
+    ['r5', 'b', days[7] + HOUR, 'completed', 'b']
+  ]
+  const list = [automation('a'), automation('b'), automation('c')]
+  const [{ problems }] = week(list, rows.slice(0, 5))
+  assert.deepEqual(problems.map(({ error, open, entries }) => [error, open, entries.map(({ id, isOver }) => [id, isOver])]), [
+    ['Limit', 2, [['a', false], ['b', false]]],
+    ['Broke', 0, [['c', true]]]
+  ])
+  assert.equal(week(list, rows)[0].problems[0].open, 1)
+})

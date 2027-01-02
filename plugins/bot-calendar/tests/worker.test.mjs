@@ -5,6 +5,7 @@ import path from 'node:path'
 import test from 'node:test'
 import { botsRoot, createBotFolders, PICTURE_CHUNK } from '../worker/bot-folders.mjs'
 import { createHandlers } from '../worker/main.mjs'
+import { openLink } from '../worker/open-link.mjs'
 import { createOrcaCli } from '../worker/orca-cli.mjs'
 import { projectAutomation, projectPicture, projectRun } from '../worker/project.mjs'
 
@@ -126,4 +127,17 @@ test('a skip that repeated carries its last time', () => {
   const run = { id: 'r', automationId: 'a', trigger: 'scheduled', scheduledFor: 1, createdAt: 1, status: 'skipped_missed', title: 't', error: 'No host' }
   assert.deepEqual(projectRun({ ...run, occurrenceCount: 3, lastOccurrenceAt: 9 }), ['r', 'a', 1, 'skipped_missed', 't', 'No host', 9])
   assert.equal(projectRun(run).length, 6)
+})
+
+test('opens only a bot’s own link, without a shell', async () => {
+  const opened = []
+  const { openBot } = handlers({ openLink: async (link) => opened.push(link) })
+  await openBot({ bot: '33de0087-7b72-4f58-b8d8-73e846bab799' })
+  assert.deepEqual(opened, ['orca://bot/33de0087-7b72-4f58-b8d8-73e846bab799'])
+  for (const bot of ['../x', '33de0087-7b72-4f58-b8d8-73e846bab799?x=1', undefined, 5]) await assert.rejects(openBot({ bot }), { code: 'invalid_params' })
+  const ran = []
+  for (const platform of ['darwin', 'win32', 'linux']) {
+    await openLink('orca://bot/x', { platform, run: (file, args, options, done) => (ran.push([file, args.at(-1), options.shell]), done(null)) })
+  }
+  assert.deepEqual(ran, [['open', 'orca://bot/x', undefined], ['rundll32.exe', 'orca://bot/x', undefined], ['xdg-open', 'orca://bot/x', undefined]])
 })

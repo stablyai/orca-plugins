@@ -122,7 +122,8 @@ function cardsOf(entries) {
  * `days` are the week's 7 midnights and the one after. `rows` are runs in time order:
  * [id, automation, time, status, name, error, last], and `folded` those with a `last`: one skip that
  * happened again up to then. `only` limits it to these owners when it has any.
- * Each day is { problems, cards, done, ahead, routine }.
+ * Each day is { problems, cards, done, ahead, routine }; a problem's `open` counts the jobs that
+ * haven't gone fine since.
  */
 export function buildWeek({ days, now, automations, paused, rows, folded = [], only = new Set() }) {
   const [start, end] = [days[0], days[DAYS]]
@@ -142,6 +143,10 @@ export function buildWeek({ days, now, automations, paused, rows, folded = [], o
     if (on) on.add(day)
     else seenOn.set(rows[i][1], new Set([day]))
   }
+  // A problem is over once the same automation has gone fine since. Runs after this week count too.
+  const fineAt = new Map()
+  for (let i = from; i < rows.length; i++) if (rows[i][3] === 'completed') fineAt.set(rows[i][1], rows[i][2])
+
   const ranDaily = (id) => seenOn.get(id)?.size >= ROUTINE_DAYS
 
   const addProblem = (index, entry) => {
@@ -209,8 +214,13 @@ export function buildWeek({ days, now, automations, paused, rows, folded = [], o
     ...counts,
     routine: routine.list(),
     problems: [...problems.values()]
-      .map((problem) => ({ ...problem, entries: problem.entries.list() }))
-      .sort((a, b) => b.entries.length - a.entries.length),
+      .map(({ entries, ...problem }) => {
+        const list = entries.list().map((entry) => ({ ...entry, isOver: fineAt.get(entry.id) > entry.times.at(-1) }))
+        // What still needs someone comes first, in the card and among the cards.
+        list.sort((a, b) => a.isOver - b.isOver)
+        return { ...problem, entries: list, open: list.filter(({ isOver }) => !isOver).length }
+      })
+      .sort((a, b) => b.open - a.open || b.entries.length - a.entries.length),
     cards: cardsOf(others.list())
   }))
 }

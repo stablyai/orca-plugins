@@ -6,19 +6,22 @@ fine, so Bot Calendar counts those and shows what stands out.
 ![Eight of Orca's bot mascots looking over a week in Bot Calendar, with sample data](images/cover.png)
 
 - **Problems, by cause.** Ten jobs stopped by one usage limit are one card, not ten.
+- **What still needs you.** A problem stays red only while one of its jobs hasn't worked since. Once they
+  all have, it folds into a line such as "5 jobs failed, working again".
 - **What's different each day.** One-time follow-ups, weekly jobs and work started by an event get a
   card with their bot's picture.
 - **The rest is a count.** "36 routine jobs ran"; click it to see each job and when it runs. Routine
   means at least five days of every week.
 - **Details.** Click a card for its automations, times and Orca's own words for what went wrong.
-- **Only some bots.** Click their pictures at the top.
+- **Open bot** goes from a card to that bot in Orca.
+- **Only some bots.** Click their pictures at the top. Your pick is kept for next time.
 - **Pause or resume** an automation from its details. Orca asks you first. Once its details close, an
   automation you paused is resumed from Orca's Automations page.
 
 It opens two days back, so yesterday's problems are there, and the arrows move a week at a time.
 Needs Orca **1.4.330** or later, in the desktop app; open it from the calendar icon in Orca's navigation.
 
-![The details of a usage limit: the five automations it stopped, with sample data](images/details.png)
+![The details of a usage limit: the five jobs it stopped and which work again, with sample data](images/details.png)
 
 ## What it doesn't show
 
@@ -34,7 +37,8 @@ It makes no network requests. It asks for:
 
 - **Its own code on your computer** (`trusted-worker`). Orca's plugin API leaves out bots, one-time
   runs and run history, so the worker runs `orca automations list`, `orca automations runs` and
-  `orca bot list`. It also reads `bot.json` and `avatar.png` in each bot's folder for its picture.
+  `orca bot list`. It also reads `bot.json` and `avatar.png` in each bot's folder for its picture, and
+  asks your system to open an `orca://bot/…` link when you press Open bot.
 - **Read automations**, to notice changes without starting a process.
 - **Change automations**, only to pause or resume one when you press the button.
 

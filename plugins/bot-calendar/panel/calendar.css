@@ -86,6 +86,7 @@ h2 b { font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
 .card.failed:hover { background: color-mix(in srgb, var(--bad) 19%, var(--bg)); }
 .card.missed { background: color-mix(in srgb, var(--late) 12%, var(--bg)); color: var(--late); }
 .card.missed:hover { background: color-mix(in srgb, var(--late) 19%, var(--bg)); }
+.card .since { font-weight: 500; color: inherit; }
 .faces { display: flex; align-items: center; margin-top: 9px; }
 .faces .face { width: 24px; height: 24px; border-radius: 7px; color: var(--fg); box-shadow: 0 0 0 2px var(--bg); }
 .faces .face + .face { margin-inline-start: -4px; }
@@ -98,6 +99,7 @@ h2 b { font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
 /* Details */
 #details { inset: auto; width: 360px; max-height: 440px; margin: 0; padding: 16px; overflow: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--orca-popover, var(--bg)); color: var(--orca-popover-foreground, var(--fg)); box-shadow: 0 16px 48px rgb(0 0 0 / 0.22); scrollbar-width: thin; }
 #details header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+#details header > div { flex: 1; min-width: 0; }
 #details header .face { width: 36px; height: 36px; border-radius: 11px; font-size: 16px; }
 #details h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 #details p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); user-select: text; overflow-wrap: anywhere; }
