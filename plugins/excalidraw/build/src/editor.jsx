@@ -4,7 +4,7 @@
 // image's picture is drawn again after each change (picture-sync.js; see build/README.md).
 // `source` preservation and the load baseline follow stablyai/orca#27413 by
 // Roughriver74, which first brought Excalidraw into Orca's editor. main.js imports this file.
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   CaptureUpdateAction,
@@ -102,6 +102,37 @@ function useTheme() {
   return { theme: effectiveTheme(preference, orcaTheme), preference, pick }
 }
 
+/** Calls `redraw` when Excalidraw, already painted at a new pixel ratio, only drops its cached shapes on `resize`. */
+function onSkippedRedraw(paintedRatio, redraw) {
+  let query = null
+  let droppedAt = null
+  let skipped = false
+  const onResize = () => {
+    droppedAt = window.devicePixelRatio
+    skipped = paintedRatio.current === droppedAt
+  }
+  const onRatioChange = () => {
+    watch()
+    if (droppedAt !== window.devicePixelRatio) {
+      window.dispatchEvent(new Event('resize'))
+    }
+    if (skipped) {
+      redraw()
+    }
+  }
+  const watch = () => {
+    query = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`)
+    query.addEventListener('change', onRatioChange, { once: true })
+  }
+  watch()
+  // Why capture: it must read the painted ratio before Excalidraw's own listener repaints.
+  window.addEventListener('resize', onResize, true)
+  return () => {
+    query.removeEventListener('change', onRatioChange)
+    window.removeEventListener('resize', onResize, true)
+  }
+}
+
 function onLinkOpen(element, event, api, features) {
   event.preventDefault()
   const link = element.link
@@ -189,7 +220,12 @@ function App({ doc, picture, onApi }) {
   const [api, setApi] = useState(null)
   // The version the canvas last loaded or sent; undefined until the first change after a load.
   const shown = useRef(undefined)
+  const paintedRatio = useRef(null)
 
+  useLayoutEffect(
+    () => onSkippedRedraw(paintedRatio, () => apiRef.current?.updateScene({ elements: apiRef.current.getSceneElementsIncludingDeleted() })),
+    []
+  )
   useEffect(() => {
     const replaced = doc.onReplace((scene) => {
       const api = apiRef.current
@@ -219,6 +255,7 @@ function App({ doc, picture, onApi }) {
 
   const onChange = (elements, appState, files) => {
     keepView(appState)
+    paintedRatio.current = window.devicePixelRatio
     // Why both checks: Shift+Alt+D changes Excalidraw's theme without the menu, so keep it as the
     // pick. After the prop changes, Excalidraw reports once more with the old theme; that is
     // not a change from the last report, so it is not taken for a pick.
