@@ -3743,8 +3743,8 @@
       "releases": [
         {
           "version": "1.0.0",
-          "commit": "8f447a5f0d939a29671daaabdbd80feeaf54259b",
-          "contentHash": "06036bff319577754545275596166425ed0dfbd1fef763dd185b62ee33260ab0",
+          "commit": "a5c395fee5c6a5150e3d41e7f1a736d584cfd829",
+          "contentHash": "f26f6b813370ae2dcf0b70628575a2cd22b0ba2f3bc3c176e31f8cfbcd2408e3",
           "execution": "trusted-worker",
           "minimumOrca": "1.4.330",
           "name": "Bot Calendar",
@@ -3763,22 +3763,22 @@
             "cover": {
               "path": "plugins/bot-calendar/images/cover.png",
               "alt": "Eight of Orca's bot mascots looking over a week in Bot Calendar: a usage limit that stopped five bots, and a few jobs on each day. Sample data.",
-              "sha256": "0d2584b4d641bac9c6e87da3a4e2b456b238e533cb6f1316a172696e37ed16ac",
+              "sha256": "5c81b974c6100f0da5cd8d68318c8a4ba803de19b40d51498a9a4a9c46352e20",
               "width": 1600,
               "height": 1000
             },
             "screenshots": [
               {
                 "path": "plugins/bot-calendar/images/week.png",
-                "alt": "A week in light theme: failures at the top of Monday and Tuesday, jobs with their bots' pictures on each day, and a line counting the routine runs. Sample data.",
-                "sha256": "ea089f0bc1fc4908f4a1e0deb7aa39d2b5c26cbefe35f4ac3df2a81dae403add",
+                "alt": "A week in light theme: failures at the top of Monday and Tuesday, jobs with their bots' pictures on each day, and a line counting the routine jobs. Sample data.",
+                "sha256": "66d4cd7d6796d90862b80364fe285e3011e1afce0156ccd57e4e0bee6f6cb600",
                 "width": 1600,
                 "height": 1000
               },
               {
                 "path": "plugins/bot-calendar/images/details.png",
-                "alt": "In dark theme, the details of a usage limit: the five automations it stopped, with their bots, times and a Pause button each. Sample data.",
-                "sha256": "6044154bb83419e1f489c8be4b04769efe9464648b3a4ff62d026ec92a5c4d42",
+                "alt": "In dark theme, the details of a usage limit: the five jobs it stopped, with their bots, times and a Pause button each. Sample data.",
+                "sha256": "a5b229bb1d19effec869b8b4a0e9c10cc49763f395d45348a0153973ef59c986",
                 "width": 1600,
                 "height": 1000
               }
