@@ -5326,6 +5326,30 @@
       ],
       "releases": [
         {
+          "version": "0.1.7",
+          "commit": "aea03b5e78ac9278e44658fe127af6fa054a3dbb",
+          "contentHash": "774a294e2d3774f513432b25684da2df290c7fe54112c2600fa8f14253afd3b0",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Polski",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "pl"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/polish/images/cover.webp",
+              "alt": "Polish language pack artwork showing Pol in an ivory speech tile",
+              "sha256": "bbc51d48af3b0ddf010d78969a008d8f8ea3105f00a5043ddb2bb128568ad02a",
+              "width": 800,
+              "height": 500
+            }
+          },
+          "license": "MIT"
+        },
+        {
           "version": "0.1.6",
           "commit": "fc580b773cbcf1f8b5ce63b0febad55314d9d263",
           "contentHash": "60278c28dd3f03d6ebd3616738b5136b892b9d4ada673aa33a06c4dfc1db17c3",
@@ -5491,6 +5515,30 @@
         "official"
       ],
       "releases": [
+        {
+          "version": "0.1.4",
+          "commit": "ce0b28b9cbe9b4860e166e143167b26754ae0b02",
+          "contentHash": "60fb8ba63cd1156ffda88eb290539daf5768944b3a2ec8036a5bbc8cdf101503",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "ไทย",
+          "contributes": [
+            {
+              "kind": "languagePacks",
+              "name": "th"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/thai/images/cover.webp",
+              "alt": "Thai language pack artwork showing ไทย in an ivory speech tile",
+              "sha256": "f1fbc6e9e806677289bb01455d7802276ad97dc6b05739270119de6676bd5b5d",
+              "width": 800,
+              "height": 500
+            }
+          },
+          "license": "MIT"
+        },
         {
           "version": "0.1.3",
           "commit": "ed8a2fd7232b6608dc835eda87e3af7da0bd1076",

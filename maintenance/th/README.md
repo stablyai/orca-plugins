@@ -1,6 +1,6 @@
 # Thai language pack maintenance
 
-Source: stable Orca v1.4.329, commit 5295be1d143c49f3fa2756b27820b05b69a9fdff. Translate fresh from English; do not reuse earlier community translations.
+Source: stable Orca v1.4.330, commit 7ab6a84d2861e2ce12952b36a4c42b488b8d8674. Translate fresh from English; do not reuse earlier community translations.
 
 ## Authoring
 
@@ -24,8 +24,8 @@ No artwork, runtime code, built-in locale or layout change is part of this data-
 
 ## Coverage
 
-The v1.4.329 English catalog contains 30,673 source entries. The pack ships 27,258 entries, omits all 3,414 protected keys and whole plural families, and has 1 unprotected English fallback with its reason in source.json.
+The v1.4.330 English catalog contains 31,071 source entries. The pack ships 27,543 entries, omits all 3,527 protected keys and whole plural families, and has 1 unprotected English fallback with its reason in source.json.
 
-26,395 values differ from English; 863 intentionally retain product names, code, prescribed technical terms or numeric templates. These source-entry counts are not visible UI coverage. The UTF-8 locale is 3,403,033 bytes (3.245 MiB), below 5 MiB.
+26,681 values differ from English; 862 intentionally retain product names, code, prescribed technical terms or numeric templates. These source-entry counts are not visible UI coverage. The UTF-8 locale is 3,452,195 bytes (3.292 MiB), below 5 MiB.
 
-Persist task-local authoring data under ~/Library/Caches/orca-plugin-update/thai-1.4.329/. Rebuilt adapters must pass a small real pilot before the remaining batches. Use the lane-2 Python advisory lock before the maintained call timeout. The current model route is agy gemini-4-neon-high without an --effort flag. Publication uses guarded whole-file UTF-8 Git Data API writes, with hosted catalog production and exact-head CI; no local tests or standalone validators.
+Persist task-local authoring data under ~/Library/Caches/orca-plugin-update/thai-1.4.330/. Rebuilt adapters must pass a small real pilot before the remaining batches. Use the lane-2 Python advisory lock before the maintained call timeout. The current model route is agy gemini-4-neon-high without an --effort flag. Publication uses guarded whole-file UTF-8 Git Data API writes, with hosted catalog production and exact-head CI; no local tests or standalone validators.
