@@ -1,30 +1,25 @@
 {
-  "tag": "v1.4.329",
-  "commit": "5295be1d143c49f3fa2756b27820b05b69a9fdff",
+  "tag": "v1.4.330",
+  "commit": "7ab6a84d2861e2ce12952b36a4c42b488b8d8674",
   "counts": {
-    "total": 30673,
-    "catalog": 27256,
-    "protectedOmitted": 3414,
-    "unprotectedSkipped": 3,
-    "accepted": 174,
-    "bytes": 2060275,
-    "newTranslated": 105,
-    "changedTranslated": 56,
-    "retriedOrFamily": 12,
-    "unchangedFix": 1
+    "total": 31071,
+    "catalog": 27542,
+    "protectedOmitted": 3527,
+    "unprotectedSkipped": 2,
+    "accepted": 361,
+    "bytes": 2087119,
+    "newTranslated": 341,
+    "changedTranslated": 16,
+    "retriedOrFamily": 4
   },
   "skipped": [
     {
-      "key": "accounts.claude.systemDefaultIsSaved",
-      "reason": "In Polish, 'logowanie' refers to the act of signing in, so 'skopiować tam to logowanie' and 'Twoje logowanie' are awkward calques of 'copy that login'/'your own login'. Use idiomatic 'te dane logowania' / 'Twoje dane logowania' while keeping the consistent UI label „Logowanie Claude CLI”."
+      "key": "bots.wish.list",
+      "reason": "Unconfirmed English"
     },
     {
-      "key": "bots.notices.chatStopped",
-      "reason": "fresh correction not confirmed"
-    },
-    {
-      "key": "bots.discord.connection.removeSharedNote",
-      "reason": "In Settings › Bots › Discord (DiscordAccountSettings.tsx), the action disconnects the Discord server ('Disconnect {{server}}?'), not the user's Orca account. 'rozłącz je' uses neuter 'je' pointing to 'Twoje konto' (and 'rozłącz' instead of 'odłącz'), making 'jeśli nie korzysta z niego żaden inny komputer' read as disconnecting the account. Also 'osoby ... zostaną wyczyszczone' is an awkward calque of 'cleared'. Change to 'lista przypisanych tu osób i ról z Discorda zostanie wyczyszczona' and 'odłącz ten serwer'."
+      "key": "agentCliUpdate.autoHelpManualNote",
+      "reason": "Misattaches 'other' to 'package managers' ('instalacje z innych menedżerów pakietów' = 'installs from other package managers'). In AgentCliAutoUpdateHelpPopover.tsx, the previous sentence lists only one specific npm install (Codex installed with npm under ~/.local on Apple silicon Macs), so 'other package-manager installs' means other installs made via a package manager (including other npm installs), not only installs from package managers other than npm."
     }
   ]
 }

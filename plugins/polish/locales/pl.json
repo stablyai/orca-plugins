@@ -261,7 +261,8 @@
       "unnamedAccount": "Konto Claude",
       "usageSignInLabel": "Zaloguj się ponownie",
       "usageSignInMessage": "To konto wymaga ponownego zalogowania.",
-      "systemDefaultSignInSteps": "Uruchom to w nowym terminalu na {{value0}}, a następnie odśwież użycie."
+      "systemDefaultSignInSteps": "Uruchom to w nowym terminalu na {{value0}}, a następnie odśwież użycie.",
+      "systemDefaultIsSaved": "W opcji „Logowanie Claude CLI” zalogowano konto {{value0}}, które jest również zapisanym kontem. Wcześniejsza wersja Orca mogła skopiować tam te dane logowania. Jeśli to nie są Twoje dane logowania, wybierz „Logowanie Claude CLI” i uruchom claude /login."
     },
     "codex": {
       "signInAgain": "Zaloguj się ponownie",
@@ -281,7 +282,6 @@
       "codexSessions": "Tylko nowe sesje Codex używają wybranego konta.",
       "details": "Szczegóły",
       "done": "Gotowe",
-      "googleCode": "Wpisz kod od Google",
       "keep": "Uruchomione sesje pozostają na poprzednim koncie.",
       "loading": "Wczytywanie kont…",
       "more": "Więcej dostawców",
@@ -318,7 +318,9 @@
         "failed": "Logowanie nie powiodło się. Spróbuj ponownie.",
         "noPrompt": "Polecenie logowania na serwerze nie wyświetliło linku do logowania w ciągu minuty. Zaktualizuj Orca na serwerze i spróbuj ponownie.",
         "ownerSilent": "Urządzenie, na którym rozpoczęto to logowanie, przestało odpowiadać.",
-        "superseded": "Zmiana konta na tym hoście przerwała logowanie. Rozpocznij je ponownie."
+        "superseded": "Zmiana konta na tym hoście przerwała logowanie. Rozpocznij je ponownie.",
+        "addUnsupported": "Na tym serwerze działa starsza wersja Orca, która nie obsługuje dodawania kont z tego miejsca. Zaktualizuj Orca na tym serwerze lub uruchom tam w terminalu polecenie `orca account add`.",
+        "reauthUnsupported": "Na tym serwerze działa starsza wersja Orca, która nie obsługuje ponownego uwierzytelniania kont z tego miejsca. Zaktualizuj Orca na tym serwerze albo usuń konto i dodaj je ponownie."
       },
       "open": "Otwórz",
       "pasteCodeHelp": "Po zalogowaniu strona wyświetli kod. Wklej go tutaj.",
@@ -422,6 +424,18 @@
     },
     "usage": {
       "otherAccount": "Inne konto"
+    },
+    "googleSignIn": {
+      "continue": "Kontynuuj przez Google",
+      "failedTitle": "Nie udało się dokończyć logowania",
+      "openAgain": "Otwórz Google ponownie",
+      "openDetail": "Zaloguj się przez Google, a następnie wklej otrzymany kod.",
+      "opening": "Otwieranie Google…",
+      "pasteDetail": "Google wyświetli go po zalogowaniu.",
+      "pasteTitle": "Wklej kod",
+      "retry": "Spróbuj ponownie",
+      "title": "Zaloguj się do Antigravity",
+      "verifyDetail": "Antigravity sprawdza Twój kod."
     }
   },
   "activityBar": {
@@ -485,7 +499,7 @@
     "antigravityProduct": "Antigravity CLI",
     "auggieProduct": "Auggie",
     "auto": "Automatyczna aktualizacja",
-    "automaticHelp": "Aktualizuj obsługiwane CLI między sesjami",
+    "automaticHelp": "Aktualizuje obsługiwane CLI. Pozostałe aktualizuj ręcznie.",
     "cardLabel": "Aktualizacje CLI agentów",
     "choose": "Wybierz…",
     "claudeProduct": "Claude Code",
@@ -599,7 +613,15 @@
     "veto": "Automatyczne aktualizacje są niedostępne na hoście {{host}}",
     "waiting": "Oczekiwanie na zasady zespołu",
     "automaticOnceChosen": "W Ustawieniach ponownie wybierz tryb {{mode}}, aby włączyć automatyczne aktualizacje: {{clis}}",
-    "unreadAfterUpdate": "Po aktualizacji Orca nie mogła odczytać wersji {{location}}."
+    "unreadAfterUpdate": "Po aktualizacji Orca nie mogła odczytać wersji {{location}}.",
+    "autoHelpDefaultBody": "Natywne instalacje Claude Code.",
+    "autoHelpDefaultLabel": "Domyślnie",
+    "autoHelpExplicitBody": "Obejmuje także zweryfikowane instalacje OpenCode 2, pakiety aplikacji Claude Code dla macOS oraz Codex zainstalowany przez npm w folderze ~/.local na komputerach Mac z układem Apple silicon.",
+    "autoHelpExplicitLabel": "Po wybraniu automatycznej aktualizacji",
+    "autoHelpLabel": "Informacje o automatycznych aktualizacjach CLI agentów",
+    "autoHelpScope": "Działa między sesjami w systemach macOS i Linux, w tym na sparowanych serwerach.",
+    "autoHelpTitle": "Co obejmuje automatyczna aktualizacja",
+    "automaticDefaultHelp": "Aktualizuje Claude Code. Wybierz ponownie, aby dodać więcej."
   },
   "agentHooks": {
     "copyPath": "Kopiuj ścieżkę",
@@ -789,7 +811,13 @@
     "sessionType": "Typ sesji",
     "showAllSessions": "Pokaż wszystkie sesje",
     "subagentSessions": "Podagenci",
-    "taskAssigned": "Przydzielono zadanie"
+    "taskAssigned": "Przydzielono zadanie",
+    "oldFolder": {
+      "confirm": "Wznów w oryginalnym folderze",
+      "description": "Ten czat działał w folderze {{folder}}. Jego obszar roboczy mógł od tamtej pory zostać przeniesiony na dysk Windows. Jeśli tak się stało, uruchomiony tam agent będzie zmieniał pliki, których nie zobaczysz w swoim obszarze roboczym.",
+      "handOff": "Aby kontynuować w swoim obszarze roboczym, użyj opcji „{{action}}”.",
+      "title": "Wznowić w oryginalnym folderze?"
+    }
   },
   "app": {
     "recoverableError": {
@@ -892,7 +920,6 @@
       "bbb7f90669": "Minimalizuj",
       "bdc71dddc9": "Aktywny obszar roboczy pozostaje otwarty. Spróbuj ponownie wczytać listę lub przełącz widok.",
       "c184e056de": "Przełącz prawy panel boczny ({{value0}})",
-      "c1cf0b0e4a": "Zwiń panel",
       "c9d6f98459": "Maksymalizuj",
       "caea5b51b9": "Uruchom ponownie teraz",
       "cba0fafda5": "Aktywna strona pozostaje otwarta. Spróbuj ponownie wczytać listę lub przełącz widok.",
@@ -1149,7 +1176,8 @@
         "unableToIdentifyItem": "Nie można zidentyfikować tego elementu GitHub. Otwórz go ponownie z widoku Zadania.",
         "unableToLoadDetails": "Nie można załadować szczegółów tego elementu GitHub.",
         "updatedRelativeTime": "zaktualizowano {{time}}",
-        "ce360fc318": "Nie udało się wyłączyć automatycznego merge"
+        "ce360fc318": "Nie udało się wyłączyć automatycznego merge",
+        "stillCannotRefresh": "Nadal nie udało się odświeżyć danych z serwisu GitHub. Wyświetlany jest ostatni znany status."
       },
       "GitLabItemDialog": {
         "007423f585": "Zawartość diff jest niedostępna.",
@@ -2140,7 +2168,6 @@
         "558842597d": "Pobieranie aktualizacji",
         "6714206e5a": "Pobrano Orca v{{value0}}. Uruchom ponownie w dogodnej chwili.",
         "68b235d264": "Uruchom ponownie, aby zaktualizować",
-        "7274ef6e59": "Zamknij wskazówkę",
         "7f1a4c9e02": "Orca została zainstalowana przez systemowy menedżer pakietów, więc zaktualizuj ją za jego pomocą — Orca nie może samodzielnie zainstalować tego wydania.",
         "8acbdd3961": "Minimalizuj do paska stanu",
         "8bc9e17d8f": "Pokaż szczegóły",
@@ -2207,7 +2234,8 @@
       "ZoomOverlay": {
         "editorZoom": "Powiększenie edytora",
         "terminalZoom": "Powiększenie terminala",
-        "uiZoom": "Powiększenie interfejsu"
+        "uiZoom": "Powiększenie interfejsu",
+        "chatZoom": "Powiększenie czatu"
       },
       "activity": {
         "ActivityPrototypePage": {
@@ -2373,28 +2401,27 @@
         },
         "ArtifactPublishButton": {
           "a4a49da6af": "Udostępnij jako artefakt",
-          "accountDescription": "Zaloguj się, aby utworzyć ten link i nim zarządzać.",
-          "accountTitle": "Konto Orca",
           "checkFailed": "Nie udało się sprawdzić, czy link już istnieje.",
           "checkingLink": "Sprawdzanie, czy link już istnieje…",
-          "confirmDescription": "Spowoduje to opublikowanie bieżącego pliku pod linkiem, który może otworzyć każdy, kto zna adres URL.",
-          "confirmTitle": "Udostępnij jako artefakt",
           "openSettings": "Otwórz ustawienia artefaktów",
-          "publishedDescription": "Każdy, kto ma ten link, może wyświetlić udostępniony plik.",
           "publishingOffDescription": "Dowiedz się więcej o linkach publicznych i włącz udostępnianie w Ustawieniach.",
           "publishingOffTitle": "Udostępnianie artefaktów jest wyłączone",
           "shareAnyway": "Udostępnij mimo to",
-          "sharePublicLink": "Wygeneruj link",
-          "sharing": "Udostępnianie…",
-          "signIn": "Zaloguj się",
-          "signInAgain": "Zaloguj się ponownie",
-          "tryAgain": "Spróbuj ponownie"
+          "tryAgain": "Spróbuj ponownie",
+          "shareAndCopy": "Udostępnij jako artefakt i skopiuj link publiczny"
         },
         "ArtifactPublishedLinkPanel": {
-          "copyLink": "Kopiuj link",
           "openLink": "Otwórz link",
-          "update": "Zaktualizuj udostępnioną treść",
-          "updating": "Aktualizowanie…"
+          "copied": "Skopiowano",
+          "copiedDescription": "Skopiowano. Każdy, kto ma link, może go wyświetlić.",
+          "copy": "Kopiuj",
+          "live": "Twój link jest aktywny",
+          "manage": "Zarządzaj artefaktami",
+          "publicDescription": "Każdy, kto ma link, może go wyświetlić.",
+          "publishing": "Publikowanie…",
+          "shared": "Ten plik jest udostępniony",
+          "updateAndCopy": "Zaktualizuj i skopiuj link",
+          "updated": "Twój link jest aktualny"
         },
         "ArtifactsPage": {
           "delete": "Usuń",
@@ -2461,7 +2488,17 @@
         "typeHtml": "HTML",
         "typeMarkdown": "Markdown",
         "updatedAt": "Zaktualizowano {{when}}",
-        "updatedRecently": "niedawno"
+        "updatedRecently": "niedawno",
+        "ArtifactSharePrompt": {
+          "description": "Każdy, kto ma link, może otworzyć go w przeglądarce. Konto Orca nie jest wymagane.",
+          "getLink": "Pobierz link",
+          "noticeTitle": "Niektóre obrazy nie zostaną dołączone",
+          "signInAndGet": "Zaloguj się i pobierz link",
+          "signInStep": "Zaloguj się w przeglądarce. Pozostaw to okno otwarte, aby pobrać link.",
+          "title": "Udostępnij ten plik przez link",
+          "turnOnAndGet": "Włącz udostępnianie i pobierz link",
+          "turnOnStep": "Włącza udostępnianie na tym urządzeniu. Agenci i narzędzie orca CLI również mogą publikować linki publiczne. Linki pozostają publiczne, dopóki nie zostaną usunięte w sekcji Artefakty."
+        }
       },
       "automations": {
         "AutomationCustomCronPanel": {
@@ -5697,7 +5734,6 @@
           "34f878d04f": "Usuń {{value0}}",
           "3960f5c339": "Krok 2 z 2",
           "3f90dbd274": "Gotowe",
-          "4c1df4eba7": "Nie możesz zeskanować?",
           "5410d55d79": "Orca Mobile",
           "65b3f2e8bc": "Generowanie…",
           "711e6f4b47": "iOS",
@@ -5717,7 +5753,6 @@
           "d0b52871ce": "Twoje telefony są sparowane.",
           "da1d5e5ed0": "Dostępne na",
           "dfd2aa9d5d": "Sieć",
-          "directAddressDisclosure": "Połączenie lokalne",
           "directAddressHint": "Wybierz szybsze połączenie lokalne przez Wi-Fi lub Tailscale. Relay nadal działa, gdy jesteś z dala od komputera.",
           "e59a252eca": "Wygeneruj kod ponownie",
           "e75647ace0": "Zeskanuj ten kod QR pobierania aparatem telefonu. Masz już Orca Mobile? Przejdź do kroku 2, aby wyświetlić kod QR parowania.",
@@ -5726,15 +5761,17 @@
           "ff48d9d520": "Sparuj kolejne urządzenie",
           "noPairingCode": "Brak dostępnego kodu parowania",
           "noRelayCode": "Brak dostępnego kodu parowania",
-          "openAppAndScan": "Otwórz Orca Mobile, stuknij <strong>Pair Desktop</strong> i zeskanuj kod.",
           "pairThisComputer": "Sparuj ten komputer.",
           "pairThisMac": "Sparuj tego Maca.",
           "pairThisPc": "Sparuj ten komputer PC.",
           "pairingCodeReady": "Kod parowania jest gotowy",
           "pairingQrError": "Nie udało się wyświetlić tego kodu parowania jako kodu QR. Zamiast tego skopiuj go do Orca Mobile.",
           "qrGeneratePrompt": "Wygeneruj kod parowania, aby kontynuować",
-          "qrRenderFailed": "Nie udało się wyświetlić kodu QR — skopiuj poniższy kod",
-          "qrSignInRequired": "Zaloguj się, aby utworzyć kod parowania Relay"
+          "qrRenderFailed": "Nie udało się wyświetlić kodu QR. Zamiast tego skopiuj kod parowania.",
+          "qrSignInRequired": "Zaloguj się, aby utworzyć kod parowania Relay",
+          "openAppAndSignIn": "Otwórz Orca Mobile i zaloguj się jako <strong>{{email}}</strong> albo zeskanuj ten kod.",
+          "pasteOnPhone": "W Orca Mobile stuknij „Wklej kod”.",
+          "scanWithApp": "Otwórz Orca Mobile i zeskanuj ten kod."
         },
         "MobilePage": {
           "3c1f7168bb": "Skopiowano kod parowania",
@@ -5871,6 +5908,14 @@
             "previewInvestigatingQueue": "claude · bada kolejkę powiadomień macOS…",
             "previewRefactorMock": "claude · refaktoryzuje makietę v3, aby używała prawdziwych ekranów…"
           }
+        },
+        "relayUnavailableReason": {
+          "connectionClosed": "Połączenie Orca z usługą Relay zostało zamknięte. Spróbuj ponownie później lub użyj sieci LAN.",
+          "network": "Orca nie mogła połączyć się z usługą Relay. Sprawdź połączenie sieciowe lub ustawienia DNS albo użyj sieci LAN.",
+          "proxy": "Orca nie mogła zastosować Twoich ustawień proxy, dlatego nie połączyła się z usługą Relay. Sprawdź ustawienia proxy lub użyj sieci LAN.",
+          "serverError": "Usługa Relay zwróciła błąd (HTTP {{status}}). Spróbuj ponownie później lub użyj sieci LAN.",
+          "timeout": "Usługa Relay nie odpowiedziała na czas. Sprawdź połączenie sieciowe lub użyj sieci LAN.",
+          "unknown": "Orca Relay nie ma obecnie połączenia. Spróbuj ponownie później lub użyj sieci LAN."
         }
       },
       "native": {
@@ -8129,9 +8174,6 @@
           "codexConfigSyncManagedHomeUnavailable": "Orca nie może w tej chwili odczytać plików Codex tego konta, więc ustawienia mogą się nie synchronizować. Zwykle problem ustępuje samoczynnie — program antywirusowy lub narzędzie do kopii zapasowych blokuje pliki na krótko.",
           "codexConfigSyncMissingSource": "Codex nadal używa ostatnio zsynchronizowanych ustawień, ponieważ brakuje pliku {{value0}}. Przywróć ten plik, aby wznowić synchronizację.",
           "codexConfigSyncUnreadableSource": "Codex nadal używa ostatnio zsynchronizowanych ustawień, ponieważ nie udało się odczytać pliku {{value0}}. Sprawdź uprawnienia tego pliku.",
-          "codexLoginLinkCopy": "Kopiuj link",
-          "codexLoginLinkOpen": "Otwórz",
-          "codexLoginLinkPending": "Otwórz ten link w przeglądarce lub profilu, w którym chcesz zalogować się do Codex.",
           "codexSystemDefaultCustomProvider": "Niestandardowy dostawca — użycie nie jest śledzone.",
           "codexSystemDefaultNeedsSignIn": "Nie znaleziono logowania Codex. Lokalizacja: {{value0}}.",
           "cookieSelectedEndpoint": "Plik cookie jest przechowywany lokalnie i wysyłany do wybranego punktu końcowego MiniMax w celu odświeżania danych o użyciu.",
@@ -8660,7 +8702,9 @@
           "title": "Cursor",
           "usageDescription": "Cursor rozlicza dwie pule, które resetują się wraz z cyklem rozliczeniowym, oraz dodatkowe wydatki na żądanie po ich wyczerpaniu.",
           "usageLabel": "Użycie",
-          "usageTitle": "Użycie planu"
+          "usageTitle": "Użycie planu",
+          "permissionNeeded": "Kliknij „Odśwież użycie”, aby odczytać użycie Cursor",
+          "permissionNeededHelp": "System macOS może zapytać o dostęp do wpisu Cursor w Pęku kluczy. Wybierz „Zawsze pozwalaj”, aby komunikat pojawił się tylko raz."
         },
         "DeepSeekAccountsSection": {
           "balanceDescription": "Bieżące saldo przedpłacone połączonego konta DeepSeek API.",
@@ -9289,11 +9333,11 @@
           "retrying": "Ponawianie próby",
           "signIn": "Zaloguj się, aby używać Relay",
           "signInAgain": "Zaloguj się ponownie",
-          "unavailable": "Niedostępne"
+          "unavailable": "Niedostępne",
+          "signedInDescription": "Telefon może korzystać z sieci komórkowej lub dowolnej sieci Wi‑Fi."
         },
         "MobilePairingSetupSection": {
           "generate": "Wygeneruj kod QR",
-          "overview": "Wygeneruj kod QR, a następnie zeskanuj go w Orca Mobile w sekcji Pair Desktop.",
           "refresh": "Odśwież interfejsy sieciowe",
           "regenerate": "Wygeneruj kod QR ponownie",
           "step1Title": "Połączenie",
@@ -9301,7 +9345,8 @@
           "step2RelayDescription": "Wybierz szybsze połączenie lokalne przez Wi-Fi lub Tailscale. Relay nadal działa, gdy jesteś z dala od komputera.",
           "step2RelayDisclosure": "Używaj też szybszej ścieżki lokalnej",
           "step2Title": "Adres tego komputera",
-          "title": "Sparuj telefon"
+          "title": "Sparuj telefon",
+          "generateAndScan": "Wygeneruj kod QR, a następnie zeskanuj go w Orca Mobile."
         },
         "MobilePane": {
           "1592afcc7a": "Nie sparowano jeszcze żadnych telefonów. Zeskanuj kod QR w aplikacji mobilnej Orca.",
@@ -9330,21 +9375,17 @@
           "pairingCodeReady": "Kod parowania jest gotowy",
           "pairingQrError": "Nie udało się wyświetlić tego kodu parowania jako kodu QR. Zamiast tego skopiuj go do Orca Mobile."
         },
-        "MobileRelayBetaNotice": {
-          "notice": "Orca Relay jest w wersji beta."
-        },
         "MobileSettingsPane": {
           "174f4a3c6d": "Steruj terminalami i agentami z telefonu.",
           "49089c92b3": "Pokaż przycisk Orca Mobile",
           "682293cadf": "Pokazuj przycisk Orca Mobile u góry lewego panelu bocznego.",
-          "accountAccessNote": "Telefony zalogowane na Twoje konto mogą uzyskać dostęp do tego komputera.",
           "androidApkLabel": "Android APK",
           "b5a2ed83ff": "App Store",
           "d4f2b65f30": "Pokaż skrót Orca Mobile w panelu bocznym.",
           "e7a3ae8c4e": "Urządzenia mobilne",
           "installIntro": "Zainstaluj aplikację Orca Mobile:",
           "installOutro": ", a następnie sparuj telefon poniżej.",
-          "signInOutro": ", a następnie zaloguj się lub sparuj telefon poniżej."
+          "signInAsOutro": ", a następnie zaloguj się jako {{email}} lub sparuj poniżej."
         },
         "NotificationHostToggles": {
           "machines": "Komputery",
@@ -9718,7 +9759,8 @@
           "grokSignedOut": "Nie zalogowano do Grok CLI na {{server}}",
           "grokSignedOutHelp": "Uruchom grok login na {{server}}, a następnie kliknij tutaj Odśwież użycie.",
           "grokSubtitle": "Pokazuje użycie Grok CLI zgłoszone przez {{server}}.",
-          "signedInOnHost": "Zalogowano na hoście {{server}}"
+          "signedInOnHost": "Zalogowano na hoście {{server}}",
+          "permissionNeededHelp": "System macOS może zapytać o dostęp do wpisu Cursor w Pęku kluczy na hoście {{server}}. Odpowiedz tam i wybierz „Zawsze pozwalaj”, aby komunikat pojawił się tylko raz."
         },
         "RemoteServerUpdateDialog": {
           "checking": "Sprawdzanie sparowanych serwerów…",
@@ -10199,7 +10241,6 @@
           "8b017f2506": "Eksperymentalne",
           "9907545fa3": "Powiadomienia",
           "9b83cc62c2": "Uprawnienia prywatności macOS dla narzędzi deweloperskich uruchamianych z terminala.",
-          "a737a4bb22": "Skróty klawiszowe do typowych działań.",
           "acc7bbdefd": "Naciśnij ponownie ESC, aby wyjść z ustawień",
           "ad9788036f": "Strona główna, sposób otwierania linków i pliki cookie sesji.",
           "b07041697f": "Połącz GitHub, GitLab, Linear i usługi hostingu kodu źródłowego.",
@@ -10280,7 +10321,6 @@
         "ShortcutFilterRail": {
           "02dc7d4251": "Znajdź skróty",
           "1d5634ba31": "Skrót z grupy {{value0}}",
-          "28b63545bf": "Status",
           "8a1e78c14b": "Filtry statusu skrótów",
           "df8466f3fc": "Wyczyść wyszukiwanie skrótów",
           "f733c4b89f": "Szukaj polecenia lub klawiszy",
@@ -10309,20 +10349,15 @@
           "0762983d13": "Najpierw terminal",
           "0f55c6f15c": "Wybierz, co obsługuje skrót, gdy używają go zarówno Orca, jak i terminal.",
           "63308571d8": "Najpierw Orca",
-          "7d81bebd89": "Skróty terminala",
-          "c43c7ff5f9": "Priorytet skrótów"
+          "7d81bebd89": "Skróty terminala"
         },
         "ShortcutsPane": {
           "25b0004fbf": "Aktywny w terminalu",
           "2a0e8aeccf": "Najpierw Orca",
-          "38e86e206a": "Dostosuj skróty wizualnie lub edytuj plik",
           "3c0fac059a": "Działa także wtedy, gdy fokus klawiatury jest w terminalu.",
-          "4b7ae34062": "bezpośrednio.",
           "5c65d5db9d": "Najpierw terminal",
           "781cb74d22": "Działa w panelach terminala.",
-          "9a3a3ca03d": "Skróty klawiszowe",
           "cb02e00202": "Terminal",
-          "d8c988dab4": "~/.orca/keybindings.json",
           "dfa8ff612f": "Działa także wtedy, gdy fokus klawiatury jest w terminalu lub TUI.",
           "errors": {
             "disableFailed": "Nie udało się wyłączyć skrótu.",
@@ -13365,7 +13400,10 @@
           "windowsNoExtractor": "Na tym hoście z systemem Windows nie ma ani tar.exe, ani polecenia Expand-Archive z PowerShell, więc Orca nie może rozpakować tam swojego serwera. Zainstaluj na hoście Windows PowerShell 5.1, a potem połącz ponownie.",
           "unsavedEditsAfterRestart": "Niezapisane zmiany w przeniesionych projektach pojawią się po ponownym uruchomieniu Orca.",
           "behindStartFailed": "Na tym hoście działa starsza wersja serwera Orca niż ta dołączona do aplikacji. Dwie próby uruchomienia nowej wersji zakończyły się niepowodzeniem. Wybierz „Zaktualizuj serwer”, aby spróbować ponownie.",
-          "setupStopUnmanagedRuntime": "Wygląda na to, że serwer Orca uruchomiony poza tą aplikacją nadal korzysta z danych Orca na tym hoście. Zatrzymaj go na hoście, a następnie połącz się ponownie. Nazwę procesu znajdziesz w szczegółach tego hosta w sekcji Ustawienia > Hosty SSH."
+          "setupStopUnmanagedRuntime": "Wygląda na to, że serwer Orca uruchomiony poza tą aplikacją nadal korzysta z danych Orca na tym hoście. Zatrzymaj go na hoście, a następnie połącz się ponownie. Nazwę procesu znajdziesz w szczegółach tego hosta w sekcji Ustawienia > Hosty SSH.",
+          "hostDiskFull": "Serwer Orca nie działa na hoście {{host}}, ponieważ dysk jest pełny. Zwolnij na nim miejsce, a następnie połącz się ponownie.",
+          "hostNoWrite": "Serwer Orca nie działa na hoście {{host}}, ponieważ Orca nie może zapisywać w swoim folderze. Nadaj swojemu kontu uprawnienia do zapisu w tym folderze. Jeśli serwer nie uruchomi się sam, połącz się ponownie.",
+          "programMissing": "Serwer Orca nie działa na hoście {{host}}, ponieważ brakuje jego plików lub nie można ich odczytać. Połącz się, aby zainstalować je ponownie."
         },
         "sshManagedHostRemove": {
           "2ca95e9fd7": "Zarządzaj serwerami zdalnymi",
@@ -16352,7 +16390,8 @@
             "title": "Użycie",
             "usageDetails": "Szczegóły i historia użycia",
             "usageUnavailable": "Dane o użyciu niedostępne",
-            "wslUsageNotShown": "Użycie WSL nie jest jeszcze pokazywane"
+            "wslUsageNotShown": "Użycie WSL nie jest jeszcze pokazywane",
+            "clickToRead": "Kliknij, aby odczytać użycie"
           },
           "WorkspaceSpaceCompactPanel": {
             "0582df6d2e": "Skanuj",
@@ -16569,7 +16608,11 @@
                 "label": "Logowanie wygasło",
                 "message": "Uruchom cursor-agent login w terminalu na komputerze, na którym działa Orca, a następnie ponów pobieranie danych o użyciu."
               },
-              "plan": "Plan"
+              "plan": "Plan",
+              "permission": {
+                "label": "Jeszcze nie odczytano",
+                "message": "Odśwież użycie Cursor w Orca na komputerze Mac, aby je odczytać. System macOS może zapytać o dostęp do wpisu Cursor w Pęku kluczy. Wybierz „Zawsze pozwalaj”, aby komunikat pojawił się tylko raz."
+              }
             },
             "d1b7f509ac": "Uruchom grok w terminalu na komputerze, na którym działa Orca, i poczekaj na jego start. Jeśli pojawi się monit, dokończ logowanie, a następnie ponów pobieranie danych o użyciu. Nie musisz wysyłać wiadomości na czacie.",
             "d1e442a9e5": "Wygasa teraz",
@@ -17148,7 +17191,8 @@
             "title": "Problem z terminalem",
             "wslBridgeDistroMissing": "Pliki tego projektu znajdują się w tej dystrybucji. Jeśli została usunięta, zainstaluj ją ponownie lub zaimportuj albo usuń projekt z Orca.",
             "wslStartRetryHint": "WSL zbyt długo nie odpowiadał. Gdy WSL będzie gotowy, ponowienie próby uruchomi ten terminal jeszcze raz i wykona wszelkie polecenia, które nadal na niego czekają.",
-            "hostStoppedIdle": "Ten host zatrzymał się podczas bezczynności. Otwórz jego obszar roboczy lub uruchom terminal, aby uruchomić go ponownie."
+            "hostStoppedIdle": "Ten host zatrzymał się podczas bezczynności. Otwórz jego obszar roboczy lub uruchom terminal, aby uruchomić go ponownie.",
+            "ownerSilentDaemon": "Usługa terminali nie odpowiada. Ten terminal może nadal w niej działać. Uruchom usługę ponownie, aby znów korzystać z terminali. Ponowne uruchomienie zakończy działanie otwartych terminali i agentów."
           },
           "TerminalLinkActionPopover": {
             "copied": "Skopiowano",
@@ -17181,7 +17225,6 @@
           },
           "TerminalPane": {
             "7dbbfcbecc": "Tytuł panelu",
-            "ac112e9036": "Usuń tytuł",
             "cc5a2dc706": "Edytuj tytuł panelu: {{value0}}",
             "f984ab2a30": "Usuń tytuł panelu: {{value0}}"
           },
@@ -17937,7 +17980,8 @@
           "wslNotResponding": "WSL ({{distro}}) nie odpowiedział na czas. Być może nadal się uruchamia; odśwież, aby spróbować ponownie.",
           "wslNotRespondingRetry": "WSL ({{distro}}) nie odpowiedział na czas. Być może nadal się uruchamia; spróbuj ponownie.",
           "wslRegistrationUnavailable": "Rejestracja CLI w WSL jest niedostępna.",
-          "wslWindowsOnly": "Rejestracja CLI w WSL jest dostępna tylko w systemie Windows."
+          "wslWindowsOnly": "Rejestracja CLI w WSL jest dostępna tylko w systemie Windows.",
+          "failedUpdateCopy": "Orca działa z tymczasowego folderu pozostałego po nieudanej aktualizacji. Zainstaluj ponownie Orca, aby korzystać z CLI w innych terminalach."
         }
       },
       "clientCreationActionPolicy": {
@@ -18940,7 +18984,7 @@
             }
           },
           "preservedBranchCleanupHostAmbiguous": "Oczekuje wiele operacji usunięcia zachowanego brancha „{{value0}}”; wskaż host.",
-          "runtimeScopeForbiddenDescription": "Obszary robocze są niedostępne przy parowaniu z zakresem mobilnym. Połącz się ponownie za pomocą linku dostępu przez przeglądarkę z sekcji Ustawienia → Środowiska uruchomieniowe → Udostępnij ten serwer Orca.",
+          "runtimeScopeForbiddenDescription": "Obszary robocze nie są dostępne przy dostępie mobilnym. Na komputerze, na którym działa Orca, przejdź do sekcji Ustawienia → Zdalne hosty → Ten komputer i utwórz link. Użyj go, aby połączyć się tu ponownie.",
           "runtimeScopeForbiddenTitle": "To połączenie ma ograniczony dostęp (mobilny)",
           "localBaseRefShallowDetail": "Nie ma to wpływu na nowy obszar roboczy. Pobieranie odbywa się w terminalu i w przypadku dużych repo może trochę potrwać. Przy następnym tworzeniu obszaru roboczego Orca ponownie spróbuje zaktualizować {{value0}}.",
           "localBaseRefShallowReason": "Pobrano tylko część historii tego repo. Pobierz pozostałą część, aby Orca mogła na bieżąco aktualizować {{value0}}.",
@@ -19230,7 +19274,8 @@
       "wslMoveOwnedByHost": "Projekt tej automatyzacji działa teraz na swoim hoście WSL, który uruchamia tam tę automatyzację. Orca nie uruchamia już tej kopii lokalnej.",
       "hooksReviewBlocked": "Agent czeka, aż ktoś sprawdzi nowe lub zmienione hooki („Hooks need review”). Otwórz to uruchomienie, a następnie oznacz te hooki jako zaufane albo usuń te hooki. Zaplanowane uruchomienia nadal będą się odbywać i zakończą się powodzeniem, gdy nic nie będzie wymagało sprawdzenia.",
       "mailSenderNotConfirmed": "Nowa wiadomość e-mail pasowała do tej reguły, ale Orca nie mogła potwierdzić jej nadawcy na podstawie kontroli Gmaila, więc wiadomość została pominięta.",
-      "chatMoveInProgress": "Ten czat jest przenoszony. Nie wysłano żadnej wiadomości."
+      "chatMoveInProgress": "Ten czat jest przenoszony. Nie wysłano żadnej wiadomości.",
+      "gitIndexLocked": "Plik index.lock narzędzia Git blokuje ten obszar roboczy, dlatego Orca pominęła to uruchomienie. Poczekaj, aż Git zakończy działanie. Jeśli nie działa tu żadne polecenie Git, usuń ten plik i spróbuj ponownie. Aby go znaleźć, uruchom w obszarze roboczym: git rev-parse --git-path index.lock"
     },
     "setupTrust": {
       "approved": "Konfiguracja zatwierdzona. Późniejsze uruchomienia tej automatyzacji będą ją wykonywać.",
@@ -19266,7 +19311,23 @@
       "threadNeedsCloud": "Orca Cloud jeszcze tego nie obsługuje.",
       "typeChannel": "Wpisz nazwę kanału lub wklej link.",
       "useTyped": "Użyj „{{place}}”"
-    }
+    },
+    "batch": {
+      "deleteConfirm_one": "Usuń {{count}} automatyzację",
+      "deleteConfirm_other": "Usuń automatyzacje ({{count}})",
+      "deleteDescription": "Usuwa ich historię uruchomień. Obszary robocze pozostają.",
+      "deleteTitle_one": "Usunąć {{count}} automatyzację?",
+      "deleteTitle_other": "Usunąć automatyzacje ({{count}})?",
+      "delete_one": "Usuń {{count}} automatyzację…",
+      "delete_other": "Usuń automatyzacje ({{count}})…",
+      "failed": "Nie udało się zmienić {{names}}: {{reason}}",
+      "more": "i jeszcze {{count}}",
+      "pause_one": "Wstrzymaj {{count}} automatyzację",
+      "pause_other": "Wstrzymaj automatyzacje ({{count}})",
+      "resume_one": "Wznów {{count}} automatyzację",
+      "resume_other": "Wznów automatyzacje ({{count}})"
+    },
+    "omittedRules": "Nie uruchomi się przy tych zdarzeniach: jej host ma więcej reguł zdarzeń, niż pozwala Orca Cloud. Wstrzymaj lub usuń nieużywane reguły, aby zwolnić miejsce."
   },
   "backgroundWorkerPaused": {
     "description": "Odzyskiwanie czatów Claude jest wyłączone, dopóki nie ponowisz próby. Kopiowanie, przewijanie wstecz i skanowanie miejsca na dysku zostaną wznowione, gdy uruchomisz je ponownie.",
@@ -19314,7 +19375,6 @@
       "addByUrl": "Dodaj przez URL",
       "addedCount": "Dodane: {{count}}",
       "appsCaption": "Aplikacje",
-      "back": "Wstecz",
       "cantReach": "Nie można połączyć się z {{app}}",
       "categories": "Kategorie",
       "category": {
@@ -19432,7 +19492,6 @@
           "hostHint": "Dla instancji self-managed lub Dedicated. W przypadku GitLab.com pozostaw puste.",
           "hostLabel": "Adres GitLab (opcjonalnie)"
         },
-        "hostInvalid": "Wpisz nazwę hosta, np. {{example}}.",
         "intercom": {
           "siteLabel": "Region Intercom"
         },
@@ -19585,7 +19644,6 @@
       "deleteConfirm_other": "Usuń boty: {{count}}",
       "deleteCount_one": "Usuń {{count}} bota…",
       "deleteCount_other": "Usuń boty: {{count}}…",
-      "deleteDescription": "Ich foldery pozostaną na dysku wraz z duszą i pamięcią: {{names}}.",
       "deleteDisabled": "Usuń boty…",
       "deleteTitle_one": "Usunąć {{count}} bota?",
       "deleteTitle_other": "Usunąć wybrane boty ({{count}})?",
@@ -19597,7 +19655,27 @@
       "pauseDisabled": "Wstrzymaj boty",
       "resumeCount_one": "Wznów {{count}} bota",
       "resumeCount_other": "Wznów boty: {{count}}",
-      "unmuteCount": "Wyłącz wyciszenie powiadomień dla wybranych: {{count}}"
+      "unmuteCount": "Wyłącz wyciszenie powiadomień dla wybranych: {{count}}",
+      "bothBins": "Ich pliki zostaną przeniesione do Kosza.",
+      "botsOnly_one": "To trwale usunie tego bota.",
+      "botsOnly_other": "To trwale usunie wybrane boty (liczba: {{count}}).",
+      "changed": "Coś się zmieniło, więc te boty nie zostały jeszcze usunięte.",
+      "chatsShared_one": "To trwale usunie tego bota oraz czaty wszystkich osób z tym botem.",
+      "chatsShared_other": "To trwale usunie wybrane boty (liczba: {{count}}) oraz czaty wszystkich osób z tymi botami.",
+      "chats_one": "To trwale usunie tego bota i wszystkie jego czaty.",
+      "chats_other": "To trwale usunie wybrane boty (liczba: {{count}}) i wszystkie ich czaty.",
+      "deleted": "Usunięto: {{names}}.",
+      "filesStay": "Ich pliki pozostaną na swoim miejscu.",
+      "noTrash": "Ich pliki pozostaną na tamtym komputerze.",
+      "notDeleted": "Nie usunięto: {{names}}.",
+      "olderExcept": "Ich czaty również zostaną usunięte, z wyjątkiem komputerów ze starszą wersją Orca.",
+      "olderExceptShared": "Czaty wszystkich osób z tymi botami również zostaną usunięte, z wyjątkiem komputerów ze starszą wersją Orca.",
+      "olderStay": "Ich czaty i pliki pozostaną na miejscu.",
+      "recycleBin": "Ich pliki zostaną przeniesione do Kosza.",
+      "someFilesStay": "Część ich plików pozostanie na swoim miejscu.",
+      "trash": "Ich pliki zostaną przeniesione do Kosza.",
+      "unclear_one": "Nie udało się potwierdzić usunięcia bota {{names}}.",
+      "unclear_other": "Nie udało się potwierdzić usunięcia botów: {{names}}."
     },
     "chat": {
       "emptySubtitle": "Zapytaj bota {{name}} o cokolwiek. Pamięta to, co ważne, we wszystkich czatach.",
@@ -19624,7 +19702,8 @@
       "mentionPlaceholder": "Zapytaj o cokolwiek, @ lub /",
       "mentionStateTitle": "{{name}}: {{why}}",
       "mentionUnreachable": "Nieosiągalny",
-      "nothingToReport": "Nic do zgłoszenia"
+      "nothingToReport": "Nic do zgłoszenia",
+      "mentionNameOnHost": "{{name}} na {{host}}"
     },
     "chatAgentSwitch": {
       "defaultStays": "Domyślny agent bota {{name}} to nadal {{agent}}. Aby to zmienić, przełącz agenta w czacie głównym.",
@@ -19698,7 +19777,9 @@
       "untitled": "Nowy czat",
       "waiting": "Czeka na Ciebie",
       "workers": "Agenci roboczy",
-      "kindPlugin": "Aplikacja czatu"
+      "kindPlugin": "Aplikacja czatu",
+      "needsYouCount_one": "Wymaga Twojej uwagi: {{count}}",
+      "needsYouCount_other": "Wymaga Twojej uwagi: {{count}}"
     },
     "cloudSignIn": {
       "accessRequests": "Prośby o dostęp wymagają zalogowania się do Orca.",
@@ -19917,7 +19998,8 @@
         "unlinked": "Połącz swoje konto Discord, aby bot mógł odpowiadać na serwerze {{server}}.",
         "yourDefaultHere": "Twój bot domyślny tutaj: {{name}}",
         "removeLastNote": "Osoby z serwera {{server}} nie będą już mogły zadawać pytań botowi {{name}}, a jego lista osób i ról z Discorda zostanie tutaj wyczyszczona. Orca odłączy serwer {{server}} od Twojego konta, ale pozostanie na Discordzie, jeśli nadal korzysta z niego inne konto Orca.",
-        "removeTeammateNote": "Osoby na serwerze {{server}} nie będą już mogły zadawać pytań botowi {{name}}. Lista osób i ról z serwisu Discord przypisanych tutaj do tego bota zostanie wyczyszczona."
+        "removeTeammateNote": "Osoby na serwerze {{server}} nie będą już mogły zadawać pytań botowi {{name}}. Lista osób i ról z serwisu Discord przypisanych tutaj do tego bota zostanie wyczyszczona.",
+        "removeSharedNote": "Osoby na serwerze {{server}} nie będą już mogły pytać bota {{name}}, a przypisane mu tutaj osoby i role z Discorda zostaną usunięte. Twoje konto pozostanie połączone z serwerem {{server}}; odłącz ten serwer w sekcji Ustawienia › Bots › Discord, jeśli żaden inny komputer z niego nie korzysta."
       },
       "whoCanAsk": {
         "add": "Dodaj osoby lub role z Discord",
@@ -20045,7 +20127,13 @@
       "mcpServerStale": "Od otwarcia edytora zmieniono konfigurację tego serwera. Przed zapisaniem ponownie otwórz edytor.",
       "toolsChanged": "Od otwarcia tego edytora zmieniły się narzędzia. Przed zapisaniem zamknij edytor i otwórz go ponownie.",
       "agentDisabledNoAlternatives": "Agent bota „{{agent}}” jest wyłączony w Ustawieniach agentów na tym hoście. Na tym hoście nie ma obecnie żadnych agentów bota gotowych do uruchomienia.",
-      "agentDisabledWithAlternatives": "Agent bota „{{agent}}” jest wyłączony w Ustawieniach agentów na tym hoście. Dostępni agenci na tym hoście: {{agents}}."
+      "agentDisabledWithAlternatives": "Agent bota „{{agent}}” jest wyłączony w Ustawieniach agentów na tym hoście. Dostępni agenci na tym hoście: {{agents}}.",
+      "deleteChatsUnavailable": "Orca nie może teraz otworzyć czatów tego bota, więc nic nie zostało usunięte.",
+      "deleteRecycleBinFailed": "Jakiś program może nadal mieć otwarty jeden z jego plików, więc nic nie zostało usunięte. Zamknij go i spróbuj ponownie.",
+      "deleteSharedWorkspace": "Inny bot korzysta z obszaru roboczego tego bota, więc nie można go usunąć.",
+      "deleteTrashFailed": "Nie udało się przenieść jego plików do Kosza, więc nic nie zostało usunięte.",
+      "deleteUnfinished": "Nie udało się usunąć jednego z czatów tego bota. Usuń bota ponownie, aby dokończyć.",
+      "deleteWorkerRunning": "W jego folderze nadal działa agent roboczy, którego ten bot nie uruchomił. Zatrzymaj go, a następnie usuń bota."
     },
     "files": {
       "tab": "Pliki"
@@ -20176,12 +20264,6 @@
         "removeLastNote": "Nie będzie już można zadawać temu botowi pytań w serwisie GitHub. Lista osób z serwisu GitHub przypisanych do bota zostanie wyczyszczona. Tylko właściciel może przywrócić połączenie z serwisem GitHub.",
         "removeOrgNote": "Osoby w organizacji {{org}} nie będą już mogły zadawać temu botowi pytań w serwisie GitHub. Lista osób z serwisu GitHub przypisanych do bota w tej organizacji zostanie wyczyszczona. Aplikacja Orca pozostanie tam zainstalowana."
       },
-      "ghSignedOut": {
-        "copy": "Kopiuj {{text}}",
-        "line": "Wylogowano z gh ({{host}}). Uruchom tam <code>gh auth login</code>.",
-        "status": "Wylogowano z gh ({{host}})",
-        "thisComputer": "ten komputer"
-      },
       "pill": {
         "added": "Dodano: {{names}}",
         "addedRepositories_one": "Dodano {{count}} repozytorium",
@@ -20281,7 +20363,8 @@
       "updateToSetUpNewApp": "Zaktualizuj Orca (host: {{host}}), aby skonfigurować nową aplikację Google.",
       "useAnother": "Użyj innego konta",
       "useAnotherSignIn": "Zaloguj się przez Google",
-      "useAnotherSignInDetail": "Używa Twojej obecnej aplikacji Google"
+      "useAnotherSignInDetail": "Używa Twojej obecnej aplikacji Google",
+      "cleanupUnconfirmed": "Usunięto bota. Niektóre dane konfiguracji Google mogą nadal być zapisane na hoście."
     },
     "googleSetup": {
       "account": {
@@ -20476,7 +20559,6 @@
       "repliesValue": "Odpowiedzi: {{value0}}",
       "replyToValue": "Odpowiedz botowi {{value0}}",
       "retryOpen": "Spróbuj ponownie",
-      "sameComputer": "Boty w grupie muszą być na tym samym komputerze.",
       "save": "Zapisz",
       "saving": "Zapisywanie…",
       "startAConversationWithThisGroupMentionBots": "Rozpocznij rozmowę z tą grupą. Wspominaj boty za pomocą @Name lub @everyone.",
@@ -20492,7 +20574,9 @@
       "useEachBotSNativeSessionForCommands": "Do poleceń używaj natywnej sesji każdego bota.",
       "useSuggestion": "Użyj „{{name}}”",
       "whoAnswers": "Kto domyślnie odpowiada",
-      "you": "Ty"
+      "you": "Ty",
+      "changeOnGroupComputer": "Aby dodać lub usunąć boty, które nie znajdują się na komputerze {{host}}, otwórz na nim tę grupę w Orca.",
+      "notChangeableHere": "Botów, które nie znajdują się na komputerze grupy, nie można stąd zmieniać."
     },
     "handToBot": {
       "agents": "Liczba agentów, którzy nadal działają i będą pracować dla bota: {{n}}.",
@@ -20573,7 +20657,6 @@
       "needsYouHeading_other": "Sprawy wymagające Twojej uwagi: {{count}}",
       "openHome": "Otwórz stronę główną bota {{name}}",
       "review": "Przejrzyj",
-      "signIn": "Musisz się zalogować",
       "wantsApproval": "Czeka na Twoje zatwierdzenie"
     },
     "imessage": {
@@ -20957,9 +21040,6 @@
         "planLimitDetail": "W ramach firmowego planu {{service}} wyczerpano miesięczny limit użycia aplikacji.",
         "planLimitReached": "Osiągnięto limit planu {{service}}"
       },
-      "service": {
-        "combined": "Feishu / Lark"
-      },
       "whoCanAsk": {
         "addPeopleOrGroups": "Dodaj osoby lub grupy",
         "groupNoteMany": "Każda osoba z grup {{groups}} może pytać, oznaczając {{name}} za pomocą @ w tych grupach. Nie może wysyłać botowi wiadomości bezpośrednich ani zatwierdzać działań.",
@@ -20978,6 +21058,9 @@
         "searchInWithGroups": "Szukaj grup lub osób w organizacji {{org}}",
         "findColleagues": "Aby wyszukać dowolnego współpracownika po imieniu i nazwisku, <permissions>zezwól tej aplikacji na wyszukiwanie osób</permissions>",
         "noMatchColleaguesDetail": "Pojawiają się tu grupy, do których należy {{name}}, oraz osoby, które może wyszukać w {{org}}."
+      },
+      "manual": {
+        "copyPairingCode": "Kopiuj wiadomość do parowania"
       }
     },
     "linear": {
@@ -21002,6 +21085,14 @@
       "whoCanAsk": {
         "needsSetup": "Dokończ konfigurację, aby powiązać swoje konto Linear w obszarze roboczym {{workspace}}, a następnie wybierz tutaj osoby.",
         "noMatchDetail": "Można dodawać członków i gości obszaru roboczego {{workspace}} w Linear. Inne osoby otrzymają publiczną odpowiedź z sugestią, by zwrócić się do Ciebie."
+      },
+      "worksAs": {
+        "account": "Działa jako {{name}} — Twoje konto Linear zalogowane na tym komputerze.",
+        "accountOnHost": "Działa jako {{name}} — Twoje konto Linear zalogowane na komputerze {{host}}.",
+        "bot": "Działa jako {{bot}} (przez Orca).",
+        "botSignIn": "Działa jako {{bot}} (przez Orca). <action>Zaloguj się do Linear</action>, aby działał jako Ty.",
+        "stopped": "Sesja logowania użytkownika {{name}} przestała działać. Bot {{bot}} nie wykonuje żadnych działań w Linear do czasu ponownego połączenia.",
+        "stoppedConnect": "Sesja logowania użytkownika {{name}} przestała działać. Bot {{bot}} nie wykonuje żadnych działań w Linear do czasu ponownego połączenia. <action>Połącz ponownie</action>"
       }
     },
     "lookSteps": {
@@ -21020,7 +21111,6 @@
       "access": "{{person}} prosi o dostęp",
       "actionFor": "{{action}}: {{title}}",
       "chat": "Twój czat z botem {{name}}",
-      "connector": "{{name}} wymaga ponownego zalogowania się lub naprawy.",
       "fixConnector": "Otwórz {{name}}",
       "open": "Otwórz",
       "openRun": "Otwórz uruchomienie",
@@ -21029,8 +21119,6 @@
       "permission": "Wymagana zgoda",
       "permissionTool": "Wymagana zgoda · {{tool}}",
       "runSignIn": "Nie można uruchomić, dopóki się nie zalogujesz.",
-      "signIn": "{{name}} wymaga zalogowania się.",
-      "signInAgain": "{{name}} wymaga ponownego zalogowania się.",
       "waiting": "Czeka na Ciebie",
       "whereItRuns": "{{need}} · otwórz tam, gdzie działa",
       "worker": "Agent roboczy: {{name}}"
@@ -21185,7 +21273,8 @@
       "answerRefused": "Aplikacja {{app}} ją odrzuciła. Odpowiedź jest w Orca.",
       "answerTooOld": "Aplikacja {{app}} nie przyjęła jej w ciągu doby. Odpowiedź jest w Orca.",
       "answerUnsure": "Aplikacja {{app}} nie potwierdziła tej części:",
-      "chatClosed": "Ktoś dołączył do tego czatu, więc bot już tam nie czyta ani nie pisze. Aby kontynuować wspólnie, utwórz nową grupę z botem."
+      "chatClosed": "Ktoś dołączył do tego czatu, więc bot już tam nie czyta ani nie pisze. Aby kontynuować wspólnie, utwórz nową grupę z botem.",
+      "chatStopped": "Bot {{bot}} przestał uczestniczyć w czacie bezpośrednim w aplikacji {{app}}"
     },
     "offline": "Offline",
     "options": {
@@ -21288,9 +21377,14 @@
       "shareButton": "Udostępnij",
       "tab": "Osoby",
       "title": "Osoby",
-      "viewTabs": "Wyświetl karty",
       "viewing": "Przeglądasz obszar roboczy osoby: {{name}}",
-      "youOwner": "Ty · właściciel"
+      "youOwner": "Ty · właściciel",
+      "lastChat": "Ostatni czat: {{when}}",
+      "notOpened": "Nie otwarto jeszcze bota {{name}}",
+      "workspaceFailed": "Nie udało się wczytać obszaru roboczego użytkownika {{name}}. Wróć i otwórz go ponownie.",
+      "workspaceLoading": "Wczytywanie obszaru roboczego użytkownika {{name}}…",
+      "workspaceNoHome": "{{name}} nie ma jeszcze czatu głównego. Rozpocznie się, gdy otworzy bota {{bot}}.",
+      "workspaceNoTabs": "{{name}} nie ma otwartych kart."
     },
     "pins": {
       "last": "Ostatnia oczekująca decyzja",
@@ -21324,7 +21418,9 @@
       "share": "Udostępnij…",
       "waitingCount": "Oczekiwane zdarzenia: {{count}}",
       "waitingFor": "Oczekiwanie na: {{label}}",
-      "waitingForUntil": "Oczekiwanie na: {{label}} · do {{time}}"
+      "waitingForUntil": "Oczekiwanie na: {{label}} · do {{time}}",
+      "deleteDescriptionNoPath": "Jego folder pozostaje na hoście {{host}}, wraz z duszą i pamięcią.",
+      "noLongerShared": "Nie jest już udostępniany"
     },
     "search": {
       "announcement": "{{matches}}. {{paused}}",
@@ -21420,7 +21516,9 @@
       "unreadOffline": "Plik {{file}} otworzy się, gdy host {{host}} znów będzie dostępny.",
       "whoCanAsk": "Kto może pytać",
       "youAndOthers_one": "Ty i {{count}} inna osoba",
-      "youAndOthers_other": "Ty i inne osoby: {{count}}"
+      "youAndOthers_other": "Ty i inne osoby: {{count}}",
+      "noHomeShared": "Nie można tutaj otworzyć duszy i pamięci bota {{name}}.",
+      "notYours": "Nie możesz zmienić ustawień bota {{name}}."
     },
     "share": {
       "accept": "Zaakceptuj",
@@ -21453,7 +21551,9 @@
         "pausesThere": "Bot wstrzymuje działanie, gdy ten komputer jest wyłączony.",
         "sharedWithYou": "{{owner}} udostępnia Ci tego bota",
         "uses": "Używa",
-        "view": "Zobacz zaproszenie"
+        "view": "Zobacz zaproszenie",
+        "membersSeeOwnChats": "Osoby mogące edytować bota {{name}} widzą wszystkie jego czaty. Pozostali widzą tylko własne.",
+        "ownChats": "Otrzymujesz własne czaty na komputerze użytkownika {{owner}}, korzystając z kont użytkownika {{owner}}."
       },
       "isShared": "Bot {{name}} jest udostępniony",
       "linkNoLongerAvailable": "Ten link udostępniania nie jest już dostępny.",
@@ -21515,7 +21615,8 @@
     },
     "sharedAgents": {
       "ownerOffline": "Komputer użytkownika {{ownerName}} jest offline",
-      "unshared": "Ten agent nie jest już udostępniany."
+      "unshared": "Ten agent nie jest już udostępniany.",
+      "removeEnded": "Usuń {{bot}} z Orca"
     },
     "sharingPage": {
       "add": "Dodaj",
@@ -22471,7 +22572,8 @@
     "member": {
       "adminOnly": "Tylko administrator może to zrobić.",
       "askAdmin": "Tylko administrator może to zrobić. Poproś o to: {{names}}.",
-      "teamPaused": "Komputer tego agenta nie może teraz sprawdzić Twojego zespołu. Możesz z niego ponownie korzystać, gdy znów będzie to możliwe."
+      "teamPaused": "Komputer tego agenta nie może teraz sprawdzić Twojego zespołu. Możesz z niego ponownie korzystać, gdy znów będzie to możliwe.",
+      "teamOwnerLeft": "{{owner}} nie należy już do zespołu {{team}}, więc nie możesz teraz korzystać z bota {{bot}}."
     },
     "pluginChat": {
       "blocked": "{{app}} nie wpuszcza {{name}}.",
@@ -22487,6 +22589,63 @@
       "whoCanAsk": {
         "notYet": "Osoby będzie można tu dodać, gdy napiszą do {{name}} w {{app}}."
       }
+    },
+    "chatShare": {
+      "ended": "Czat „{{title}}” nie jest już Ci udostępniany.",
+      "everyone": "Wszyscy z dostępem do bota {{name}}",
+      "failed": "Nie udało się zmienić ustawień udostępniania tego czatu",
+      "note": "Mogą przeczytać cały czat i w nim pisać.",
+      "share": "Udostępnij czat",
+      "sharedWithEveryone": "Udostępniono wszystkim z dostępem do bota {{name}}"
+    },
+    "delete": {
+      "agentCopies_one": "{{agents}} zachowuje własną kopię czatów.",
+      "agentCopies_other": "{{agents}} zachowują własne kopie czatów.",
+      "changed": "Coś się zmieniło, więc bot {{name}} nie został jeszcze usunięty.",
+      "chats": "To trwale usunie bota {{name}} i wszystkie jego czaty.",
+      "chatsShared": "To trwale usunie bota {{name}} oraz czaty wszystkich osób z tym botem.",
+      "copiesLeft": "Niektóre czaty mogą nadal znajdować się w {{agents}}.",
+      "inUse": "Jego folder pozostanie na miejscu, ponieważ zawiera projekt lub obszar roboczy.",
+      "noTrash": "Jego pliki pozostaną na tamtym komputerze.",
+      "notItsOwn": "Jego folder pozostanie na miejscu, ponieważ może go używać coś innego.",
+      "recycleBin": "Jego pliki zostaną przeniesione do Kosza.",
+      "trash": "Jego pliki zostaną przeniesione do Kosza."
+    },
+    "wish": {
+      "about": "{{what}}, autor prośby: {{name}}",
+      "approve": "Zatwierdź",
+      "approvedBy": "Zatwierdzone przez: {{name}}",
+      "askAdd": "Dodać ten wiersz?",
+      "askChange": "Zmienić ten wiersz?",
+      "askConflict": "Którą wersję zostawić?",
+      "askForget": "Zapomnieć o tym?",
+      "askGone": "Co zrobić?",
+      "askRemember": "Zapamiętać to?",
+      "askRemove": "Usunąć ten wiersz?",
+      "askSeveral": "Wprowadzić tę zmianę?",
+      "both": "Obie wersje, {{bot}} je połączy",
+      "close": "Zamknij",
+      "conflict": "Propozycja ({{name}}) koliduje z nowszą zmianą ({{other}}).",
+      "decline": "Odrzuć",
+      "declinedBy": "Odrzucone przez: {{name}}",
+      "declines": "Prośba ({{name}}) zostanie odrzucona.",
+      "lineGone": "Ten wiersz został od tego czasu zmieniony lub usunięty.",
+      "listConflict": "Konflikt ({{file}}): {{title}}",
+      "memory": "Pamięć",
+      "original": "Oryginalny wiersz",
+      "saving": "Orca nie może jeszcze potwierdzić, czy to zostało zapisane",
+      "somebody": "Ktoś",
+      "soul": "Dusza",
+      "theirs": "Wersja: {{name}}",
+      "there": "To jest już zapisane.",
+      "today": "Obecny wiersz",
+      "todayFor": "{{file}} obecnie, zatwierdzone dla: {{name}}",
+      "unchangedLines": "Pokaż niezmienione wiersze: {{count}}",
+      "unread": "Nie można teraz odczytać: {{file}}.",
+      "wantedBy": "Zgłoszone przez: {{name}}",
+      "wordsGo": "Fragment „{{words}}” ({{name}}) zniknie.",
+      "working": "{{name}} nad tym pracuje",
+      "you": "Ty"
     }
   },
   "browser": {
@@ -23096,7 +23255,8 @@
         "stackAutoMergeUnsupported": "GitHub nie obsługuje automatycznego merge dla pull requestów ułożonych w stos.",
         "stackMergeInvalidResponse": "GitHub zwrócił nieprawidłową odpowiedź dotyczącą merge stosu.",
         "stackMergePending": "GitHub nadal wykonuje merge tego stosu. Odśwież, aby sprawdzić stan.",
-        "unexpectedResponse": "Nieoczekiwana odpowiedź z GitHub"
+        "unexpectedResponse": "Nieoczekiwana odpowiedź z GitHub",
+        "checksHeadChanged": "Pull request został zaktualizowany do nowszego commitu. Przejrzyj najnowsze kontrole przed ponownym uruchomieniem."
       },
       "gitlab": {
         "commentBodyRequired": "Treść komentarza jest wymagana",
@@ -23142,7 +23302,6 @@
   "common": {
     "close": "Zamknij",
     "copy": "Kopiuj",
-    "loading": "Wczytywanie…",
     "new": "Utwórz",
     "retry": "Spróbuj ponownie",
     "save": "Zapisz",
@@ -23225,10 +23384,12 @@
       "noContext": "Brak kontekstu sesji, który pozwoliłby kontynuować w nowej sesji.",
       "onlySourceFamilyDetected": "Na hoście tego obszaru roboczego są dostępni tylko agenci, którzy dzielą limit użycia z {{agent}}. Włącz lub zainstaluj innego agenta.",
       "preparingContext": "Przygotowywanie zapisanego kontekstu czatu…",
-      "sent": "Kontekst sesji wysłano do {{agent}} w nowej sesji.",
       "startSessionSentence": "Rozpocznij sesję",
       "starting": "Uruchamianie…",
-      "untitledSession": "Bieżąca sesja"
+      "untitledSession": "Bieżąca sesja",
+      "openWorkspace": "Otwórz",
+      "openWorkspaceNamed": "Otwórz {{workspace}}",
+      "sentShort": "Wysłano kontekst do: {{agent}}"
     },
     "automations": {
       "chat": "Czat",
@@ -23508,7 +23669,6 @@
         "foldedCount_other": "Liczba wiadomości: {{count}}",
         "foldedSinglePreview": "{{subject}} i jeszcze {{more}}",
         "goToAgent": "Przejdź do agenta",
-        "itemsSender": "Elementy",
         "kind": {
           "followedUp": "Kolejna wiadomość",
           "handedOff": "Przekazano",
@@ -23858,7 +24018,8 @@
         "couldNotTake": "Bot {{bot}} nie mógł tego przyjąć.",
         "handedTo": "Przekazano do",
         "notSentTo": "Nie wysłano do",
-        "paused": "Bot {{bot}} jest wstrzymany."
+        "paused": "Bot {{bot}} jest wstrzymany.",
+        "answered": "odpowiedział(a)"
       },
       "builtinSkillDescriptions": {
         "orcaCli": "Obsługuje zarządzane przez Orca worktree, konteksty folderów, terminale, repo, automatyzacje, komentarze do worktree oraz wbudowaną przeglądarkę Orca za pomocą CLI `orca`. Używaj, gdy użytkownik napisze „$orca-cli”, „worktree Orca”, „podrzędny worktree”, „uruchom codex/claude w worktree”, „odczytaj terminal Orca / czekaj na niego / wyślij do niego”, „przekaż” / „przekazanie” / „daj to innemu agentowi”, „zapytaj innego agenta / powiedz mu / wyślij mu wiadomość” (także agentowi na sparowanym serwerze Orca) lub „przeglądarka Orca”. Używaj też do otwierania, testowania, wykonywania zrzutów ekranu lub sprawdzania, jak lokalna albo zewnętrzna strona internetowa wyświetla się podczas pracy w Orca, chyba że użytkownik lub projekt wskazuje inne narzędzie przeglądarkowe; zwykłe wywołania HTTP lub API (curl, fetch) tego nie wymagają. Wybieraj to zamiast surowego git worktree, doraźnych PTY lub Computer Use, gdy w grę wchodzi stan Orca. Używaj Computer Use tylko wtedy, gdy widoczne okno wymaga sterowania GUI, którego nie zapewni CLI, system plików ani API.",
@@ -23897,7 +24058,7 @@
         "notConnected": "Nie było połączenia",
         "pairedComputer": "Sparowany komputer",
         "waitingForYou": "Czeka na Ciebie",
-        "waitingOn": "Oczekiwanie na zatwierdzenie na urządzeniu: {{computer}}"
+        "waitingForApproval": "Oczekuje na zatwierdzenie"
       },
       "commandMarker": {
         "ran": "Uruchomiono {{command}}"
@@ -24068,7 +24229,6 @@
         "uploadTooLarge": "Plik {{name}} jest za duży (maks. {{limit}})",
         "uploadUnreadable": "Nie można odczytać pliku {{name}}",
         "uploadingFile": "Przesyłanie pliku {{name}}…",
-        "uploadingLabel": "Przesyłanie",
         "viewAttachment": "Wyświetl obraz",
         "waitingForUpload": "Oczekiwanie na zakończenie przesyłania…",
         "workspaceAttachmentMismatch": "Pliki można dołączać tylko w ich źródłowym obszarze roboczym.",
@@ -24113,7 +24273,6 @@
       "connectorOffer": {
         "addOrg": "Dodaj organizację",
         "addWorkspace": "Dodaj obszar roboczy",
-        "connectService": "Połącz z {{service}}",
         "connected": "Połączono",
         "connectedIn": "Połączono: {{places}}",
         "githubAsYou": "Może też działać w GitHub w Twoim imieniu, używając Twojego logowania w gh.",
@@ -24173,7 +24332,8 @@
       "duration": {
         "hoursMinutesSeconds": "{{hours}} godz. {{minutes}} min {{seconds}} s",
         "minutesSeconds": "{{minutes}} min {{seconds}} s",
-        "seconds": "{{seconds}} s"
+        "seconds": "{{seconds}} s",
+        "hoursMinutes": "{{hours}} godz. {{minutes}} min"
       },
       "editDeliveryNotice": "Edytuj",
       "eventRow": {
@@ -24256,7 +24416,7 @@
         "compactionFailedQuoted": "Kompaktowanie nie powiodło się: {{detail}}.",
         "compactionUnconfirmed": "Nie potwierdzono ukończenia kompaktowania.",
         "conversationHeldByOrcaServer": "Własny serwer Codex aplikacji Orca nadal utrzymuje tę rozmowę. Zamknij pozostałe czaty Codex, odczekaj około dwóch minut i spróbuj ponownie.",
-        "conversationOpenElsewhere": "Ta rozmowa jest otwarta w innym oknie, terminalu lub czacie Codex. Zamknij ją tam i spróbuj ponownie.",
+        "conversationOpenElsewhere": "Ten czat jest otwarty w innej aplikacji, terminalu lub czacie. Zamknij go tam i spróbuj ponownie.",
         "conversationOpenInTerminal": "{{agent}} już prowadzi tę rozmowę w innym terminalu. Zakończ tam działanie agenta {{agent}} lub zamknij tamten terminal, aby kontynuować tutaj.",
         "couldNotRestart": "Nie udało się ponownie uruchomić agenta {{agent}}.",
         "couldNotStart": "{{agent}}: nie udało się uruchomić.",
@@ -24363,7 +24523,8 @@
         "startServerLog": "Więcej informacji znajdziesz w dzienniku serwera: logs/orcad.trace.ndjson w folderze danych Orca na tym komputerze.",
         "startServiceRestarted": "Usługa w tle Orca uruchomiła się ponownie podczas uruchamiania tego czatu.",
         "startStorageFull": "Orca nie ma już wolnego miejsca na dysku na komputerze, na którym działa ten czat.",
-        "startStorageFullStep": "Zwolnij trochę miejsca, a potem wyślij wiadomość ponownie."
+        "startStorageFullStep": "Zwolnij trochę miejsca, a potem wyślij wiadomość ponownie.",
+        "startModelProviderMissing": "{{agent}} nie może znaleźć dostawcy modelu dla tego czatu. Dodaj go z powrotem do pliku config.toml lub rozpocznij nowy czat."
       },
       "fileLinks": {
         "folderUnavailable": "Ten komputer nie może otworzyć folderu {{value0}}",
@@ -24402,7 +24563,9 @@
         "tooltip": "Utwórz fork od tej odpowiedzi. Nowy czat obejmie całą tę odpowiedź, aż do końca jej tury.",
         "unconfirmed": "{{agent}}: nie udało się potwierdzić utworzenia forka",
         "unconfirmedDetail": "Mimo to fork mógł się otworzyć. Sprawdź historię sesji, zanim utworzysz kolejny.",
-        "unknownSourceTooltip": "Fork innego czatu"
+        "unknownSourceTooltip": "Fork innego czatu",
+        "lockedAction": "Utwórz fork czatu",
+        "lockedHint": "Ten czat jest otwarty w innej aplikacji, terminalu lub czacie. Zamknij go tam lub utwórz jego fork."
       },
       "githubPeek": {
         "bareReferencesStopped": "Orca nie będzie już tworzyć linków z numerów takich jak #123",
@@ -25658,14 +25821,18 @@
         "switchAccountsAutomatically": "Przełączaj konta automatycznie",
         "switchingAutomatically": "Automatyczne przełączanie kont",
         "titleCanContinueNow": "{{agent}} może teraz kontynuować",
-        "titleIsBack": "{{agent}} znów może działać",
         "titleLimitHit": "Osiągnięto limit konta",
         "titleModelLimitHit": "Osiągnięto limit {{model}}",
         "titleUnnamedModelLimitHit": "Osiągnięto limit modelu",
         "turnOnAutoContinue": "Kontynuuj automatycznie po resecie",
         "unnamedAccountOutOfQuota": "Limit tego konta jest wyczerpany do {{time}}",
         "unnamedAccountOutOfQuotaAuto": "Limit tego konta jest wyczerpany do {{time}} · Automatycznie: {{autoTime}}",
-        "wontContinue": "Bez automatycznej kontynuacji"
+        "wontContinue": "Bez automatycznej kontynuacji",
+        "titleCreditsReset": "Dodatkowy limit użycia agenta {{agent}} został zresetowany",
+        "titleLimitReset": "Limit agenta {{agent}} został zresetowany",
+        "titleSessionReset": "Limit sesji agenta {{agent}} został zresetowany",
+        "titleWeeklyModelReset": "Tygodniowy limit modelu agenta {{agent}} został zresetowany",
+        "titleWeeklyReset": "Tygodniowy limit agenta {{agent}} został zresetowany"
       },
       "usageLimitAutoContinue": {
         "cancelFailed": "Nie udało się anulować automatycznej kontynuacji. Spróbuj ponownie.",
@@ -25786,7 +25953,9 @@
         "copyFailed": "Nie udało się skopiować",
         "loadingCommand": "Wczytywanie polecenia",
         "output": "Dane wyjściowe",
-        "preview": "Podgląd"
+        "preview": "Podgląd",
+        "needsYouCount_one": "Wymaga Twojej uwagi: {{count}}",
+        "needsYouCount_other": "Wymaga Twojej uwagi: {{count}}"
       },
       "workers": {
         "stopHelperUnconfirmed": "Orca nie może potwierdzić zatrzymania pomocnika, z którego korzysta {{agent}}.",
@@ -25909,6 +26078,18 @@
         "pairedTerminal": "Instaluje się w terminalu na komputerze, na którym działa ten czat.",
         "terminal": "Instaluje się w terminalu.",
         "website": "Otwiera stronę internetową {{agent}}."
+      },
+      "move": {
+        "cannotReach": "Nie można połączyć się z komputerem {{computer}}. Czat może już tam być.",
+        "connect": "Połącz",
+        "continueInCopy": "Kontynuuj w kopii",
+        "continuesOn": "Kontynuacja na: {{computer}}",
+        "deleted": "Ten czat został usunięty na komputerze {{computer}}.",
+        "keepHere": "Zostaw tutaj",
+        "movingTo": "Przenoszenie na {{computer}}…",
+        "notThere": "Tego czatu nie ma na komputerze {{computer}}.",
+        "tryAgain": "Spróbuj ponownie",
+        "unpaired": "Ten czat znajduje się na komputerze {{computer}}, który nie jest już sparowany."
       }
     },
     "newWorkspace": {
@@ -26319,7 +26500,11 @@
         "mcpAppsSearchMcp": "aplikacje mcp",
         "mcpAppsTitle": "Aplikacje narzędzi",
         "showMcpApp": "Pokaż",
-        "showMcpAppLabel": "Pokaż aplikacje serwera {{server}}"
+        "showMcpAppLabel": "Pokaż aplikacje serwera {{server}}",
+        "promptHistoryCopy": "Przechowuj ostatnie 50 promptów z nowych czatów na tym urządzeniu. Wyłączenie tej opcji spowoduje ich usunięcie.",
+        "promptHistorySearchPrivacy": "prywatność",
+        "promptHistorySearchRecent": "ostatnie prompty",
+        "promptHistoryTitle": "Historia promptów"
       },
       "notifications": {
         "server": {
@@ -26363,7 +26548,8 @@
       },
       "repositoryHooks": {
         "availableEnvVars": "Dostępne zmienne środowiskowe",
-        "saveFailed": "Ustawienia hooków dla {{name}} mogły nie zostać zapisane. Sprawdź je i spróbuj ponownie."
+        "saveFailed": "Ustawienia hooków dla {{name}} mogły nie zostać zapisane. Sprawdź je i spróbuj ponownie.",
+        "savedLater": "Późniejszy zapis w projekcie {{name}} powiódł się. Tekst, którego wcześniej nie udało się zapisać, nadal można skopiować."
       },
       "terminal": {
         "claudeCodeThemeSync": {
@@ -26650,7 +26836,7 @@
         "keep": {
           "activeWorkspace": "Obecnie otwarty",
           "agentRunning": "Agent działa",
-          "archiveScript": "Ma skrypt archiwizacji",
+          "archiveScript": "Może mieć skrypt archiwizacji",
           "archiveUnavailable": "Archiwizacja niedostępna",
           "botStorageUnverified": "Nie udało się zweryfikować stanu bota",
           "botWorkActive": "Praca bota nadal trwa",
@@ -26820,7 +27006,10 @@
           "scrollColorsLeft": "Przewiń kolory w lewo",
           "scrollColorsRight": "Przewiń kolory w prawo",
           "switchToChatView": "Kontynuuj w czacie",
-          "switchToTerminalView": "Kontynuuj w terminalu"
+          "switchToTerminalView": "Kontynuuj w terminalu",
+          "regenerateTitle": "Wygeneruj tytuł ponownie",
+          "regenerateTitleFailed": "Nie udało się ponownie wygenerować tytułu karty",
+          "regeneratingTitle": "Ponowne generowanie tytułu…"
         },
         "bulkClose": {
           "confirm": "Zamknij karty",
@@ -26903,7 +27092,8 @@
       "missingBaseBranchHelp": "Utwórz początkowy commit (na przykład na main) lub wybierz istniejący branch w polu „Utwórz z”, a następnie spróbuj ponownie.",
       "redoDeleteKeptChanges": "Element „{{name}}” zmienił się po przywróceniu go poleceniem Cofnij, więc polecenie Ponów go zachowało.",
       "undoCreateKeptContent": "Element „{{name}}” zawiera treść dodaną po jego utworzeniu, więc polecenie Cofnij go zachowało.",
-      "worktreeCreateFailed": "Nie udało się utworzyć worktree."
+      "worktreeCreateFailed": "Nie udało się utworzyć worktree.",
+      "orcaRestartedMayBeDone": "Orca uruchomiła się ponownie, zanim mogła to potwierdzić. Operacja mogła zostać wykonana."
     },
     "ui": {
       "dialog": {
@@ -27035,6 +27225,10 @@
           "discardedWithServer_other": "Niezapisane zmiany w plikach na tym hoście zostaną odrzucone. Liczba plików: {{count}}.",
           "tooLargeToKeep_one": "{{count}} plik jest zbyt duży, aby zachować go po zamknięciu tego komunikatu. Otwórz go teraz ponownie.",
           "tooLargeToKeep_other": "Liczba plików zbyt dużych, aby zachować je po zamknięciu tego komunikatu: {{count}}. Otwórz je teraz ponownie."
+        },
+        "lostTexts": {
+          "commitMessages_one": "Zostanie usunięta {{count}} niewysłana wiadomość commitu.",
+          "commitMessages_other": "Liczba niewysłanych wiadomości commitu, które zostaną usunięte: {{count}}."
         }
       }
     },
@@ -27310,6 +27504,16 @@
         "codeBlock": "Blok kodu",
         "insert": "Wstaw",
         "math": "Wzór matematyczny"
+      },
+      "page": {
+        "moreTemplates": "Więcej szablonów",
+        "starterFeedback": "Rejestr opinii",
+        "starterTodo": "Lista zadań",
+        "starterTracker": "Śledzenie projektu",
+        "starterWeekly": "Podsumowanie tygodnia",
+        "templateReadError": "Nie udało się odczytać szablonu.",
+        "templatesDescription": "Wybierz szablon Markdown do wstawienia.",
+        "titlePlaceholder": "Strona bez tytułu"
       }
     },
     "recoveredText": {
@@ -27750,7 +27954,8 @@
       "shortcutInstruction": "Ustaw fokus na terminalu, edytorze lub polu promptu agenta, a następnie naciśnij <shortcut/>, aby rozpocząć dyktowanie głosowe. Naciśnij <shortcut/> ponownie, aby je zatrzymać.",
       "title": "Dyktuj w dowolnym panelu",
       "unassignedInstruction": "Przypisz skrót dyktowania, zanim rozpoczniesz dyktowanie głosowe w aktywnym panelu."
-    }
+    },
+    "showMe": "Pokaż mi"
   },
   "featureWall": {
     "steps": {
@@ -28260,7 +28465,11 @@
       "worktreeNavigateUp": "Poprzedni worktree",
       "worktreePalette": "Szukaj wszędzie",
       "chatDecreaseEffort": "Zmniejsz poziom rozumowania",
-      "chatIncreaseEffort": "Zwiększ poziom rozumowania"
+      "chatIncreaseEffort": "Zwiększ poziom rozumowania",
+      "chatMoveEarlier": "Przenieś czat przed poprzedni panel",
+      "chatMoveLater": "Przenieś czat za następny panel",
+      "tabFocusNextPane": "Przejdź do następnego panelu (wszystkie typy)",
+      "tabFocusPreviousPane": "Przejdź do poprzedniego panelu (wszystkie typy)"
     }
   },
   "languages": {
@@ -28480,7 +28689,11 @@
     },
     "messageTime": {
       "yesterday": "Wczoraj {{time}}"
-    }
+    },
+    "moveDown": "Przenieś czat w dół",
+    "moveLeft": "Przenieś czat w lewo",
+    "moveRight": "Przenieś czat w prawo",
+    "moveUp": "Przenieś czat w górę"
   },
   "nestedImport": {
     "error": {
@@ -28503,7 +28716,9 @@
       "title": "Bazowe branche poszczególnych repo ({{count}})",
       "usingDefaults": "Domyślne ustawienia projektu"
     },
-    "memberOnOtherFilesystem": "Lokalizacja „{{member}}” to {{memberPlace}}, ale folder tego obszaru roboczego ma lokalizację {{rootPlace}}, w której kopia robocza tego repo nie będzie działać. W ustawieniach tego projektu wybierz folder obszaru roboczego w lokalizacji {{memberPlace}} albo pomiń „{{member}}”, a następnie spróbuj ponownie."
+    "memberOnOtherFilesystem": "Lokalizacja „{{member}}” to {{memberPlace}}, ale folder tego obszaru roboczego ma lokalizację {{rootPlace}}, w której kopia robocza tego repo nie będzie działać. W ustawieniach tego projektu wybierz folder obszaru roboczego w lokalizacji {{memberPlace}} albo pomiń „{{member}}”, a następnie spróbuj ponownie.",
+    "wslHomeUnreadable": "Nie udało się odczytać folderu domowego dystrybucji WSL {{distro}}, do którego trafiają nowe worktree tego projektu. Spróbuj ponownie lub ustaw opcję „Lokalizacja worktree” w ustawieniach projektu na ścieżkę względną, np. ../worktrees.",
+    "wslHomeUnreadableRetry": "Nie udało się odczytać folderu domowego dystrybucji WSL {{distro}}, do którego trafiają nowe worktree tego projektu. Spróbuj ponownie."
   },
   "notifications": {
     "agentFallback": "Agent",
@@ -29228,7 +29443,7 @@
       "choiceChipRemove": "Usuń {{flag}}",
       "choiceChipTooltip": "Dodane przez ustawienie „{{choice}}”. Usuń, aby używać wartości domyślnej.",
       "cliUpdateCheck": {
-        "description": "Aktualizuj obsługiwane lokalne CLI między sesjami",
+        "description": "Przypominaj o aktualizacjach lub automatycznie aktualizuj obsługiwane CLI (macOS, Linux); pozostałe aktualizuj ręcznie.",
         "keywordCheck": "sprawdź",
         "keywordCheckForUpdates": "Sprawdź aktualizacje CLI agentów",
         "keywordCli": "cli",
@@ -29328,7 +29543,15 @@
       "updateHost": "Zaktualizuj ten serwer, aby edytować jego ustawienia uruchamiania agentów.",
       "runtimeWhere": "Wybierz, gdzie Orca ma szukać agentów i gdzie ma je uruchamiać.",
       "otherBuiltInClis": "Inne niewykryte wbudowane CLI",
-      "readyCount": "w gotowości"
+      "readyCount": "w gotowości",
+      "agentStatusHooks": {
+        "wslDescription": "Pokazuj, kiedy agenci pracują, czekają lub skończyli. Wyłączenie tej opcji zatrzymuje hooki statusu Orca na tym hoście WSL; wpisy hooków współdzielone z mostkiem Windows pozostają bez zmian."
+      },
+      "choiceSaveUnconfirmed": "Orca nie mogła potwierdzić zapisania Twojego wyboru.",
+      "codexAppVisibility": {
+        "description": "Ukrywaj nowe czaty Codex na listach czatów w aplikacjach Codex i ChatGPT, tak jak już dzieje się w przypadku czatów botów i agentów roboczych. Wymaga wersji Codex 0.169 lub nowszej.",
+        "title": "Ukryj czaty Codex w aplikacji ChatGPT"
+      }
     },
     "appearance": {
       "appIcon": {
@@ -29563,7 +29786,8 @@
         "checking": "Sprawdzanie",
         "notInstalled": "Orca nie jest zainstalowana",
         "unknown": "Nie można sprawdzić",
-        "unlinked": "Nie połączono"
+        "unlinked": "Nie połączono",
+        "ipAllowList": "Zablokowano przez listę dozwolonych adresów IP"
       },
       "googleNotConnected": "Jeszcze nie połączono",
       "group": {
@@ -29632,7 +29856,10 @@
         "today": "Dzisiaj",
         "undo": "Cofnięcie",
         "undoAction": "Cofnij",
-        "yesterday": "Wczoraj"
+        "yesterday": "Wczoraj",
+        "approved": "Zatwierdzenie: {{name}}, prośba: {{asker}}",
+        "somebody": "ktoś",
+        "theOwner": "właściciel"
       },
       "memoryLines": "Wiersze: {{count}} / {{cap}}",
       "memoryNoFact": "Najpierw wpisz jakiś tekst.",
@@ -29833,7 +30060,10 @@
       "trackTasksDescription": "Boty wyświetlają je w sekcjach „Wymaga twojej uwagi” i „W toku”. Po wyłączeniu są widoczne tylko na czacie.",
       "useWorkers": "Używaj agentów wykonawczych",
       "useWorkersDescription": "Boty przekazują pracę nad kodem innym agentom, dzięki czemu kilka zadań może działać jednocześnie. Po wyłączeniu wykonują ją samodzielnie.",
-      "soulEditKept": "Twoje zmiany zostały zachowane. Otwórz ponownie sekcję Dusza, aby je zapisać."
+      "soulEditKept": "Twoje zmiany zostały zachowane. Otwórz ponownie sekcję Dusza, aby je zapisać.",
+      "keepOwnSetting_one": "{{names}} zachowuje własne ustawienie.",
+      "keepOwnSetting_other": "Własne ustawienie zachowują: {{names}}.",
+      "moreBots": "jeszcze {{count}}"
     },
     "breadcrumb": {
       "back": "Wróć do: {{label}}",
@@ -30069,7 +30299,8 @@
         "searchRegistry": "rejestr",
         "statusNotFound": "Nie znaleziono",
         "statusReady": "Gotowy",
-        "title": "Własni agenci ACP"
+        "title": "Własni agenci ACP",
+        "removeDescription": "Orca usunie polecenie, zmienne środowiskowe i inne ustawienia tego agenta ({{host}}). Tej operacji nie można cofnąć."
       },
       "customCli": {
         "addedSubsection": "Własne CLI · Terminal",
@@ -30626,7 +30857,6 @@
         "scopeOffHere": "Wyłączony tutaj",
         "scopeOnlyHere": "Nadpisanie w projekcie"
       },
-      "retry": "Spróbuj ponownie",
       "search": {
         "mcp": "mcp",
         "protocol": "model context protocol",
@@ -30829,7 +31059,10 @@
         "removedToast": "Usunięto {{key}}",
         "saveError": "Nie udało się zapisać zmiennych środowiskowych. Spróbuj ponownie.",
         "title": "Zmienne środowiskowe",
-        "valuePlaceholder": "Wartość"
+        "valuePlaceholder": "Wartość",
+        "invalidNameMixedCase": "Użyj znaków A–Z, a–z, 0–9 oraz _",
+        "ownFolderInstead": "Agenci używają tam zwykle własnego folderu tego komputera lub konta wybranego w Orca.",
+        "windowsPathIgnored": "Linux i macOS ignorują tę ścieżkę Windows."
       },
       "general": {
         "identityDesc": "Nazwa, ikona i ustawienia domyślne całego projektu."
@@ -31565,7 +31798,9 @@
       "aggregateNeedsYou": "Wymaga Twojej uwagi: {{count}}",
       "aggregateWorking": "W toku: {{count}}",
       "inAnotherWindow": "W innym oknie",
-      "inOtherWindows": "W innych oknach"
+      "inOtherWindows": "W innych oknach",
+      "aggregateNeedsYou_one": "Wymaga Twojej uwagi: {{count}}",
+      "aggregateNeedsYou_other": "Wymaga Twojej uwagi: {{count}}"
     },
     "windowMenu": {
       "andMore_one": "i jeszcze {{count}}",
@@ -31650,7 +31885,6 @@
         "distroStopped": "Dystrybucja {{distro}} zatrzymała się po odczytaniu listy. Wybierz Uruchom i dodaj, aby ją uruchomić.",
         "distroUnverifiable": "WSL nie odpowiedział, czy dystrybucja {{distro}} jest uruchomiona. Odśwież listę lub dodaj dystrybucję w oknie dialogowym, które w razie potrzeby ją uruchomi.",
         "notRegistered": "{{distro}} nie jest zainstalowaną dystrybucją WSL. Uruchom {{command}} w terminalu Windows, aby zobaczyć zainstalowane dystrybucje, lub zainstaluj ją ponownie i spróbuj jeszcze raz.",
-        "sshManaged": "W dystrybucji {{distro}} działa już serwer Orca dla „{{server}}”, z którym ten komputer łączy się przez SSH. Najpierw usuń ten serwer z Orca; przeniesienie go na host WSL nie jest jeszcze obsługiwane.",
         "wsl1": "Dystrybucja {{distro}} używa WSL 1, którego Orca już nie obsługuje. Przekonwertuj ją na WSL 2 w terminalu Windows poleceniem: {{command}}",
         "diskFull": "W dystrybucji {{distro}} brakuje miejsca na dysku dla serwera Orca. Zwolnij miejsce w dystrybucji {{distro}} i spróbuj ponownie.",
         "distroStoppedInSetUp": "Dystrybucja {{distro}} zatrzymała się, gdy Orca ją konfigurowała. Dodaj ją ponownie, aby ją uruchomić.",
@@ -31658,7 +31892,10 @@
         "nodeDownloadMirrorTried": "Orca nie mogła pobrać Node.js dla hosta {{distro}}, również ze skonfigurowanego serwera lustrzanego Node.js. Sprawdź połączenie sieciowe lub serwer proxy oraz ustawienia serwera lustrzanego.",
         "nodeDownloadNoMirror": "Orca nie mogła pobrać Node.js dla hosta {{distro}}. Sprawdź połączenie sieciowe lub serwer proxy i spróbuj ponownie.",
         "setUpCommandFailed": "Orca nie mogła dokończyć konfiguracji dystrybucji {{distro}}. Spróbuj ponownie.",
-        "setUpCommandUnanswered": "Dystrybucja {{distro}} nie odpowiedziała na czas podczas konfiguracji przez Orca. Spróbuj ponownie."
+        "setUpCommandUnanswered": "Dystrybucja {{distro}} nie odpowiedziała na czas podczas konfiguracji przez Orca. Spróbuj ponownie.",
+        "serverManagedOverSsh": "Orca nie może skonfigurować hosta WSL w dystrybucji {{distro}}, dopóki jej serwer Orca jest zapisany jako „{{server}}” i ten komputer zarządza nim przez SSH. Ten serwer znajdziesz w: Ustawienia → Zdalne serwery Orca. Aby zamiast tego użyć hosta WSL, zapisz otwarte pliki na tym serwerze oraz zamknij jego terminale i karty czatu. Następnie wybierz dla niego opcję Zatrzymaj… i ponownie dodaj {{distro}}. Projekty i czaty pozostaną w dystrybucji. Karty oraz niezapisany tekst w edytorze zapisane na tym komputerze dla tego serwera zostaną utracone.",
+        "serverPairedByLink": "Orca nie może skonfigurować hosta WSL w dystrybucji {{distro}}, dopóki jej serwer Orca jest zapisany jako „{{server}}” (sparowany z tym komputerem). Ten serwer znajdziesz w: Ustawienia → Zdalne serwery Orca.",
+        "serverSavedHere": "Orca nie może skonfigurować hosta WSL w dystrybucji {{distro}}, dopóki jej serwer Orca jest zapisany na tym komputerze jako „{{server}}”."
       },
       "setAside": {
         "accessibleLabel": "Odłóż na bok stare pliki serwera w {{distro}}…",
@@ -31703,7 +31940,12 @@
         "removeCommandFailed": "Orca nie mogła potwierdzić, że jej serwer w dystrybucji {{distro}} został zatrzymany.",
         "removeCommandUnanswered": "Dystrybucja {{distro}} nie odpowiedziała na czas, gdy Orca zatrzymywała swój serwer.",
         "unrecordedServer": "W dystrybucji {{distro}} działa inny serwer Orca i Orca nie może potwierdzić, że korzystanie z niego jest bezpieczne. Jeśli Orca jest połączona z dystrybucją {{distro}} z innego miejsca, zamknij ją tam i spróbuj ponownie. Jeśli to nie pomoże, zapisz swoją pracę w dystrybucji {{distro}}, uruchom `{{command}}` w programie PowerShell i spróbuj ponownie. Spowoduje to zakończenie wszystkiego, co działa w dystrybucji {{distro}}.",
-        "unrecordedServerBusy": "Serwer Orca w dystrybucji {{distro}} zmieniał swój stan, gdy Orca próbowała się połączyć. Poczekaj chwilę i spróbuj ponownie."
+        "unrecordedServerBusy": "Serwer Orca w dystrybucji {{distro}} zmieniał swój stan, gdy Orca próbowała się połączyć. Poczekaj chwilę i spróbuj ponownie.",
+        "removeChatsRunning_one": "Orca nie usunęła hosta i nic nie zakończyła: nadal działa na nim {{count}} czat. Zamknij czat, a potem usuń host ponownie. Jeśli host jest rozłączony, najpierw go połącz. Zamknięte czaty zostają w historii. Czat bota nadal działa po zamknięciu jego karty; zatrzymuje się przy bezczynności zgodnie z ustawieniem „Zatrzymuj bezczynnych agentów po”. Jeśli ma ono wartość Nigdy, najpierw ją zmień.",
+        "removeChatsRunning_other": "Orca nie usunęła hosta i nic nie zakończyła — liczba działających czatów na tym hoście: {{count}}. Zamknij te czaty, a potem usuń host ponownie. Jeśli host jest rozłączony, najpierw go połącz. Zamknięte czaty zostają w historii. Czat bota nadal działa po zamknięciu jego karty; zatrzymuje się przy bezczynności zgodnie z ustawieniem „Zatrzymuj bezczynnych agentów po”. Jeśli ma ono wartość Nigdy, najpierw ją zmień.",
+        "restartChatsRunning_one": "Nic nie zostało zakończone: na tym hoście nadal działa {{count}} czat. Najpierw go zamknij, a potem spróbuj ponownie. Zamknięte czaty zostają w historii. Czat bota nadal działa po zamknięciu jego karty; zatrzymuje się przy bezczynności zgodnie z ustawieniem „Zatrzymuj bezczynnych agentów po”. Jeśli ma ono wartość Nigdy, najpierw ją zmień.",
+        "restartChatsRunning_other": "Nic nie zostało zakończone — liczba działających czatów na tym hoście: {{count}}. Najpierw je zamknij, a potem spróbuj ponownie. Zamknięte czaty zostają w historii. Czat bota nadal działa po zamknięciu jego karty; zatrzymuje się przy bezczynności zgodnie z ustawieniem „Zatrzymuj bezczynnych agentów po”. Jeśli ma ono wartość Nigdy, najpierw ją zmień.",
+        "restartCountUnanswered": "Nic nie zostało zakończone: serwer Orca nie odpowiedział, co działa na tym hoście. Spróbuj ponownie za chwilę."
       }
     },
     "wslMoved": {
@@ -31733,7 +31975,6 @@
         "body": "Wpisz zadanie i wybierz, gdzie ma zostać uruchomione. Nowy widok Wątki wyświetla twoje czaty ze wszystkich obszarów roboczych.",
         "close": "Zamknij",
         "failed": "Nie udało się zapisać nowego panelu bocznego. Spróbuj ponownie.",
-        "laterTitle": "Wypróbuj widok Wątki w dowolnym momencie",
         "otherTask": "Pokaż licznik koszyka",
         "otherWorkspace": "licznik-koszyka",
         "seeThreads": "Pokaż wątki",
@@ -31743,8 +31984,15 @@
         "threadsTitle": "Nowość: widok Wątki",
         "title": "Zacznij gdziekolwiek, śledź w Wątkach",
         "workspace": "naprawa-platnosci"
+      },
+      "statusTip": {
+        "accept": "Grupuj według statusu",
+        "body": "Zobacz od razu, co wymaga Twojej uwagi, a co jest gotowe. Możesz to zmienić w dowolnej chwili w menu Opcje wątków.",
+        "title": "Grupuj wątki według statusu"
       }
-    }
+    },
+    "agentElsewhere": "w {{workspace}}",
+    "loadingThreads": "Ładowanie wątków…"
   },
   "sidebarPill": {
     "avail": "Aktualizacja Orca",
@@ -32076,6 +32324,11 @@
       "patch": "Diff brancha względem brancha bazowego, używany do generowania szczegółów PR.",
       "stagedFiles": "Lista plików w poczekalni, po jednym w wierszu, używana do generowania opisu commita.",
       "stagedPatch": "Patch Git ze zmianami w poczekalni, używany do generowania opisu commita."
+    },
+    "detachedHead": {
+      "label": "Odłączony HEAD · {{head}}",
+      "sidebarLabel": "Odłączony HEAD @ {{head}}",
+      "tooltip": "Odłączony HEAD na {{head}}"
     }
   },
   "sparsePreset": {
@@ -32224,7 +32477,7 @@
     "browser": "Przeglądarka",
     "editor": "Edytor",
     "namingFailure": {
-      "description": "Agent nadający nazwy czatom zakończył działanie z błędem, więc nazwą czatu pozostaje jego pierwsza wiadomość.",
+      "description": "Agent nadający nazwy czatom zatrzymał się z błędem, więc czat zachowuje swoją obecną nazwę.",
       "dialogDescriptionEnd": "na podstawie pierwszej wiadomości.",
       "dialogDescriptionStart": "Orca nie zdołała wygenerować nazwy dla",
       "dialogTitle": "Automatyczne nazwanie czatu nie powiodło się",
@@ -32304,7 +32557,8 @@
         "viewHasNoIssues": "Widok niestandardowy nie zawiera zgłoszeń",
         "viewHasNoProjects": "Widok niestandardowy nie zawiera projektów",
         "viewIdRequired": "Identyfikator widoku niestandardowego jest wymagany",
-        "workspaceAuthExpired": "Uwierzytelnienie Linear dla tego obszaru roboczego wygasło."
+        "workspaceAuthExpired": "Uwierzytelnienie Linear dla tego obszaru roboczego wygasło.",
+        "changedWhileTested": "To połączenie z Linear zmieniło się podczas testowania."
       }
     },
     "jira": {
@@ -32497,7 +32751,14 @@
       "title": "Tekst terminala w systemie Windows jest teraz cieńszy"
     },
     "orcaReconnecting": "Ponowne łączenie…",
-    "typedTextMayBeLost": "Część wpisanego tekstu mogła nie dotrzeć do terminala."
+    "typedTextMayBeLost": "Część wpisanego tekstu mogła nie dotrzeć do terminala.",
+    "accountRefusal": {
+      "removed": "Usunięto konto {{agent}}",
+      "removedDetail": "Rozmowa z tego terminala została usunięta razem z tym kontem.",
+      "tryAgain": "Spróbuj ponownie",
+      "trying": "Ponawianie próby…",
+      "unreadable": "Nie udało się odczytać konta {{agent}}"
+    }
   },
   "threads": {
     "agentIcon": "Ikona agenta",
@@ -32506,8 +32767,8 @@
     "closed": "Zamknięty",
     "collapse": "Zwiń wątki",
     "currentLabel": "Bieżący",
-    "deleteClosed": "Usuwa wątek z panelu bocznego. Zapisane sesje i pliki zostaną zachowane.",
-    "deleteOpen": "Zamyka panel i zatrzymuje działającego agenta. Zapisane sesje i pliki zostaną zachowane.",
+    "deleteClosed": "Usuwa wątek z listy na wszystkich Twoich urządzeniach. Zapisane sesje i pliki zostaną zachowane.",
+    "deleteOpen": "Zamyka panel, zatrzymuje działającego agenta i usuwa wątek ze wszystkich Twoich urządzeń. Zapisane sesje i pliki zostaną zachowane.",
     "display": "Wyświetlanie wątków",
     "done": "Ukończone",
     "doneError": "Nie udało się zapisać statusu wątku.",
@@ -32588,7 +32849,10 @@
       "woke": "Wybudzony",
       "wokeFrom": "Wybudzony po odłożeniu"
     },
-    "delete": "Usuń wątek"
+    "delete": "Usuń wątek",
+    "deleteClosedHere": "Usuwa wątek z panelu bocznego. Zapisane sesje i pliki zostaną zachowane.",
+    "deleteOpenHere": "Zamyka panel i zatrzymuje działającego agenta. Zapisane sesje i pliki zostaną zachowane.",
+    "newChatIn": "Nowy czat w {{project}}"
   },
   "tray": {
     "activityWaiting": "Orca - oczekująca aktywność",
@@ -32854,6 +33118,12 @@
         "waking": "Wybudzanie maszyny wirtualnej"
       },
       "suspendFailed": "Nie udało się wstrzymać obszaru roboczego maszyny wirtualnej"
+    },
+    "githubNumberChoice": {
+      "more": "jeszcze {{count}}",
+      "pickFound": "Wybierz znalezioną pozycję, aby jej użyć.",
+      "pickOne": "Numer #{{number}} istnieje w: {{repos}}. Wybierz jedną pozycję.",
+      "unchecked": "Nie udało się sprawdzić numeru #{{number}} w: {{repos}}."
     }
   },
   "workspaceCleanup": {
@@ -33007,7 +33277,8 @@
       "inspectionFailedDescription": "Sprawdź, czy host repozytorium jest osiągalny, a plik orca.yaml prawidłowy, a następnie spróbuj ponownie.",
       "saveFailed": "Nie udało się zapisać zatwierdzenia orca.yaml.",
       "saveFailedDescription": "Sprawdź, czy host repozytorium jest osiągalny, a następnie spróbuj ponownie.",
-      "changedKept": "Skrypt archiwizacji nie został uruchomiony: plik orca.yaml zmienił się po jego zatwierdzeniu. Obszar roboczy został zachowany. Usuń go ponownie, aby przejrzeć nowy skrypt."
+      "changedKept": "Skrypt archiwizacji nie został uruchomiony: plik orca.yaml zmienił się po jego zatwierdzeniu. Obszar roboczy został zachowany. Usuń go ponownie, aby przejrzeć nowy skrypt.",
+      "unreadableKept": "Skrypt archiwizacji nie został uruchomiony: nie można odczytać pliku orca.yaml. Obszar roboczy został zachowany. Napraw ten plik lub ponów usuwanie, aby usunąć obszar roboczy bez uruchamiania skryptu."
     },
     "archiveWarning": {
       "checkoutMissing": "Skrypt archiwizacji nie został uruchomiony: katalogu roboczego worktree już nie było.",
@@ -33111,7 +33382,10 @@
     "tasksHeader": "Zadania",
     "waitAgain": "Poczekaj ponownie",
     "waitForSettings": "Poczekaj ponownie na ustawienia",
-    "websiteBadge": "Strona internetowa"
+    "websiteBadge": "Strona internetowa",
+    "chatSearchLoading": "Wyszukiwanie czatów…",
+    "messageSearchSlow": "Wyszukiwanie wiadomości…",
+    "taskAndChatSearchLoading": "Wyszukiwanie zadań i czatów…"
   },
   "wslDistroHold": {
     "terminalStopped": "Dystrybucja WSL {{distro}} jest zatrzymana, więc Orca nie uruchomiła tego terminala. Uruchom dystrybucję, a potem spróbuj ponownie.",
@@ -33412,7 +33686,8 @@
       "autoMovedPartNoticeNext_one": "Orca spróbuje przenieść pozostały projekt podczas Twojej następnej nieobecności.",
       "autoMovedPartNoticeNext_other": "Orca spróbuje przenieść pozostałe projekty ({{count}}) podczas Twojej następnej nieobecności.",
       "movedPartNotice": "Część Twoich projektów z dystrybucji {{distro}} została przeniesiona na jej host WSL.",
-      "movedPartNoticeNext": "Aby przenieść pozostałe, użyj opcji Przenieś projekty na hoście {{distro}} w sekcji Ustawienia."
+      "movedPartNoticeNext": "Aby przenieść pozostałe, użyj opcji Przenieś projekty na hoście {{distro}} w sekcji Ustawienia.",
+      "openAtLastTry": "Podczas ostatniej próby te otwarte terminale należały do projektów lub działały w ich folderach: {{names}}. Zakończ lub zapisz pracę we wszystkich nadal otwartych terminalach, zamknij je, a potem spróbuj ponownie."
     },
     "preview": {
       "browserLoginsConflict": "Logowania w przeglądarce nie zostaną przeniesione, ponieważ profil przeglądarki hosta jest już używany. Po przeniesieniu zaloguj się ponownie w kartach przeglądarki hosta.",
@@ -33471,7 +33746,7 @@
       "startFailed": "Orca utraciła kontakt z procesem przenoszenia. Otwórz ponownie to okno dialogowe, aby sprawdzić jego stan.",
       "terminalServiceSilent": "Nic nie zostało przeniesione, ponieważ usługa terminala Orca nie odpowiedziała. Spróbuj ponownie za minutę. Jeśli problem będzie się powtarzać, uruchom ponownie Orca.",
       "terminalsBlocked": "Niektóre terminale, agenty lub automatyzacje w tych projektach są zajęte. Nic nie zostało przeniesione.",
-      "terminalsStillOpen": "Nic nie zostało przeniesione, ponieważ te terminale są nadal otwarte w folderach projektów: {{names}}. Zamknij je, a potem spróbuj ponownie.",
+      "terminalsStillOpen": "Nic nie zostało przeniesione, ponieważ te otwarte terminale należą do projektów lub działały w ich folderach: {{names}}. Zakończ lub zapisz w nich pracę, zamknij je, a potem spróbuj ponownie.",
       "tooLarge": "Te projekty mają zbyt dużo zapisanych danych stanu, aby przenieść je za jednym razem. Przenieś mniej projektów naraz.",
       "unavailable": "Przenoszenie projektów na host WSL nie jest dostępne w tym oknie.",
       "undoRunning": "Trwa przywracanie projektu z {{distro}}. Spróbuj ponownie, gdy się zakończy.",
@@ -33784,14 +34059,33 @@
       "updatingProgress": "Aktualizowanie {{percent}}%",
       "updateForChat": "Zaktualizuj, aby używać czatu"
     },
-    "keptAsDraft": "Nie udało się tego wysłać, więc Orca zachowała to jako szkic.",
+    "keptAsDraft": "Nie udało się tego wysłać. Twój szkic został zapisany.",
     "moreProjects": "+{{count}} więcej",
     "newFile": "Nowy plik",
     "noGitlab": "Brak zgłoszeń i żądań merge",
     "openBrowser": "Otwórz przeglądarkę",
     "recentPlaces": "Ostatnie",
     "showClosedPullRequests": "Pokaż scalone i zamknięte",
-    "botMentionBlocked": "Przełącz się z powrotem na czat na pierwotnym komputerze lub usuń wzmianki o botach, aby wysłać."
+    "botMentionBlocked": "Przełącz się z powrotem na czat na pierwotnym komputerze lub usuń wzmianki o botach, aby wysłać.",
+    "pinProject": "Przypnij projekt",
+    "pinnedProjects": "Przypięte",
+    "promptHistory": {
+      "changeFailed": "Nie udało się zmienić historii promptów",
+      "clear": "Wyczyść historię promptów",
+      "cleared": "Wyczyszczono historię promptów",
+      "copy": "Kopiuj prompt",
+      "label": "Ostatnie prompty",
+      "noMatches": "Brak pasujących promptów",
+      "options": "Opcje historii promptów",
+      "remove": "Usuń z historii",
+      "removed": "Usunięto prompt z historii",
+      "search": "Szukaj w ostatnich promptach",
+      "turnOff": "Wyłącz historię promptów",
+      "turnedOff": "Historia promptów jest wyłączona",
+      "turnedOffDetail": "Zapisane prompty zostały usunięte. Możesz włączyć tę funkcję ponownie w: Ustawienia > Czat i głos > Interfejs czatu.",
+      "undo": "Cofnij"
+    },
+    "unpinProject": "Odepnij projekt"
   },
   "wslDriveWorktreeMove": {
     "blocker": {
@@ -33932,9 +34226,7 @@
     "otherHost": "Karty można przenosić tylko między obszarami roboczymi na tym samym hoście.",
     "stays": "Ta karta należy do swojego obszaru roboczego.",
     "unsaved": "Zapisz ten plik przed przeniesieniem go do innego okna.",
-    "description": "Wybierz obszar roboczy na tym samym hoście.",
-    "menuItem": "Przenieś do obszaru roboczego…",
-    "title": "Przenieś kartę do obszaru roboczego"
+    "menuItem": "Przenieś do obszaru roboczego"
   },
   "pullRequestSidebar": {
     "changes": "Zmiany",
@@ -33951,6 +34243,40 @@
     "statusRefreshFailed": "Nie udało się odświeżyć statusu",
     "writeFailureDetails": "Szczegóły",
     "writePermissionDenied": "Nie masz uprawnień, aby zmienić ten {{review}}.",
-    "writeUnreachable": "Nie można połączyć się z serwisem {{host}}."
+    "writeUnreachable": "Nie można połączyć się z serwisem {{host}}.",
+    "branchNotCheckedOut": "Nie przełączono tutaj na ten branch.",
+    "convertToDraft": "Zamień na szkic",
+    "copyLink": "Kopiuj link",
+    "copyLinkFailed": "Nie udało się skopiować linku",
+    "editTitle": "Edytuj tytuł",
+    "fixChecks": "Napraw kontrole",
+    "hiddenLines_one": "{{lines}} ukryta linia",
+    "hiddenLines_other": "Ukryte linie: {{lines}}",
+    "inMergeQueue": "W kolejce merge",
+    "leaveQueue": "Opuść kolejkę",
+    "linkCopied": "Skopiowano link",
+    "moreConflictingFiles": "+{{count}} więcej",
+    "noTextChanges": "Brak zmian w tekście",
+    "notLinked": "Ten {{review}} nie jest powiązany z tym obszarem roboczym.",
+    "openedAt": "Otwarto: {{date}}",
+    "queued": "W kolejce",
+    "readyForReview": "Gotowy do przeglądu",
+    "refreshing": "Odświeżanie…",
+    "renamedOnly": "Zmieniono nazwę bez zmian w zawartości",
+    "resolveComments": "Rozwiąż komentarze",
+    "resolveConflicts": "Rozwiąż konflikty"
+  },
+  "announcements": {
+    "back": "Wstecz",
+    "dismiss": "Zamknij",
+    "gotIt": "Rozumiem",
+    "next": "Dalej",
+    "open": "Zobacz, co nowego"
+  },
+  "pluginPages": {
+    "description": "Strona pluginu {{name}}",
+    "more": "Więcej stron pluginów",
+    "moveOutOfMore": "Przenieś poza menu Więcej",
+    "toolbar": "Strony pluginów"
   }
 }
