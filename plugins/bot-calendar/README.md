@@ -11,7 +11,8 @@ fine, so Bot Calendar counts those and shows what stands out.
 - **What's different each day.** One-time follow-ups, weekly jobs and work started by an event get a
   card with their bot's picture.
 - **The rest is a count.** "36 routine jobs ran"; click it to see each job and when it runs. Routine
-  means at least five days of every week.
+  means at least five days of every week. Turn on **Routine jobs** at the top to list them on each day
+  instead; your choice is kept.
 - **Details.** Click a card for its automations, times and Orca's own words for what went wrong.
 - **Open bot** goes from a card to that bot in Orca.
 - **Only some bots.** Click their pictures at the top. Your pick is kept for next time.

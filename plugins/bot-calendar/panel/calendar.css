@@ -39,7 +39,11 @@ nav .icon { display: grid; place-items: center; width: 30px; }
 svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 #status { margin: 0; font-size: 12px; color: var(--muted); }
 #status button { color: var(--fg); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
-#faces { display: flex; flex-wrap: wrap; gap: 6px; margin-inline-start: auto; }
+#routine { display: flex; align-items: center; gap: 8px; height: 30px; margin-inline-start: auto; padding: 0 8px; border-radius: 8px; color: var(--muted); white-space: nowrap; }
+#routine:hover, #routine[aria-checked='true'] { color: var(--fg); }
+#routine::before { content: ''; width: 28px; height: 16px; border-radius: 8px; background: radial-gradient(circle at 8px 8px, var(--bg) 5.5px, transparent 6px) color-mix(in srgb, var(--fg) 28%, var(--bg)); transition: background-position 0.15s; }
+#routine[aria-checked='true']::before { background: radial-gradient(circle at 20px 8px, var(--bg) 5.5px, transparent 6px) var(--fg); }
+#faces { display: flex; flex-wrap: wrap; gap: 6px; }
 #faces button { position: relative; border-radius: 9px; }
 #faces .face { width: 32px; height: 32px; border-radius: 9px; font-size: 13px; }
 #faces.some button[aria-pressed='false'] { opacity: 0.35; }
@@ -92,6 +96,14 @@ h2 b { font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
 .faces .face + .face { margin-inline-start: -4px; }
 .faces em { margin-inline-start: 6px; font-size: 12px; font-style: normal; }
 .routine { padding: 8px 10px; border-radius: 9px; font-size: 12px; color: var(--muted); }
+.job { display: flex; align-items: center; gap: 9px; width: 100%; padding: 5px 10px; border-radius: 9px; }
+.job:hover { background: var(--hover); }
+.job > span { min-width: 0; }
+.job b, .job small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.job b { font-size: 12.5px; font-weight: 500; }
+.job small { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.job .face { width: 24px; height: 24px; border-radius: 7px; }
+.past .job { color: var(--muted); }
 .routine:hover { background: var(--hover); color: var(--fg); }
 #empty { position: absolute; inset: 42% 24px auto; margin: 0; text-align: center; color: var(--muted); }
 #empty b { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 600; color: var(--fg); }
@@ -118,7 +130,8 @@ h2 b { font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
 
 @media (max-width: 760px) {
   .top { padding: 14px 16px 12px; }
-  #faces { margin-inline-start: 0; width: 100%; }
+  #routine { margin-inline-start: 0; }
+  #faces { width: 100%; }
   #faces button::after { inset-inline: 0 auto; }
   #calendar { grid-template-columns: repeat(7, 200px); }
 }

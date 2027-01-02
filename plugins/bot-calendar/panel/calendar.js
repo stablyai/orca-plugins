@@ -98,17 +98,31 @@ let following = true
 let week = []
 let days = []
 let owners = new Map()
-/** The bots picked at the top, kept for next time. */
-const ONLY = 'bot-calendar:only:1'
-const only = new Set(
-  (() => {
-    try {
-      return JSON.parse(storage.getItem(ONLY)) ?? []
-    } catch {
-      return []
+/** What the person chose at the top, kept for next time. */
+const choice = (name, fallback) => {
+  const key = `bot-calendar:${name}:1`
+  let saved = null
+  try {
+    saved = JSON.parse(storage.getItem(key))
+  } catch {
+    // The fallback, then.
+  }
+  return {
+    value: saved ?? fallback,
+    keep(value) {
+      try {
+        storage.setItem(key, JSON.stringify(value))
+      } catch {
+        // Kept for this visit only.
+      }
     }
-  })()
-)
+  }
+}
+const savedOnly = choice('only', [])
+const only = new Set(savedOnly.value)
+const savedRoutine = choice('routine', false)
+/** Whether each day lists its routine jobs, or only counts them. */
+let listsRoutine = savedRoutine.value === true
 
 const nameOf = (owner) => owners.get(owner)?.name ?? 'Deleted automation'
 
@@ -155,6 +169,13 @@ function routineJobs(index) {
   return [...jobs.values()].sort((a, b) => nameOf(a.owner).localeCompare(nameOf(b.owner)) || a.times[0] - b.times[0])
 }
 
+function jobHtml(job, at) {
+  return (
+    `<button class="job" data-at="${at}">${face(job.owner)}<span><b>${escape(shortName(job.name))}</b>` +
+    `<small>${escape(whenText(job.times))}</small></span></button>`
+  )
+}
+
 /** The jobs of problems that are wholly over, each with what had gone wrong. */
 const overJobs = (index) =>
   week[index].problems.filter(({ open }) => !open).flatMap((problem) => problem.entries.map((entry) => ({ ...entry, cause: causeOf(problem) })))
@@ -169,7 +190,8 @@ function dayHtml(day, index) {
   const rest = jobs ? `<button class="routine" data-at="${index}:routine">${count(jobs, 'routine job')}${isOver ? ' ran' : ''}</button>` : ''
   const fixed = overJobs(index).length
   const over = fixed ? `<button class="routine" data-at="${index}:over">${count(fixed, 'job')} failed, working again</button>` : ''
-  return `<h2>${weekday(day)} <b>${new Date(day).getDate()}</b></h2>${body}${over}${rest}`
+  const listed = listsRoutine ? routineJobs(index).map((job, i) => jobHtml(job, `${index}:job:${i}`)).join('') : ''
+  return `<h2>${weekday(day)} <b>${new Date(day).getDate()}</b></h2>${body}${over}${rest}${listed}`
 }
 
 calendar.innerHTML = '<section></section>'.repeat(DAYS)
@@ -218,6 +240,7 @@ function paint() {
   const today = local.startOfDay(now)
   $('title').textContent = months.formatRange(days[0], days[DAYS - 1])
   $('today').disabled = following
+  $('routine').setAttribute('aria-checked', listsRoutine)
   columns.forEach((el, i) => {
     el.className = days[i] === today ? 'today' : days[i] < today ? 'past' : ''
     write(el, dayHtml(days[i], i))
@@ -293,6 +316,7 @@ calendar.addEventListener('click', ({ target }) => {
   const [index, group, i] = button.dataset.at.split(':')
   const day = days[index]
   if (group === 'routine') return showDetails(button, { day, about: 'Routine jobs', entries: routineJobs(index) })
+  if (group === 'job') return showDetails(button, { day, entries: [routineJobs(index)[i]] })
   if (group === 'over') return showDetails(button, { day, about: 'Failed, working again', entries: overJobs(index) })
   const { entries, ...card } = week[index][group][i]
   showDetails(button, { day, entries, problem: group === 'problems' ? card : null })
@@ -382,15 +406,16 @@ function goTo(time) {
 $('previous').onclick = () => goTo(local.addDays(start, -DAYS))
 $('next').onclick = () => goTo(local.addDays(start, DAYS))
 $('today').onclick = () => goTo(homeStart())
+$('routine').onclick = () => {
+  listsRoutine = !listsRoutine
+  savedRoutine.keep(listsRoutine)
+  paint()
+}
 $('faces').addEventListener('click', ({ target }) => {
   const owner = target.closest('button')?.dataset.owner
   if (!owner) return
   if (!only.delete(owner)) only.add(owner)
-  try {
-    storage.setItem(ONLY, JSON.stringify([...only]))
-  } catch {
-    // Kept for this visit only.
-  }
+  savedOnly.keep([...only])
   paint()
   $('faces').querySelector(`[data-owner="${CSS.escape(owner)}"]`)?.focus()
 })
