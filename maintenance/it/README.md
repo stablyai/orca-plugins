@@ -92,3 +92,11 @@ The update accepts 105 new texts, 58 changed texts and 1 retry (`components.sett
 The export contained 3,580 rows. We excluded 3,415 protected rows and reviewed the remaining 165 in batches of 10, 100 and 55. Each batch used separate translation, blind review, fresh confirmation and sensitive-text review sessions, followed by batch 002's single repair pass and focused alignment passes for the protected `Exported file` label, pack Settings/UI labels and unified `Accesso CLI di {{agent}}` wording. The maintained row and plural checks ran on every batch and all 36 rebuilt windows before the integrated merge. The glossary, informal tu address, engine floor, credits and artwork are unchanged.
 
 Retry `settings.automaticUpdates.serverDescription` in the next export. Fresh confirmation rejected the omitted remote-host reference after batch 003 had already used its single repair pass.
+
+## Routine update for v1.4.330
+
+Version 0.1.10 targets stable Orca v1.4.330. 27,544 of 31,071 English keys ship in Italian (2,059,145 bytes). The full v1.4.330 host policy excludes 3,527 keys (removing 10 newly protected keys); zero protected keys ship and zero unprotected English fallbacks remain.
+
+The update accepts 343 new texts, 16 changed texts and 14 retries/newly unprotected keys (including `settings.automaticUpdates.serverDescription`, `bots.lark.manual.copyPairingCode`, and all 12 keys dropped from host protection). It removes 49 retired shipped entries.
+
+The export contained 3,890 rows. We excluded 3,517 protected rows and reviewed the remaining 373 in compact batches of 10, 100, 100, 100 and 63. Each batch used separate translation, blind review, fresh confirmation and sensitive-text review sessions, followed by a focused two-row UI-label alignment pass (`Posizione del worktree` and `Impostazioni > Chat e voce > Interfaccia della chat`). The maintained row and plural checks ran on every batch and all 39 rebuilt windows before the integrated merge. The glossary, informal tu address, engine floor, credits and artwork are unchanged.

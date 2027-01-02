@@ -1,12 +1,12 @@
 {
-  "tag": "v1.4.329",
-  "commit": "5295be1d143c49f3fa2756b27820b05b69a9fdff",
+  "tag": "v1.4.330",
+  "commit": "7ab6a84d2861e2ce12952b36a4c42b488b8d8674",
   "counts": {
-    "total": 30673,
-    "catalog": 27246,
-    "skipped": 3427,
-    "protectedOmitted": 3426,
-    "unprotectedSkipped": 1,
-    "bytes": 2032223
+    "total": 31071,
+    "catalog": 27544,
+    "skipped": 3527,
+    "protectedOmitted": 3527,
+    "unprotectedSkipped": 0,
+    "bytes": 2059145
   }
 }
