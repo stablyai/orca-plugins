@@ -3728,6 +3728,21 @@
       ]
     },
     {
+      "id": "stablyai.orca-bot-calendar",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/stablyai/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/bot-calendar"
+      },
+      "description": "See your bots' week at a glance: what failed and why, what runs once or rarely, and a count of the routine work that went fine.",
+      "categories": [
+        "productivity",
+        "official"
+      ],
+      "releases": []
+    },
+    {
       "id": "stablyai.orca-tokyo-night-theme",
       "source": {
         "kind": "git",

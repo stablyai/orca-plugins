@@ -10,7 +10,7 @@ permissions:
 
 env:
   # Orca commit whose validator and legacy export the catalog is checked with. Bump it deliberately.
-  ORCA_REF: 88880fca7a49a39600008bfbea9bde5e45b84992
+  ORCA_REF: 8550e55358b6aa19758fb20d07efd4dc45b5c78a
 
 jobs:
   validate:
