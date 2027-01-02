@@ -33,7 +33,7 @@ const host = {
     return { automations: automations.slice(0, 200), truncated: automations.length > 200 }
   }
 }
-const handlers = createHandlers({ host, orcaJson, folders })
+const handlers = createHandlers({ host, orcaJson, folders, openLink: async (link) => console.log(link) })
 
 const SHIM = `<script>{const real=Date.now;Date.now=()=>real()+${ahead}}window.orca={locale:'en-US',plugin:{async request(name,input,{signal}={}){
 const answer=await fetch('/request/'+name,{method:'POST',body:JSON.stringify(input??{}),signal});

@@ -2,12 +2,14 @@
 // this can stop whenever Orca likes and does no work while the page is closed.
 import { createHash } from 'node:crypto'
 import { createBotFolders } from './bot-folders.mjs'
+import { openLink } from './open-link.mjs'
 import { createOrcaCli } from './orca-cli.mjs'
 import { projectAutomation, projectBot, projectRun } from './project.mjs'
 
 const RUNS_PER_PAGE = 100
 /** Orca refuses an answer over 1 MiB, quotes escaped. */
 const ANSWER_BYTES = 600 * 1024
+const BOT_ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
 const CURSOR = /^\d{1,16}:[\w-]{1,64}$/
 
 // Answers go out as one string. Orca caps an answer's object count, which a long list would reach.
@@ -15,7 +17,7 @@ const pack = (value) => JSON.stringify(value)
 
 const invalid = (message) => Object.assign(new Error(message), { code: 'invalid_params' })
 
-export function createHandlers({ host, orcaJson, folders }) {
+export function createHandlers({ host, orcaJson, folders, openLink }) {
   return {
     /** `{ text, next }`: as many as fit in one answer, and where to go on when there are more. */
     async automations(input, { signal }) {
@@ -63,6 +65,13 @@ export function createHandlers({ host, orcaJson, folders }) {
       return folders.picture(input.bot, offset)
     },
 
+    /** Shows a bot in Orca, through the link Orca itself puts on a bot's posts. */
+    async openBot(input) {
+      if (!BOT_ID.test(input?.bot ?? '')) throw invalid('bot')
+      await openLink(`orca://bot/${input.bot}`)
+      return true
+    },
+
     /** Orca asks the person first when this plugin didn't create the automation. */
     async setEnabled(input) {
       if (typeof input?.id !== 'string' || typeof input?.enabled !== 'boolean') throw invalid('setEnabled')
@@ -75,7 +84,8 @@ export default function activate(orca) {
   const handlers = createHandlers({
     host: orca.host,
     orcaJson: createOrcaCli(),
-    folders: createBotFolders()
+    folders: createBotFolders(),
+    openLink
   })
   for (const [name, handler] of Object.entries(handlers)) {
     orca.panels.handle(name, async (input, context) => {

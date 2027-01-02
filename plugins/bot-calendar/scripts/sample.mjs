@@ -33,8 +33,9 @@ const AUTOMATIONS = [
   ['tide', 'Preview cleanup', '15 */2 * * *'],
   ['harbor', 'Nightly smoke test', '0 2 * * *'],
   ['harbor', 'Release readiness', '30 11 * * 1-5', { 1: 'limit' }],
+  ['coral', 'Partner news roundup', '0 15 * * 2', { 1: 'limit' }],
   ['harbor', 'Tag the weekly release', '0 17 * * 4'],
-  ['coral', 'Social mentions report', '0 9 * * *', { 1: 'limit' }],
+  ['coral', 'Social mentions report', '0 9 * * *'],
   ['coral', 'Draft the newsletter', '0 10 * * 2'],
   ['coral', 'Community questions', '0 12,17 * * *'],
   ['kelp', 'Accessibility scan', '0 9 * * 1,4'],
@@ -48,6 +49,8 @@ const PROBLEMS = {
   asleep: ['skipped_missed', 'Orca was not running when this was due.']
 }
 
+const idOf = (name) => `sample-${name.toLowerCase().replaceAll(' ', '-')}`
+
 /** `occurrences`, `readRule` and `calendarFor` come from the page, which has the schedule rules. */
 export function sampleOrca({ now, readRule, calendarFor, occurrences, pastDays = 21 }) {
   const calendar = calendarFor(null)
@@ -55,7 +58,7 @@ export function sampleOrca({ now, readRule, calendarFor, occurrences, pastDays =
   const pictures = new Map(BOTS.map(([id, , mascot]) => [id, { mascot, color: null }]))
   const runs = []
   const automations = AUTOMATIONS.map(([bot, name, rrule, went = {}], i) => {
-    const id = `sample-${i}`
+    const id = idOf(name)
     const today = calendar.startOfDay(now)
     for (const time of occurrences(readRule(rrule), calendar, calendar.addDays(today, -pastDays), now)) {
       const [status, error] = PROBLEMS[went[Math.round((today - calendar.startOfDay(time)) / DAY)]] ?? ['completed', null]
@@ -72,7 +75,7 @@ export function sampleOrca({ now, readRule, calendarFor, occurrences, pastDays =
     }
   })
   const once = (bot, name, by, on) => automations.push({
-    id: `sample-${automations.length}`, name, rrule: null, prompt: 'Sample', agentId: 'claude', enabled: true,
+    id: idOf(name), name, rrule: null, prompt: 'Sample', agentId: 'claude', enabled: true,
     timezone: null, dtstart: null, once: { by }, on, bot: { botId: bot, runsIn: 'chat' }
   })
   const today = calendar.startOfDay(now)
